@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "personas": [
+    { "id": "wedding", "label": "Wedding" },
+    { "id": "portrait", "label": "Portrait" },
+    { "id": "newborn", "label": "Newborn" },
+    { "id": "event", "label": "Event" },
+    { "id": "sports", "label": "Sports" },
+    { "id": "commercial", "label": "Commercial / Product" },
+    { "id": "real-estate", "label": "Real Estate" },
+    { "id": "hobbyist", "label": "Hobbyist" },
+    { "id": "beginner", "label": "Beginner Afraid of Flash" },
+    { "id": "pro-switcher", "label": "Pro Switching Gear" },
+    { "id": "travel", "label": "Travel / Minimalist" },
+    { "id": "run-and-gun", "label": "Run and Gun" },
+    { "id": "educator", "label": "Educator" }
+  ],
+  "angles": [
+    { "id": "speed-on-set", "label": "Speed on Set" },
+    { "id": "setup-time", "label": "Setup Time" },
+    { "id": "durability", "label": "Durability" },
+    { "id": "consistency", "label": "Consistency" },
+    { "id": "portability", "label": "Portability" },
+    { "id": "missed-shots", "label": "Missed Shots Cost Money" },
+    { "id": "creative-looks", "label": "Creative Looks" },
+    { "id": "gels-color", "label": "Gels / Color" },
+    { "id": "ecosystem", "label": "Ecosystem" },
+    { "id": "value-vs-cost", "label": "Value vs Cost" },
+    { "id": "social-proof", "label": "Social Proof" },
+    { "id": "identity-status", "label": "Identity / Status" },
+    { "id": "fear-of-flash", "label": "Fear of Flash" },
+    { "id": "before-after", "label": "Before / After" }
+  ],
+  "formats": [
+    { "id": "question", "label": "Question" },
+    { "id": "bold-claim", "label": "Bold Claim" },
+    { "id": "stat", "label": "Stat" },
+    { "id": "testimonial", "label": "Testimonial" },
+    { "id": "contrarian", "label": "Contrarian" },
+    { "id": "pain-callout", "label": "Pain Call Out" },
+    { "id": "story-opener", "label": "Story Opener" },
+    { "id": "us-vs-them", "label": "Us vs Them" },
+    { "id": "curiosity-gap", "label": "Curiosity Gap" },
+    { "id": "pov", "label": "POV" }
+  ],
+  "tones": [
+    { "id": "bold", "label": "Bold" },
+    { "id": "witty", "label": "Witty" },
+    { "id": "empathetic", "label": "Empathetic" },
+    { "id": "urgent", "label": "Urgent" },
+    { "id": "expert", "label": "Expert" }
+  ],
+  "painPoints": [
+    { "id": "slow-setup", "label": "Setup eats the shoot", "description": "PLACEHOLDER. The Strategist replaces this list." },
+    { "id": "harsh-flash", "label": "Flash looks harsh and flat", "description": "PLACEHOLDER." },
+    { "id": "fear-of-flash", "label": "Flash feels intimidating", "description": "PLACEHOLDER." },
+    { "id": "bulky-kit", "label": "Kit is too bulky to carry", "description": "PLACEHOLDER." },
+    { "id": "missed-moment", "label": "Missed the moment fiddling with gear", "description": "PLACEHOLDER." },
+    { "id": "color-mismatch", "label": "Mixed light and ugly color", "description": "PLACEHOLDER." }
+  ]
+}

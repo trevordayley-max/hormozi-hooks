@@ -1,0 +1,5 @@
+[
+  { "id": "h0001", "text": "Your flash isn't the problem. Your modifier is.", "personas": ["wedding", "event"], "angle": "creative-looks", "painPoint": "harsh-flash", "format": "contrarian", "tone": "bold", "product": "MagSphere", "needsProof": false, "score": 8 },
+  { "id": "h0002", "text": "How many shots did you miss wrestling a softbox?", "personas": ["wedding", "run-and-gun"], "angle": "missed-shots", "painPoint": "missed-moment", "format": "question", "tone": "urgent", "product": "", "needsProof": false, "score": 8 },
+  { "id": "h0003", "text": "POV: the first dance starts and your gel is already on.", "personas": ["wedding"], "angle": "gels-color", "painPoint": "color-mismatch", "format": "pov", "tone": "witty", "product": "MagGel", "needsProof": false, "score": 8 }
+]
