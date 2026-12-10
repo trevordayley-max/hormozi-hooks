@@ -30,6 +30,20 @@
     "score": 8
   },
   {
+    "id": "h0003",
+    "text": "Six lighting setups per wedding. The timeline budgets for none.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
     "id": "h0004",
     "text": "The planner found me at 9:40. \"Sparklers moved up. Four minutes.\"",
     "personas": [
@@ -88,7 +102,7 @@
   },
   {
     "id": "h0008",
-    "text": "Friday night, googling tomorrow's venue to see what color the ceiling is.",
+    "text": "Friday night, googling the color of tomorrow's ceiling.",
     "personas": [
       "wedding"
     ],
@@ -144,7 +158,7 @@
   },
   {
     "id": "h0012",
-    "text": "Some photographers land the backlit veil shot every Saturday. Their secret: laziness.",
+    "text": "Some photographers nail the backlit veil every Saturday. Their secret: laziness.",
     "personas": [
       "wedding"
     ],
@@ -201,7 +215,7 @@
   },
   {
     "id": "h0016",
-    "text": "Gel sheets curl, tear and vanish under table six. Magnetic gels stack.",
+    "text": "Gel sheets curl and vanish under table six. Magnetic gels stack.",
     "personas": [
       "wedding",
       "event"
@@ -224,6 +238,21 @@
     "painPoint": "mismatched-mounts",
     "format": "bold-claim",
     "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0018",
+    "text": "How many 'universal' modifiers actually fit your round head flash?",
+    "personas": [
+      "wedding",
+      "pro-switcher"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "fit-doubt",
+    "format": "question",
+    "tone": "empathetic",
     "product": "",
     "needsProof": false,
     "score": 7
@@ -258,7 +287,7 @@
   },
   {
     "id": "h0021",
-    "text": "2013: founded by a working wedding photographer. It shows around hour ten.",
+    "text": "2013: founded by a wedding photographer. It shows around hour ten.",
     "personas": [
       "wedding"
     ],
@@ -356,7 +385,7 @@
   },
   {
     "id": "h0028",
-    "text": "Same couple, same tent, same flash. Only frame two made the gallery.",
+    "text": "Same tent, same flash. Only frame two made the gallery.",
     "personas": [
       "wedding"
     ],
@@ -399,7 +428,7 @@
   },
   {
     "id": "h0087",
-    "text": "The father of the bride cried for four seconds. Was your light ready?",
+    "text": "The bride's father cried for four seconds. Was your light ready?",
     "personas": [
       "wedding",
       "run-and-gun"
@@ -471,7 +500,7 @@
   },
   {
     "id": "h0100",
-    "text": "About 5 pounds, about 9 feet: a light stand lighter than its sandbag.",
+    "text": "About 5 pounds, about 9 feet: a stand lighter than its sandbag.",
     "personas": [
       "portrait"
     ],
@@ -499,7 +528,7 @@
   },
   {
     "id": "h0102",
-    "text": "Snapped rod. Headshot client in ten minutes. Gaffer tape, do your thing.",
+    "text": "Snapped rod. Headshot client in ten. Gaffer tape, do your thing.",
     "personas": [
       "portrait"
     ],
@@ -513,7 +542,7 @@
   },
   {
     "id": "h0103",
-    "text": "Sun behind a cloud. Sun gone entirely. Same light on her face.",
+    "text": "Sun behind a cloud. Sun gone. Same light on her face.",
     "personas": [
       "portrait"
     ],
@@ -541,7 +570,7 @@
   },
   {
     "id": "h0105",
-    "text": "My assistant is a sandbag. It watched the wind take my umbrella into the lake.",
+    "text": "My assistant, a sandbag, watched my umbrella sail into the lake.",
     "personas": [
       "portrait"
     ],
@@ -551,7 +580,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": true,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0106",
@@ -570,7 +599,7 @@
   },
   {
     "id": "h0107",
-    "text": "Minis end at five. December is empty. The sun runs your calendar.",
+    "text": "Minis end at five. December's empty. The sun runs your calendar.",
     "personas": [
       "portrait"
     ],
@@ -595,6 +624,20 @@
     "product": "",
     "needsProof": false,
     "score": 9
+  },
+  {
+    "id": "h0109",
+    "text": "POV: you shoot the same park as everyone. Nobody can tell.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
   },
   {
     "id": "h0110",
@@ -668,7 +711,7 @@
   },
   {
     "id": "h0116",
-    "text": "Thirty minute mini. Eight minutes of it is softbox. Times six families.",
+    "text": "Thirty minute mini. Eight minutes of softbox. Times six families.",
     "personas": [
       "portrait"
     ],
@@ -724,7 +767,7 @@
   },
   {
     "id": "h0120",
-    "text": "Her cousin can take the picture. You get paid for the catchlight.",
+    "text": "Her cousin can take the picture. You're paid for the catchlight.",
     "personas": [
       "portrait"
     ],
@@ -753,7 +796,7 @@
   },
   {
     "id": "h0122",
-    "text": "Flash looks fake? Bad flash does. Nobody ever called a window fake.",
+    "text": "Flash looks fake? Bad flash does. Nobody calls a window fake.",
     "personas": [
       "portrait",
       "beginner"
@@ -767,8 +810,22 @@
     "score": 8
   },
   {
+    "id": "h0123",
+    "text": "Does your flash age her ten years or take them off?",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
     "id": "h0124",
-    "text": "Sunset was twenty minutes ago. Guess which of these frames came last.",
+    "text": "Sunset was twenty minutes ago. Guess which frame came last.",
     "personas": [
       "portrait"
     ],
@@ -778,7 +835,7 @@
     "tone": "urgent",
     "product": "",
     "needsProof": false,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0181",
@@ -838,7 +895,7 @@
   },
   {
     "id": "h0125",
-    "text": "Finally settled in the pose. Two minutes, maybe. Now the light's wrong.",
+    "text": "She's finally settled. Two minutes, maybe. Now the light's wrong.",
     "personas": [
       "newborn"
     ],
@@ -848,7 +905,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0126",
@@ -894,7 +951,7 @@
   },
   {
     "id": "h0129",
-    "text": "What shape is your softbox after riding under the beanbag and heater?",
+    "text": "What shape is your softbox after riding under the beanbag?",
     "personas": [
       "newborn"
     ],
@@ -922,7 +979,7 @@
   },
   {
     "id": "h0131",
-    "text": "It's dark by four. She's eight days old. The window doesn't care.",
+    "text": "Dark by four. She's eight days old. The window doesn't care.",
     "personas": [
       "newborn"
     ],
@@ -950,7 +1007,7 @@
   },
   {
     "id": "h0133",
-    "text": "Studio light doesn't need a studio. Just room beside the prop bag.",
+    "text": "Studio light needs no studio. Just room beside the prop bag.",
     "personas": [
       "newborn"
     ],
@@ -964,7 +1021,7 @@
   },
   {
     "id": "h0134",
-    "text": "Third floor walkup. Beanbag, heater, prop bag, light stand. One of me.",
+    "text": "Third floor walkup. Beanbag, heater, props, light stand. One of me.",
     "personas": [
       "newborn"
     ],
@@ -1020,7 +1077,7 @@
   },
   {
     "id": "h0138",
-    "text": "POV: the nursery bulb says hospital. You flip it off and bring a window.",
+    "text": "POV: the nursery bulb says hospital. You brought your own window.",
     "personas": [
       "newborn"
     ],
@@ -1030,11 +1087,11 @@
     "tone": "empathetic",
     "product": "MagBox",
     "needsProof": false,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0139",
-    "text": "Bedside lamp, cool window, beige walls. Newborn skin is wearing all three.",
+    "text": "Bedside lamp, cool window, beige walls. Newborn skin wears all three.",
     "personas": [
       "newborn"
     ],
@@ -1075,8 +1132,22 @@
     "score": 8
   },
   {
+    "id": "h0142",
+    "text": "Studio or living room? My newborn galleries stopped giving it away.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
     "id": "h0143",
-    "text": "The window costs nothing and takes winters off. A light costs money and doesn't.",
+    "text": "Windows are free and take winters off. Lights aren't and don't.",
     "personas": [
       "newborn"
     ],
@@ -1086,7 +1157,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0144",
@@ -1118,7 +1189,7 @@
   },
   {
     "id": "h0147",
-    "text": "Sleep deprived parents notice exactly one thing in your first five minutes.",
+    "text": "Sleep deprived parents notice one thing in your first five minutes.",
     "personas": [
       "newborn"
     ],
@@ -1189,7 +1260,7 @@
   },
   {
     "id": "h0152",
-    "text": "POV: last winter's gallery was ISO 6400 and prayer. Same nursery, one light later.",
+    "text": "POV: last winter, ISO 6400 and prayer. This winter, one light.",
     "personas": [
       "newborn"
     ],
@@ -1199,11 +1270,11 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0185",
-    "text": "The nursery is nine feet wide. Where exactly does the softbox go?",
+    "text": "The nursery is nine feet wide. Where does the softbox go?",
     "personas": [
       "newborn"
     ],
@@ -1217,7 +1288,7 @@
   },
   {
     "id": "h0186",
-    "text": "The parents hired a calm person. Then you started wrestling a softbox.",
+    "text": "The parents hired a calm person. Then you wrestled a softbox.",
     "personas": [
       "newborn"
     ],
@@ -1245,7 +1316,7 @@
   },
   {
     "id": "h0188",
-    "text": "The parents apologized for how dark their apartment was. I said it didn't matter.",
+    "text": "The parents apologized for their dark apartment. I said it didn't matter.",
     "personas": [
       "newborn"
     ],
@@ -1315,7 +1386,7 @@
   },
   {
     "id": "h0033",
-    "text": "Nothing says gala like finding your dome cracked at the coat check.",
+    "text": "Nothing says gala like a cracked dome at the coat check.",
     "personas": [
       "event"
     ],
@@ -1329,7 +1400,7 @@
   },
   {
     "id": "h0034",
-    "text": "Built for doorframes, bar tops and six hours on the hot shoe.",
+    "text": "Built for doorframes and six hours on the hot shoe.",
     "personas": [
       "event"
     ],
@@ -1356,6 +1427,22 @@
     "score": 8
   },
   {
+    "id": "h0036",
+    "text": "Ceilings change every room. The bounce on your flash doesn't.",
+    "personas": [
+      "event",
+      "wedding",
+      "run-and-gun"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "MagBounce",
+    "needsProof": false,
+    "score": 7
+  },
+  {
     "id": "h0037",
     "text": "Bounce flash packs light. Ballroom ceilings eat batteries by the bag.",
     "personas": [
@@ -1371,7 +1458,7 @@
   },
   {
     "id": "h0038",
-    "text": "Security banned bags from the ballroom. My lighting kit walked in anyway.",
+    "text": "Security banned bags. My lighting kit walked in anyway.",
     "personas": [
       "event"
     ],
@@ -1441,7 +1528,7 @@
   },
   {
     "id": "h0043",
-    "text": "Purple uplights, magenta faces, and an edit nobody is paying you for.",
+    "text": "Purple uplights, magenta faces, and an edit nobody's paying you for.",
     "personas": [
       "event",
       "wedding"
@@ -1469,8 +1556,23 @@
     "score": 8
   },
   {
+    "id": "h0045",
+    "text": "Loose modifiers hide in ballroom carpet. Magnetic ones find each other.",
+    "personas": [
+      "event",
+      "wedding"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "lost-pieces",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
     "id": "h0046",
-    "text": "\"The MagGrip lives on my flash. The Velcro lives in the trash.\"",
+    "text": "\"MagGrip lives on my flash. Velcro lives in the trash.\"",
     "personas": [
       "event"
     ],
@@ -1554,7 +1656,7 @@
   },
   {
     "id": "h0053",
-    "text": "When clients say \"no flash,\" they mean flash that looks like flash.",
+    "text": "Clients who say \"no flash\" mean flash that looks like flash.",
     "personas": [
       "event",
       "wedding"
@@ -1569,7 +1671,7 @@
   },
   {
     "id": "h0054",
-    "text": "POV: you're the available light shooter. The house lights just went out.",
+    "text": "POV: you shoot available light. The house lights just went out.",
     "personas": [
       "event"
     ],
@@ -1625,7 +1727,7 @@
   },
   {
     "id": "h0090",
-    "text": "The step and repeat is glossy vinyl. Direct flash will find it.",
+    "text": "Glossy vinyl step and repeat. Direct flash will find it.",
     "personas": [
       "event"
     ],
@@ -1653,7 +1755,7 @@
   },
   {
     "id": "h0092",
-    "text": "A big white scoop on your flash looks silly. The photos don't.",
+    "text": "A big scoop on your flash looks silly. The photos don't.",
     "personas": [
       "event",
       "wedding"
@@ -1668,7 +1770,7 @@
   },
   {
     "id": "h0193",
-    "text": "200 kids. Two hours. And the coach wants a new look for seniors.",
+    "text": "200 kids. Two hours. Coach wants a new look for seniors.",
     "personas": [
       "sports"
     ],
@@ -1696,7 +1798,7 @@
   },
   {
     "id": "h0195",
-    "text": "Gym opens at 2:30. Practice starts at 3. How long is your setup?",
+    "text": "Gym opens at 2:30. Practice at 3. How long's your setup?",
     "personas": [
       "sports"
     ],
@@ -1724,7 +1826,7 @@
   },
   {
     "id": "h0197",
-    "text": "Kicked by cleats. Flattened by a lineman. Still snaps right back on.",
+    "text": "Kicked by cleats. Flattened by a lineman. Still snaps back on.",
     "personas": [
       "sports"
     ],
@@ -1738,7 +1840,7 @@
   },
   {
     "id": "h0198",
-    "text": "POV: the best serve of the day just hit your rim light.",
+    "text": "POV: the day's best serve just hit your rim light.",
     "personas": [
       "sports"
     ],
@@ -1793,6 +1895,20 @@
     "score": 7
   },
   {
+    "id": "h0202",
+    "text": "Big strobes for gym portraits? Yours are idling at 1/32 power.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
     "id": "h0203",
     "text": "200 athletes, two hours: 36 seconds each. Spend none on Velcro.",
     "personas": [
@@ -1836,7 +1952,7 @@
   },
   {
     "id": "h0206",
-    "text": "Heron across the pond at dusk. My flash gave up halfway there.",
+    "text": "Heron across the pond at dusk. My flash gave up halfway.",
     "personas": [
       "sports"
     ],
@@ -1864,7 +1980,7 @@
   },
   {
     "id": "h0208",
-    "text": "The gel for green gym lights is not the one you'd guess.",
+    "text": "The gel for green gym lights isn't the one you'd guess.",
     "personas": [
       "sports"
     ],
@@ -1934,7 +2050,7 @@
   },
   {
     "id": "h0214",
-    "text": "85 teenagers in shoulder pads are reviewing your setup time. Out loud.",
+    "text": "85 teenagers in shoulder pads are reviewing your setup. Out loud.",
     "personas": [
       "sports"
     ],
@@ -1962,7 +2078,7 @@
   },
   {
     "id": "h0216",
-    "text": "You handed them over. They look like every school photo since 1998.",
+    "text": "You delivered them. They look like every school photo since 1998.",
     "personas": [
       "sports"
     ],
@@ -1972,11 +2088,11 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0217",
-    "text": "POV: you own a nice camera, so now you're the team photographer.",
+    "text": "POV: you own a nice camera, so you're the team photographer.",
     "personas": [
       "sports",
       "hobbyist",
@@ -1991,8 +2107,22 @@
     "score": 8
   },
   {
+    "id": "h0218",
+    "text": "Gym 'available light' is bad flash that never turns off.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "light-spill",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
     "id": "h0219",
-    "text": "Last year's team banner looked like driver's license photos in matching jerseys.",
+    "text": "Last year's banner looked like driver's license photos in matching jerseys.",
     "personas": [
       "sports"
     ],
@@ -2006,7 +2136,7 @@
   },
   {
     "id": "h0220",
-    "text": "Look behind your athlete. Bleachers and an exit sign, or pure black?",
+    "text": "Behind your athlete: bleachers and an exit sign, or pure black?",
     "personas": [
       "sports"
     ],
@@ -2076,7 +2206,7 @@
   },
   {
     "id": "h0221",
-    "text": "POV: the client says \"can we try it moodier?\" and you're done before the question mark.",
+    "text": "POV: \"Can we go moodier?\" You're done before the question mark.",
     "personas": [
       "commercial"
     ],
@@ -2086,11 +2216,11 @@
     "tone": "witty",
     "product": "MagGrid",
     "needsProof": false,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0222",
-    "text": "Forty products, courier at five. How many looks does each one get?",
+    "text": "Forty products, courier at five. How many looks does each get?",
     "personas": [
       "commercial"
     ],
@@ -2132,7 +2262,7 @@
   },
   {
     "id": "h0226",
-    "text": "Called it overpriced. It's the one thing on set I've never replaced.",
+    "text": "Called it overpriced. It's the one thing I've never replaced.",
     "personas": [
       "commercial"
     ],
@@ -2216,7 +2346,7 @@
   },
   {
     "id": "h0232",
-    "text": "40 lighting changes, three minutes each. Two billable hours of taping gels.",
+    "text": "40 lighting changes, three minutes each. Two billable hours taping gels.",
     "personas": [
       "commercial"
     ],
@@ -2286,7 +2416,7 @@
   },
   {
     "id": "h0238",
-    "text": "Grids, snoot, gels, one drawer. The box of mystery adapters can go.",
+    "text": "Grids, snoot, gels, one drawer. The mystery adapters can go.",
     "personas": [
       "commercial"
     ],
@@ -2300,7 +2430,7 @@
   },
   {
     "id": "h0239",
-    "text": "You can't invoice the hour spent building a snoot. So who paid?",
+    "text": "You can't invoice the hour spent building a snoot. Who paid?",
     "personas": [
       "commercial"
     ],
@@ -2310,6 +2440,20 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0240",
+    "text": "\"My max was twelve products a day. Did twenty on Tuesday.\"",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "slow-setup",
+    "format": "testimonial",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
     "score": 8
   },
   {
@@ -2342,7 +2486,7 @@
   },
   {
     "id": "h0243",
-    "text": "The art director was coming. My flags were cut from cereal boxes.",
+    "text": "The art director was coming. My flags were cereal boxes.",
     "personas": [
       "commercial"
     ],
@@ -2398,7 +2542,7 @@
   },
   {
     "id": "h0247",
-    "text": "The client thought I swapped backdrops between frames. I never touched it.",
+    "text": "The client thought I swapped backdrops. I never touched it.",
     "personas": [
       "commercial"
     ],
@@ -2439,6 +2583,20 @@
     "score": 8
   },
   {
+    "id": "h0282",
+    "text": "POV: the client pulls out a Pantone chip. You don't flinch.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "gels-color",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
     "id": "h0283",
     "text": "Your black background is charcoal. That's spill.",
     "personas": [
@@ -2468,7 +2626,7 @@
   },
   {
     "id": "h0249",
-    "text": "Pop, pop, done. Swap modifiers on the walk to the next room.",
+    "text": "Pop, pop, done. Swap modifiers walking to the next room.",
     "personas": [
       "real-estate"
     ],
@@ -2496,7 +2654,7 @@
   },
   {
     "id": "h0251",
-    "text": "Modifiers slow flambient down? Not when the grip never leaves the flash.",
+    "text": "Modifiers slow flambient? Not when the grip never leaves the flash.",
     "personas": [
       "real-estate"
     ],
@@ -2524,7 +2682,7 @@
   },
   {
     "id": "h0253",
-    "text": "POV: your flash lives in the passenger footwell and hits tile weekly.",
+    "text": "POV: your flash lives in the footwell and hits tile weekly.",
     "personas": [
       "real-estate"
     ],
@@ -2538,7 +2696,7 @@
   },
   {
     "id": "h0254",
-    "text": "Hot car, all summer. The plastic cap cracks. The silicone springs back.",
+    "text": "Hot car, all summer. Plastic cracks. Silicone springs back.",
     "personas": [
       "real-estate"
     ],
@@ -2548,7 +2706,7 @@
     "tone": "expert",
     "product": "MagSphere",
     "needsProof": true,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0255",
@@ -2678,7 +2836,7 @@
   },
   {
     "id": "h0264",
-    "text": "Tungsten cans, daylight windows. How long is that color fix per image?",
+    "text": "Tungsten cans, daylight windows. How long is that fix per image?",
     "personas": [
       "real-estate"
     ],
@@ -2692,7 +2850,7 @@
   },
   {
     "id": "h0265",
-    "text": "Powder room speedlight, great room strobe. Your hands can't tell the difference.",
+    "text": "Powder room speedlight, great room strobe. Your hands can't tell.",
     "personas": [
       "real-estate"
     ],
@@ -2706,7 +2864,7 @@
   },
   {
     "id": "h0266",
-    "text": "\"Figured it wouldn't fit, and I shoot houses, not brides. Wrong twice.\"",
+    "text": "\"Figured it wouldn't fit. I shoot houses, not brides. Wrong twice.\"",
     "personas": [
       "real-estate"
     ],
@@ -2716,11 +2874,11 @@
     "tone": "bold",
     "product": "",
     "needsProof": true,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0267",
-    "text": "Bare bounce handles most rooms free. Agents pay for all of them.",
+    "text": "Bounce handles most rooms free. Agents pay for all of them.",
     "personas": [
       "real-estate"
     ],
@@ -2790,7 +2948,7 @@
   },
   {
     "id": "h0272",
-    "text": "POV: the homeowner stayed home and is following you room to room.",
+    "text": "POV: the homeowner is following you room to room.",
     "personas": [
       "real-estate"
     ],
@@ -2800,11 +2958,11 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0273",
-    "text": "Tried flash once. A white blob in every window. Back to brackets.",
+    "text": "Tried flash once. White blob in every window. Back to brackets.",
     "personas": [
       "real-estate"
     ],
@@ -2815,6 +2973,20 @@
     "product": "",
     "needsProof": true,
     "score": 8
+  },
+  {
+    "id": "h0274",
+    "text": "One thing in every bedroom snitches on bad flash. Look up.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "harsh-flash",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
   },
   {
     "id": "h0275",
@@ -2888,7 +3060,7 @@
   },
   {
     "id": "h0288",
-    "text": "Bathroom mirror, glass shower. Guess where your flash just signed its name.",
+    "text": "Bathroom mirror, glass shower. Guess where your flash signed its name.",
     "personas": [
       "real-estate"
     ],
@@ -2930,7 +3102,7 @@
   },
   {
     "id": "h0291",
-    "text": "Setup time on Christmas morning: zero. The grip lives on the flash.",
+    "text": "Christmas morning setup time: zero. The grip lives on the flash.",
     "personas": [
       "hobbyist"
     ],
@@ -2959,7 +3131,7 @@
   },
   {
     "id": "h0293",
-    "text": "My toddler wore it as a hat, then threw it like a frisbee.",
+    "text": "My toddler used it as a hat, then a frisbee.",
     "personas": [
       "hobbyist"
     ],
@@ -2969,7 +3141,7 @@
     "tone": "witty",
     "product": "MagSphere",
     "needsProof": true,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0294",
@@ -3030,7 +3202,7 @@
   },
   {
     "id": "h0298",
-    "text": "Rigid dome: half the camera bag. Silicone: folds flat beside the lens.",
+    "text": "Rigid dome: half the bag. Silicone: folds flat beside the lens.",
     "personas": [
       "hobbyist"
     ],
@@ -3044,7 +3216,7 @@
   },
   {
     "id": "h0299",
-    "text": "Grandma held the baby for the first time. Then you saw the photo.",
+    "text": "Grandma's first time holding the baby. Then you saw the photo.",
     "personas": [
       "hobbyist"
     ],
@@ -3086,7 +3258,7 @@
   },
   {
     "id": "h0302",
-    "text": "POV: your teenager holds the flash, sighing. Your best photo all year.",
+    "text": "POV: your teenager holds the flash, sighing. Best photo all year.",
     "personas": [
       "hobbyist"
     ],
@@ -3115,7 +3287,7 @@
   },
   {
     "id": "h0304",
-    "text": "Halloween costumes, dark hallway, one red gel. Ever lit anything for fun?",
+    "text": "Halloween, dark hallway, one red gel. Ever lit anything for fun?",
     "personas": [
       "hobbyist"
     ],
@@ -3229,6 +3401,21 @@
     "score": 8
   },
   {
+    "id": "h0313",
+    "text": "Bare flash gets groans. Soft flash gets 'send me that one.'",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "us-vs-them",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
     "id": "h0314",
     "text": "POV: you check the screen. Dinner looks like a crime scene.",
     "personas": [
@@ -3259,7 +3446,7 @@
   },
   {
     "id": "h0316",
-    "text": "Party's Saturday. That black outline on the wall behind every kid? Optional.",
+    "text": "Party's Saturday. That black outline behind every kid? Optional.",
     "personas": [
       "hobbyist"
     ],
@@ -3287,7 +3474,7 @@
   },
   {
     "id": "h0402",
-    "text": "Nobody frames the photo where the cake is lit like a mugshot.",
+    "text": "Nobody frames the cake photo lit like a mugshot.",
     "personas": [
       "hobbyist"
     ],
@@ -3297,7 +3484,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0403",
@@ -3315,6 +3502,20 @@
     "score": 10
   },
   {
+    "id": "h0317",
+    "text": "Do you apologize to clients whenever the flash comes out?",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "fear-of-flash",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
     "id": "h0318",
     "text": "First paid indoor session. Client waiting. Flash manual open on my phone.",
     "personas": [
@@ -3330,7 +3531,7 @@
   },
   {
     "id": "h0319",
-    "text": "Ratios, guide numbers, triggers. You wanted a photo, not a math class.",
+    "text": "Ratios, guide numbers. You wanted a photo, not a math class.",
     "personas": [
       "beginner",
       "hobbyist"
@@ -3374,8 +3575,23 @@
     "score": 7
   },
   {
+    "id": "h0322",
+    "text": "POV: you bubble wrapped the only gear you own that bounces.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
     "id": "h0323",
-    "text": "The two step flash recipe that works in almost any ordinary room.",
+    "text": "The two step flash recipe for almost any ordinary room.",
     "personas": [
       "beginner",
       "hobbyist"
@@ -3419,7 +3635,7 @@
   },
   {
     "id": "h0326",
-    "text": "You picture stands and a cart. Day one fits a jacket pocket.",
+    "text": "You picture stands and carts. Day one fits a jacket pocket.",
     "personas": [
       "beginner"
     ],
@@ -3448,7 +3664,7 @@
   },
   {
     "id": "h0328",
-    "text": "I typed the reply three times. What I sent was \"I'm not available.\"",
+    "text": "I typed the reply three times. I sent \"I'm not available.\"",
     "personas": [
       "beginner"
     ],
@@ -3458,7 +3674,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": true,
-    "score": 9
+    "score": 10
   },
   {
     "id": "h0329",
@@ -3476,7 +3692,7 @@
   },
   {
     "id": "h0330",
-    "text": "You've seen great flash photos. You just assumed they were natural light.",
+    "text": "You've seen great flash photos. You assumed they were natural light.",
     "personas": [
       "beginner",
       "newborn"
@@ -3521,7 +3737,7 @@
   },
   {
     "id": "h0333",
-    "text": "Hundreds of diffusers online. Zero instructions. How were you supposed to choose?",
+    "text": "Hundreds of diffusers. Zero instructions. How were you supposed to choose?",
     "personas": [
       "beginner"
     ],
@@ -3535,7 +3751,7 @@
   },
   {
     "id": "h0334",
-    "text": "\"No name flash off Amazon. Measured it twice before ordering. Fits fine.\"",
+    "text": "\"No name flash off Amazon. Measured it twice. Fits fine.\"",
     "personas": [
       "beginner"
     ],
@@ -3620,7 +3836,7 @@
   },
   {
     "id": "h0340",
-    "text": "Dusk. The others pulled out flashes. I pretended to check my settings.",
+    "text": "Dusk. Everyone pulled out flashes. I pretended to check my settings.",
     "personas": [
       "beginner"
     ],
@@ -3630,7 +3846,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": true,
-    "score": 9
+    "score": 10
   },
   {
     "id": "h0341",
@@ -3649,7 +3865,7 @@
   },
   {
     "id": "h0342",
-    "text": "Most awful first flash photos share one cause. It's not a setting.",
+    "text": "Most awful first flash photos share one cause. Not a setting.",
     "personas": [
       "beginner",
       "hobbyist"
@@ -3679,7 +3895,7 @@
   },
   {
     "id": "h0344",
-    "text": "Last winter: done by four. This winter: evening sessions on the books.",
+    "text": "Last winter: done by four. This winter: evening sessions booked.",
     "personas": [
       "beginner",
       "portrait",
@@ -3709,7 +3925,7 @@
   },
   {
     "id": "h0405",
-    "text": "You don't need to understand your flash to take one good photo.",
+    "text": "You don't need to understand flash to take one good photo.",
     "personas": [
       "beginner",
       "hobbyist"
@@ -3737,8 +3953,22 @@
     "score": 8
   },
   {
+    "id": "h0345",
+    "text": "One flash twists, one clips, one straps. Magnets: snap, snap, snap.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "fiddly-attachments",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
     "id": "h0346",
-    "text": "Three lights, two brands. Can one grid move between them right now?",
+    "text": "Three lights, two brands. Can one grid move between them?",
     "personas": [
       "pro-switcher",
       "wedding"
@@ -3783,7 +4013,7 @@
   },
   {
     "id": "h0349",
-    "text": "My new flash's free barn doors lost a hinge mid cocktail hour.",
+    "text": "My flash's free barn doors lost a hinge mid cocktail hour.",
     "personas": [
       "pro-switcher"
     ],
@@ -3811,7 +4041,7 @@
   },
   {
     "id": "h0351",
-    "text": "New flash, new modifiers. Suddenly your own light looks like someone else's.",
+    "text": "New flash, new modifiers. Suddenly your light looks like someone else's.",
     "personas": [
       "pro-switcher"
     ],
@@ -3854,7 +4084,7 @@
   },
   {
     "id": "h0354",
-    "text": "Two flash brands means two of every modifier. Still just one shoulder.",
+    "text": "Two flash brands means two of every modifier. Still one shoulder.",
     "personas": [
       "pro-switcher"
     ],
@@ -3868,7 +4098,7 @@
   },
   {
     "id": "h0355",
-    "text": "Night before the wedding. New round head flash. The modifier won't fit.",
+    "text": "Night before the wedding. New round head flash. Modifier won't fit.",
     "personas": [
       "pro-switcher",
       "wedding"
@@ -3897,7 +4127,7 @@
   },
   {
     "id": "h0357",
-    "text": "AK-R1: great value, stops at Godox. MagMod: costs more, grows into softboxes and strobes.",
+    "text": "AK-R1: great value, Godox only. MagMod: pricier, grows into softboxes and strobes.",
     "personas": [
       "pro-switcher"
     ],
@@ -3922,6 +4152,20 @@
     "product": "",
     "needsProof": true,
     "score": 8
+  },
+  {
+    "id": "h0359",
+    "text": "Never cut another gel to fit a flash you'll eventually sell.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "gels-color",
+    "painPoint": "lost-pieces",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
   },
   {
     "id": "h0360",
@@ -3954,7 +4198,7 @@
   },
   {
     "id": "h0362",
-    "text": "Every flash brand you ever shot left a layer in the bin.",
+    "text": "Every flash brand you've shot left a layer in the bin.",
     "personas": [
       "pro-switcher"
     ],
@@ -3982,7 +4226,7 @@
   },
   {
     "id": "h0364",
-    "text": "What have you spent on modifiers for flashes you no longer own?",
+    "text": "What have you spent on modifiers for flashes you've sold?",
     "personas": [
       "pro-switcher"
     ],
@@ -3992,7 +4236,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0365",
@@ -4040,7 +4284,7 @@
   },
   {
     "id": "h0368",
-    "text": "Profoto Clic: beautiful, and Profoto only. MagMod: magnets for the flash you own.",
+    "text": "Profoto Clic: beautiful, Profoto only. MagMod: magnets for the flash you own.",
     "personas": [
       "pro-switcher"
     ],
@@ -4054,7 +4298,7 @@
   },
   {
     "id": "h0369",
-    "text": "Will it actually fit a round head this time? Here's the list.",
+    "text": "Will it fit a round head this time? Here's the list.",
     "personas": [
       "pro-switcher"
     ],
@@ -4137,6 +4381,20 @@
     "score": 8
   },
   {
+    "id": "h0409",
+    "text": "Same brand, newer flash. You still rebought every modifier.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "mismatched-mounts",
+    "format": "pain-callout",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
     "id": "h0153",
     "text": "POV: the helicopter's waiting. The couple wants one more look.",
     "personas": [
@@ -4152,7 +4410,7 @@
   },
   {
     "id": "h0154",
-    "text": "No second shooter. No assistant. How many hands does your modifier need?",
+    "text": "No assistant. How many hands does your modifier need?",
     "personas": [
       "travel",
       "run-and-gun"
@@ -4210,7 +4468,7 @@
   },
   {
     "id": "h0158",
-    "text": "Pack it under the hiking boots. It was made to be crushed.",
+    "text": "Pack it under the hiking boots. It's made to be crushed.",
     "personas": [
       "travel"
     ],
@@ -4224,7 +4482,7 @@
   },
   {
     "id": "h0159",
-    "text": "The ceiling is a 400 year old fresco. What color's your bounce?",
+    "text": "The ceiling's a 400 year old fresco. What color's your bounce?",
     "personas": [
       "travel",
       "wedding"
@@ -4239,7 +4497,7 @@
   },
   {
     "id": "h0160",
-    "text": "\"Cenote in Mexico, castle in Scotland. Skin tones match. I checked twice.\"",
+    "text": "\"Mexican cenote, Scottish castle. Skin tones match. I checked twice.\"",
     "personas": [
       "travel"
     ],
@@ -4267,7 +4525,7 @@
   },
   {
     "id": "h0162",
-    "text": "Softbox didn't fit the carry on. So the shot stayed home too.",
+    "text": "Softbox didn't fit the carry on. The shot stayed home too.",
     "personas": [
       "travel"
     ],
@@ -4337,7 +4595,7 @@
   },
   {
     "id": "h0167",
-    "text": "Every country has ugly bulbs. Six flat gels travel beside your passport.",
+    "text": "Every country has ugly bulbs. Six gels fit beside your passport.",
     "personas": [
       "travel"
     ],
@@ -4394,7 +4652,7 @@
   },
   {
     "id": "h0171",
-    "text": "I have receipts for the same photo umbrella in three different currencies.",
+    "text": "I have receipts for the same photo umbrella in three currencies.",
     "personas": [
       "travel"
     ],
@@ -4436,7 +4694,7 @@
   },
   {
     "id": "h0174",
-    "text": "Say four baggage throws a flight. Twenty flights a year. Pack for eighty.",
+    "text": "Say four baggage throws a flight. Twenty flights. Pack for eighty.",
     "personas": [
       "travel"
     ],
@@ -4478,7 +4736,7 @@
   },
   {
     "id": "h0177",
-    "text": "The couple wanted campfire portraits. Did you talk them into sunrise instead?",
+    "text": "The couple wanted campfire portraits. Did you talk them into sunrise?",
     "personas": [
       "travel"
     ],
@@ -4492,7 +4750,7 @@
   },
   {
     "id": "h0179",
-    "text": "Palapa reception after sunset. Ghost faces, black ocean, no string lights anywhere.",
+    "text": "Palapa reception after sunset. Ghost faces, black ocean, no string lights.",
     "personas": [
       "travel"
     ],
@@ -4576,7 +4834,7 @@
   },
   {
     "id": "h0057",
-    "text": "Change your whole lighting look while the bouquet's still in the air.",
+    "text": "Change your whole lighting look before the bouquet lands.",
     "personas": [
       "run-and-gun",
       "wedding"
@@ -4587,7 +4845,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0058",
@@ -4720,7 +4978,7 @@
   },
   {
     "id": "h0067",
-    "text": "Last Saturday, how many moments ended while your modifier was half on?",
+    "text": "Last Saturday, how many moments ended with your modifier half on?",
     "personas": [
       "run-and-gun",
       "wedding"
@@ -4735,7 +4993,7 @@
   },
   {
     "id": "h0068",
-    "text": "POV: gimbal rolling, the bar erupts, three seconds to fix your flash.",
+    "text": "POV: gimbal rolling, bar erupts, three seconds to fix your flash.",
     "personas": [
       "run-and-gun"
     ],
@@ -4835,7 +5093,7 @@
   },
   {
     "id": "h0076",
-    "text": "Strap kit: cheaper, skipped half the night. Magnet kit: pricier, used every frame.",
+    "text": "Straps: cheaper, skipped half the night. Magnets: pricier, used every frame.",
     "personas": [
       "run-and-gun"
     ],
@@ -4849,7 +5107,7 @@
   },
   {
     "id": "h0077",
-    "text": "\"Sprinted backwards down the exit line. Looked down. Grid was still on.\"",
+    "text": "\"Sprinted backwards down the exit line. Looked down. Grid still on.\"",
     "personas": [
       "run-and-gun",
       "wedding"
@@ -4907,7 +5165,7 @@
   },
   {
     "id": "h0081",
-    "text": "You fired one flash. The whole table stopped laughing and started posing.",
+    "text": "You fired one flash. The table stopped laughing and started posing.",
     "personas": [
       "run-and-gun"
     ],
@@ -4949,7 +5207,7 @@
   },
   {
     "id": "h0084",
-    "text": "Rooftop, dusk. Skyline or her face, never both. Then came frame two.",
+    "text": "Rooftop, dusk. Skyline or her face, never both. Then frame two.",
     "personas": [
       "run-and-gun",
       "event"
@@ -4964,7 +5222,7 @@
   },
   {
     "id": "h0093",
-    "text": "If you set the camera down, it's a project, not a modifier.",
+    "text": "Set the camera down and it's a project, not a modifier.",
     "personas": [
       "run-and-gun"
     ],
@@ -4974,11 +5232,11 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0094",
-    "text": "Five second rule: if the setup takes longer, the shot gets skipped.",
+    "text": "Five second rule: if setup takes longer, the shot gets skipped.",
     "personas": [
       "run-and-gun"
     ],
@@ -4992,7 +5250,7 @@
   },
   {
     "id": "h0095",
-    "text": "No assistant. No light stand. Just a left arm and a magnet.",
+    "text": "No assistant. No light stand. A left arm and a magnet.",
     "personas": [
       "run-and-gun"
     ],
@@ -5048,7 +5306,7 @@
   },
   {
     "id": "h0375",
-    "text": "Twelve students. Twelve softboxes. Half your workshop morning gone before anyone shoots.",
+    "text": "Twelve students. Twelve softboxes. Half the morning gone before anyone shoots.",
     "personas": [
       "educator"
     ],
@@ -5058,7 +5316,7 @@
     "tone": "empathetic",
     "product": "MagBox",
     "needsProof": false,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0376",
@@ -5104,7 +5362,7 @@
   },
   {
     "id": "h0379",
-    "text": "What works in class should work in their living room on Monday.",
+    "text": "What works in class should work in their living room Monday.",
     "personas": [
       "educator"
     ],
@@ -5132,7 +5390,7 @@
   },
   {
     "id": "h0381",
-    "text": "A full day of lighting demos, one carry on. Here's what's inside.",
+    "text": "A day of lighting demos, one carry on. Here's what's inside.",
     "personas": [
       "educator"
     ],
@@ -5160,7 +5418,7 @@
   },
   {
     "id": "h0383",
-    "text": "How many students leave inspired and never take the flash out again?",
+    "text": "How many students leave inspired and never touch the flash again?",
     "personas": [
       "educator"
     ],
@@ -5170,7 +5428,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0384",
@@ -5216,7 +5474,7 @@
   },
   {
     "id": "h0387",
-    "text": "POV: you skip the Kelvin slide and snap on a CTO instead.",
+    "text": "POV: you skip the Kelvin slide and snap on a CTO.",
     "personas": [
       "educator"
     ],
@@ -5272,7 +5530,7 @@
   },
   {
     "id": "h0392",
-    "text": "$5,000 is what students guess my demo kit cost. Try about $200.",
+    "text": "$5,000: what students guess my demo kit cost. Try about $200.",
     "personas": [
       "educator"
     ],
@@ -5286,7 +5544,7 @@
   },
   {
     "id": "h0393",
-    "text": "\"I showed up scared of my own speedlight. I shoot receptions now.\"",
+    "text": "\"Showed up scared of my own speedlight. I shoot receptions now.\"",
     "personas": [
       "educator",
       "beginner"
@@ -5399,7 +5657,7 @@
   },
   {
     "id": "h0410",
-    "text": "The best flash lesson is ten seconds long and has no slides.",
+    "text": "The best flash lesson is ten seconds long. No slides.",
     "personas": [
       "educator"
     ],
@@ -5409,7 +5667,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": true,
-    "score": 8
+    "score": 9
   },
   {
     "id": "h0411",
