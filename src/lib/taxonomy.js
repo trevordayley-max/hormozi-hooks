@@ -1,7 +1,10 @@
 // Taxonomy helpers. Nothing in here knows a specific persona, angle, format, tone or pain point id.
 // Everything is driven by whatever src/data/taxonomy.json contains at build time.
 
-import { tokenize, stem, STOPWORDS } from './text.js'
+import { tokenize, stem } from './text.js'
+
+// Only the smallest words are ignored here: taxonomy labels are short, so words like "before" matter.
+const LABEL_NOISE = new Set(['a', 'an', 'the', 'of', 'on', 'in', 'to', 'and', 'or', 'is', 'are', 'for', 'with', 'too', 'at', 'by', 'it', 'its'])
 
 /** The five filter dimensions. `key` is the taxonomy list name, `hookField` the field on a hook. */
 export const DIMENSIONS = [
@@ -109,7 +112,7 @@ export function entryTokens(entry, { includeDescription = false } = {}) {
   if (Array.isArray(entry.keywords)) parts.push(entry.keywords.join(' '))
   if (includeDescription) parts.push(entry.description || '')
   return tokenize(parts.join(' '))
-    .filter((t) => !STOPWORDS.has(t) && t.length > 1)
+    .filter((t) => !LABEL_NOISE.has(t) && t.length > 1)
     .map(stem)
 }
 

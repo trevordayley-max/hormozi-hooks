@@ -1,0 +1,3315 @@
+{
+  "groups": [
+    {
+      "writer": 1,
+      "personas": [
+        "wedding",
+        "event",
+        "run-and-gun"
+      ]
+    },
+    {
+      "writer": 2,
+      "personas": [
+        "portrait",
+        "newborn",
+        "travel"
+      ]
+    },
+    {
+      "writer": 3,
+      "personas": [
+        "sports",
+        "commercial",
+        "real-estate"
+      ]
+    },
+    {
+      "writer": 4,
+      "personas": [
+        "hobbyist",
+        "beginner",
+        "pro-switcher",
+        "educator"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot": "wedding-01",
+      "persona": "wedding",
+      "angle": "speed-on-set",
+      "format": "pov",
+      "painPoint": "missed-moment",
+      "tone": "urgent",
+      "brief": "Ninety seconds before the grand entrance and the look has to go from soft room fill to a tight grid. Show the one snap swap: MagSphere 2 off, MagGrid 2 on, eyes still on the door."
+    },
+    {
+      "slot": "wedding-02",
+      "persona": "wedding",
+      "angle": "speed-on-set",
+      "format": "us-vs-them",
+      "painPoint": "fiddly-attachments",
+      "tone": "witty",
+      "brief": "Toasts are underway and a shooter is peeling Velcro in the dark, loud enough for the head table to hear. Contrast straps and Velcro with a silent magnet snap. Factual, no brand named."
+    },
+    {
+      "slot": "wedding-03",
+      "persona": "wedding",
+      "angle": "setup-time",
+      "format": "stat",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "Room flip between dinner and dancing: MagBox Pro softbox light up in seconds versus minutes of rods and speedrings. The seconds versus minutes figure comes from a review excerpt, not section 9, so this line needs proof."
+    },
+    {
+      "slot": "wedding-04",
+      "persona": "wedding",
+      "angle": "setup-time",
+      "format": "story-opener",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "Open mid scene: the planner says night portraits now have four minutes because the sparkler exit moved up. The light was standing before the couple reached the door."
+    },
+    {
+      "slot": "wedding-05",
+      "persona": "wedding",
+      "angle": "durability",
+      "format": "bold-claim",
+      "painPoint": "fragile-gear",
+      "tone": "bold",
+      "brief": "A wedding day is twelve hours of gear being dropped, sat on and stuffed back in the bag. Claim silicone that squashes flat and springs back ready to shoot. Never say indestructible."
+    },
+    {
+      "slot": "wedding-06",
+      "persona": "wedding",
+      "angle": "durability",
+      "format": "testimonial",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "Voice of an owner who has shot season after season on the same set since the early Kickstarter days and calls it an everyday pro tool. Believable customer voice, no invented name, needs proof."
+    },
+    {
+      "slot": "wedding-07",
+      "persona": "wedding",
+      "angle": "consistency",
+      "format": "question",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "bold",
+      "brief": "The ceiling was black. Again. Ask what the plan is when the bounce trick fails, with MagSphere 2 or MagBounce 2 as the answer waiting behind the question."
+    },
+    {
+      "slot": "wedding-08",
+      "persona": "wedding",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "inconsistent-results",
+      "tone": "empathetic",
+      "brief": "A barn one Saturday, a ballroom the next, a hotel basement after that, and a different result every time. Name the Friday night anxiety of not knowing whether the light will work."
+    },
+    {
+      "slot": "wedding-09",
+      "persona": "wedding",
+      "angle": "portability",
+      "format": "pov",
+      "painPoint": "bulky-kit",
+      "tone": "witty",
+      "brief": "POV: second floor ceremony, no elevator, and you are not the one hauling a rolling case of softboxes up the stairs because your whole lighting kit rides in one pouch."
+    },
+    {
+      "slot": "wedding-10",
+      "persona": "wedding",
+      "angle": "portability",
+      "format": "contrarian",
+      "painPoint": "bulky-kit",
+      "tone": "expert",
+      "brief": "Challenge the belief that great reception light needs a cart of stands and softboxes. Two flashes with spheres, grids, a snoot and gels cover ceremony through dance floor (the Wedding Pro Bundle idea)."
+    },
+    {
+      "slot": "wedding-11",
+      "persona": "wedding",
+      "angle": "missed-shots",
+      "format": "pain-callout",
+      "painPoint": "missed-moment",
+      "tone": "urgent",
+      "brief": "The dip at the end of the first dance happened while you were digging in the bag for a gel. Name the regret of the one frame the couple will never get."
+    },
+    {
+      "slot": "wedding-12",
+      "persona": "wedding",
+      "angle": "missed-shots",
+      "format": "curiosity-gap",
+      "painPoint": "missed-moment",
+      "tone": "bold",
+      "brief": "Tease the reason some wedding photographers never skip the creative shot at a reception: their setup is short enough that it actually happens. Hold back the how."
+    },
+    {
+      "slot": "wedding-13",
+      "persona": "wedding",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "flat-boring-light",
+      "tone": "witty",
+      "brief": "The ring shot that makes couples ask how did you do that: a tight circle of light on the rings from a MagSnoot 2 on a reception table. Tease the trick, do not explain it."
+    },
+    {
+      "slot": "wedding-14",
+      "persona": "wedding",
+      "angle": "creative-looks",
+      "format": "story-opener",
+      "painPoint": "no-reach",
+      "tone": "expert",
+      "brief": "Harsh midday sun, the couple far out on a hillside, the flash way back at camera position. Open on that scene and let MagBeam reach be the turn. Do not cite any stop gain number."
+    },
+    {
+      "slot": "wedding-15",
+      "persona": "wedding",
+      "angle": "gels-color",
+      "format": "pov",
+      "painPoint": "color-mismatch",
+      "tone": "witty",
+      "brief": "POV: the DJ just turned the uplights purple and the house lights tungsten orange. You snap on a CTO from the Pro Correction Gels and keep shooting."
+    },
+    {
+      "slot": "wedding-16",
+      "persona": "wedding",
+      "angle": "gels-color",
+      "format": "us-vs-them",
+      "painPoint": "lost-pieces",
+      "tone": "expert",
+      "brief": "Flimsy gel sheets and gaffer tape that vanish in a dark reception versus rigid magnetic gels that stack with no holder. Compare on facts, and do not promise pieces can never be lost."
+    },
+    {
+      "slot": "wedding-17",
+      "persona": "wedding",
+      "angle": "ecosystem",
+      "format": "bold-claim",
+      "painPoint": "mismatched-mounts",
+      "tone": "bold",
+      "brief": "Three lights, one system: the on camera flash, the off camera AD200 and the softbox all take the same magnetic modifiers. Claim one kit for the full wedding day."
+    },
+    {
+      "slot": "wedding-18",
+      "persona": "wedding",
+      "angle": "ecosystem",
+      "format": "question",
+      "painPoint": "fit-doubt",
+      "tone": "empathetic",
+      "brief": "The round head worry: will it actually fit my flash? Ask it out loud, acknowledge the doubt and point to MagGrip 2, built for round heads, and the published fit guide. Never say fits everything."
+    },
+    {
+      "slot": "wedding-19",
+      "persona": "wedding",
+      "angle": "value-vs-cost",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "Yes, it costs more than a diffuser cap, times three lights. Flip it: the expensive modifier is the one that cracks in June or stays in the bag at the reception because it is slow."
+    },
+    {
+      "slot": "wedding-20",
+      "persona": "wedding",
+      "angle": "value-vs-cost",
+      "format": "stat",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "Professional Flash Kit 2: five pieces for about $200, built to cover a full wedding day (section 9). The price is a rough list price, so keep it approximate and never call it cheap."
+    },
+    {
+      "slot": "wedding-21",
+      "persona": "wedding",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "fiddly-attachments",
+      "tone": "bold",
+      "brief": "Founded in 2013 by a working wedding photographer after one long, grueling wedding (section 9). The launch idea was magnets, not Velcro. Lead with the year and use the origin as proof this was designed at receptions, not in a lab."
+    },
+    {
+      "slot": "wedding-22",
+      "persona": "wedding",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "empathetic",
+      "brief": "Customer voice of a wedding shooter who reaches for MagBounce 2 at outdoor receptions when there is no place to bounce the flash. Echo the review language, no invented name, needs proof."
+    },
+    {
+      "slot": "wedding-23",
+      "persona": "wedding",
+      "angle": "identity-status",
+      "format": "pov",
+      "painPoint": "watched-while-fumbling",
+      "tone": "bold",
+      "brief": "POV: the venue coordinator is panicking about the timeline, the band is late, and you are the calmest person in the room because your light is already sorted."
+    },
+    {
+      "slot": "wedding-24",
+      "persona": "wedding",
+      "angle": "identity-status",
+      "format": "contrarian",
+      "painPoint": "flat-boring-light",
+      "tone": "witty",
+      "brief": "Challenge \"I already bounce, I'm fine\". Bounce gives safe light. Safe light does not make the portfolio shot that books next year's couples."
+    },
+    {
+      "slot": "wedding-25",
+      "persona": "wedding",
+      "angle": "fear-of-flash",
+      "format": "question",
+      "painPoint": "flash-kills-mood",
+      "tone": "empathetic",
+      "brief": "For the wedding shooter who avoids flash because it flattens a candlelit room: ask what if flash could keep the mood instead. Gels and grids preserve the room. Invite, never shame."
+    },
+    {
+      "slot": "wedding-26",
+      "persona": "wedding",
+      "angle": "fear-of-flash",
+      "format": "story-opener",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Open with a first reception gone wrong: deer in headlights guests, a black hole background, and the flash going back in the bag for a year. Then the turn."
+    },
+    {
+      "slot": "wedding-27",
+      "persona": "wedding",
+      "angle": "before-after",
+      "format": "pain-callout",
+      "painPoint": "flash-kills-mood",
+      "tone": "bold",
+      "brief": "Call out the before: exposed only for the flash, the beautiful reception space turned into a black cave. The after is the room glowing behind the couple."
+    },
+    {
+      "slot": "wedding-28",
+      "persona": "wedding",
+      "angle": "before-after",
+      "format": "curiosity-gap",
+      "painPoint": "harsh-flash",
+      "tone": "urgent",
+      "brief": "Tent wedding, no ceiling, same couple and same flash in two frames taken ten seconds apart. Tease what changed between them (MagBounce 2)."
+    },
+    {
+      "slot": "portrait-01",
+      "persona": "portrait",
+      "angle": "speed-on-set",
+      "format": "question",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "Golden hour gives about twenty good minutes and the toddler gives about five. Ask how much of that goes to changing the light between the family shot and the kids alone."
+    },
+    {
+      "slot": "portrait-02",
+      "persona": "portrait",
+      "angle": "speed-on-set",
+      "format": "curiosity-gap",
+      "painPoint": "no-assistant",
+      "tone": "expert",
+      "brief": "Tease how a solo senior portrait shooter goes from soft beauty light to a gritty gridded look for the letter jacket shot without walking back to the car."
+    },
+    {
+      "slot": "portrait-03",
+      "persona": "portrait",
+      "angle": "setup-time",
+      "format": "story-opener",
+      "painPoint": "slow-setup",
+      "tone": "witty",
+      "brief": "Open on a family standing in a field getting restless while the photographer feeds rods into a speedring and the dad checks his watch. Then the version where the MagBox Pro goes up in seconds."
+    },
+    {
+      "slot": "portrait-04",
+      "persona": "portrait",
+      "angle": "setup-time",
+      "format": "stat",
+      "painPoint": "no-assistant",
+      "tone": "bold",
+      "brief": "MagStand 9 Pro: about 9 feet tall, about 5.1 pounds, legs that open in one motion (section 9, search sourced, say \"about\"). Tie the numbers to setting up one handed with no assistant."
+    },
+    {
+      "slot": "portrait-05",
+      "persona": "portrait",
+      "angle": "durability",
+      "format": "us-vs-them",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "A $40 umbrella is real competition, and it bends the first time the stand blows over. Compare cost against sessions survived. Admit the umbrella is cheaper and bigger."
+    },
+    {
+      "slot": "portrait-06",
+      "persona": "portrait",
+      "angle": "durability",
+      "format": "pain-callout",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "The softbox that came out of the trunk with a snapped rod ten minutes before a headshot client arrived. Call out the held together with tape feeling."
+    },
+    {
+      "slot": "portrait-07",
+      "persona": "portrait",
+      "angle": "consistency",
+      "format": "bold-claim",
+      "painPoint": "light-runs-out",
+      "tone": "bold",
+      "brief": "Sun behind a cloud, sun behind a building, sun gone entirely. Claim the same flattering light on the subject for the whole session regardless."
+    },
+    {
+      "slot": "portrait-08",
+      "persona": "portrait",
+      "angle": "consistency",
+      "format": "question",
+      "painPoint": "inconsistent-results",
+      "tone": "empathetic",
+      "brief": "Ask the location shooter whether they can promise a client the look in the portfolio when the weather on the day is nothing like the day the portfolio was shot."
+    },
+    {
+      "slot": "portrait-09",
+      "persona": "portrait",
+      "angle": "portability",
+      "format": "story-opener",
+      "painPoint": "no-assistant",
+      "tone": "witty",
+      "brief": "The wind took my umbrella into the lake. Open with the sail in the wind disaster and the sandbag that passes for an assistant."
+    },
+    {
+      "slot": "portrait-10",
+      "persona": "portrait",
+      "angle": "portability",
+      "format": "pov",
+      "painPoint": "bulky-kit",
+      "tone": "empathetic",
+      "brief": "POV: a half mile walk to the overlook for senior portraits, carrying camera, stand, softbox and sandbag alone. The moment you decide the light is staying in the car."
+    },
+    {
+      "slot": "portrait-11",
+      "persona": "portrait",
+      "angle": "missed-shots",
+      "format": "pain-callout",
+      "painPoint": "turning-down-work",
+      "tone": "empathetic",
+      "brief": "Fall mini sessions end at five because the light is gone, and December is empty. Call out the bookings a natural light only calendar gives away."
+    },
+    {
+      "slot": "portrait-12",
+      "persona": "portrait",
+      "angle": "missed-shots",
+      "format": "contrarian",
+      "painPoint": "light-runs-out",
+      "tone": "bold",
+      "brief": "Challenge \"just schedule for golden hour\". That is one sellable slot per day. A photographer who makes their own light sells the other slots too."
+    },
+    {
+      "slot": "portrait-13",
+      "persona": "portrait",
+      "angle": "creative-looks",
+      "format": "pov",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "POV: backlit golden hour, sky and subject both exposed, a catchlight in her eyes. The frame the client's phone cannot make."
+    },
+    {
+      "slot": "portrait-14",
+      "persona": "portrait",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "no-reach",
+      "tone": "expert",
+      "brief": "Midday sun, hard shadows, a squinting family. Tease how two speedlights in one MagRing hold their own against the sun. Flag for the writer: confirm two flash support on MagRing 2 before publishing."
+    },
+    {
+      "slot": "portrait-15",
+      "persona": "portrait",
+      "angle": "gels-color",
+      "format": "question",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "Home studio headshots with a warm lamp in one corner and a window on the other side. Ask why the skin goes two different colors, then point to a correction gel."
+    },
+    {
+      "slot": "portrait-16",
+      "persona": "portrait",
+      "angle": "gels-color",
+      "format": "bold-claim",
+      "painPoint": "flat-boring-light",
+      "tone": "witty",
+      "brief": "Senior portraits with a wash of school colors on the wall behind them from one gelled flash (Creative Gels). Claim the upsell look that takes one snap."
+    },
+    {
+      "slot": "portrait-17",
+      "persona": "portrait",
+      "angle": "ecosystem",
+      "format": "us-vs-them",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "Speedring, rods, bracket and adapter versus a MagRing 2 and a softbox that attaches magnetically, with a built in gel slot. Parts list against parts list."
+    },
+    {
+      "slot": "portrait-18",
+      "persona": "portrait",
+      "angle": "ecosystem",
+      "format": "testimonial",
+      "painPoint": "mismatched-mounts",
+      "tone": "bold",
+      "brief": "Customer voice of a portrait shooter who runs the same modifiers on speedlights at outdoor sessions and on a strobe in the home studio. No invented name, needs proof."
+    },
+    {
+      "slot": "portrait-19",
+      "persona": "portrait",
+      "angle": "value-vs-cost",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "empathetic",
+      "brief": "Admit it: an umbrella costs $40 and a MagBox costs several times that. The honest case is the solo shooter in wind, where the low cost option needs a second person to hold it."
+    },
+    {
+      "slot": "portrait-20",
+      "persona": "portrait",
+      "angle": "value-vs-cost",
+      "format": "pain-callout",
+      "painPoint": "slow-setup",
+      "tone": "urgent",
+      "brief": "A thirty minute mini session where eight minutes go to building and tearing down the light. Call out paying for setup with the client's time, six sessions in a row."
+    },
+    {
+      "slot": "portrait-21",
+      "persona": "portrait",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "MagBox launched on Kickstarter with $902,043 from 2,292 backers against a $100,000 goal (section 9). Use it as proof that photographers were hungry for a faster softbox."
+    },
+    {
+      "slot": "portrait-22",
+      "persona": "portrait",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "slow-setup",
+      "tone": "witty",
+      "brief": "Customer voice: takes a couple of seconds where my old softbox took several minutes. Based on a review excerpt, so keep it believable, no invented name, needs proof."
+    },
+    {
+      "slot": "portrait-23",
+      "persona": "portrait",
+      "angle": "identity-status",
+      "format": "pov",
+      "painPoint": "watched-while-fumbling",
+      "tone": "bold",
+      "brief": "POV: the headshot client is an executive with fifteen minutes. The light is up before they finish their coffee and you look like you have done this a thousand times."
+    },
+    {
+      "slot": "portrait-24",
+      "persona": "portrait",
+      "angle": "identity-status",
+      "format": "bold-claim",
+      "painPoint": "flat-boring-light",
+      "tone": "expert",
+      "brief": "Her eyes look dead without a catchlight. Claim that controlled light is what separates the portrait people pay for from the one a cousin takes."
+    },
+    {
+      "slot": "portrait-25",
+      "persona": "portrait",
+      "angle": "fear-of-flash",
+      "format": "story-opener",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Open with the portrait shooter who built a whole brand on \"natural light\" and quietly panics when a client asks for an indoor evening session."
+    },
+    {
+      "slot": "portrait-26",
+      "persona": "portrait",
+      "angle": "fear-of-flash",
+      "format": "contrarian",
+      "painPoint": "harsh-flash",
+      "tone": "witty",
+      "brief": "Challenge \"flash looks fake\". Bad flash looks fake. A big soft source close to the face looks like a window, and nobody ever called a window fake."
+    },
+    {
+      "slot": "portrait-27",
+      "persona": "portrait",
+      "angle": "before-after",
+      "format": "question",
+      "painPoint": "harsh-flash",
+      "tone": "bold",
+      "brief": "Open shade portrait: flat face, grey sky, no sparkle. Then the same frame with one soft light added. Ask which one goes on the client's wall."
+    },
+    {
+      "slot": "portrait-28",
+      "persona": "portrait",
+      "angle": "before-after",
+      "format": "curiosity-gap",
+      "painPoint": "light-runs-out",
+      "tone": "urgent",
+      "brief": "Twenty minutes after sunset and the session is still going. Tease how the last frame of the night looks like the first frame of golden hour."
+    },
+    {
+      "slot": "newborn-01",
+      "persona": "newborn",
+      "angle": "speed-on-set",
+      "format": "pain-callout",
+      "painPoint": "clock-pressure",
+      "tone": "empathetic",
+      "brief": "The baby finally settled into the pose and will hold it for maybe two minutes. Call out that there is no time to rebuild the light when the wrap or the angle changes."
+    },
+    {
+      "slot": "newborn-02",
+      "persona": "newborn",
+      "angle": "speed-on-set",
+      "format": "bold-claim",
+      "painPoint": "watched-while-fumbling",
+      "tone": "expert",
+      "brief": "Switching from the wrapped beanbag setup to parent shots in a cramped bedroom. Claim a lighting change done in one quiet snap with one hand. Make no safety claims."
+    },
+    {
+      "slot": "newborn-03",
+      "persona": "newborn",
+      "angle": "setup-time",
+      "format": "pov",
+      "painPoint": "watched-while-fumbling",
+      "tone": "empathetic",
+      "brief": "POV: exhausted new parents watching you unpack in their living room. Every minute of rods and stands makes mom more nervous. Your light is up before the baby is undressed."
+    },
+    {
+      "slot": "newborn-04",
+      "persona": "newborn",
+      "angle": "setup-time",
+      "format": "us-vs-them",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "A traditional softbox build in a tiny nursery, rods poking at the crib, versus a MagBox Pro 42 that attaches magnetically in seconds. Compare steps and floor space."
+    },
+    {
+      "slot": "newborn-05",
+      "persona": "newborn",
+      "angle": "durability",
+      "format": "question",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "In home sessions mean the lighting rides in the car with the beanbag, heater, wraps and props piled on top. Ask what the modifier looks like when it comes out from under all that."
+    },
+    {
+      "slot": "newborn-06",
+      "persona": "newborn",
+      "angle": "durability",
+      "format": "testimonial",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "Customer voice of a newborn photographer several years into the same kit: well made, easy to use, still going strong. Echo review language, no invented name, needs proof."
+    },
+    {
+      "slot": "newborn-07",
+      "persona": "newborn",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "light-runs-out",
+      "tone": "urgent",
+      "brief": "It was pitch dark by four. Call out winter sessions planned around a window that stops working mid afternoon, and the rescheduling that follows."
+    },
+    {
+      "slot": "newborn-08",
+      "persona": "newborn",
+      "angle": "consistency",
+      "format": "curiosity-gap",
+      "painPoint": "inconsistent-results",
+      "tone": "expert",
+      "brief": "Every client's home has a different window facing a different direction. Tease how some newborn photographers deliver the same soft look in a north facing basement apartment."
+    },
+    {
+      "slot": "newborn-09",
+      "persona": "newborn",
+      "angle": "portability",
+      "format": "contrarian",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "Challenge the idea that studio quality newborn light needs a studio. It needs one flash, one stand and one soft source that fits in the car beside the props."
+    },
+    {
+      "slot": "newborn-10",
+      "persona": "newborn",
+      "angle": "portability",
+      "format": "story-opener",
+      "painPoint": "no-assistant",
+      "tone": "witty",
+      "brief": "Open with carrying a beanbag, a space heater, a prop bag and a light stand up to a third floor walkup alone. Something had to shrink, and it was the lighting kit."
+    },
+    {
+      "slot": "newborn-11",
+      "persona": "newborn",
+      "angle": "missed-shots",
+      "format": "question",
+      "painPoint": "turning-down-work",
+      "tone": "empathetic",
+      "brief": "Babies do not wait for spring. Ask how many winter newborn inquiries were turned away or pushed past the first two weeks because the light at home was not good enough."
+    },
+    {
+      "slot": "newborn-12",
+      "persona": "newborn",
+      "angle": "missed-shots",
+      "format": "stat",
+      "painPoint": "light-runs-out",
+      "tone": "urgent",
+      "brief": "Build a number around the short winter shooting day (usable window light gone by about 3 pm). No product fact fits here, so the line needs proof or should be framed as the photographer's own calendar."
+    },
+    {
+      "slot": "newborn-13",
+      "persona": "newborn",
+      "angle": "creative-looks",
+      "format": "bold-claim",
+      "painPoint": "flat-boring-light",
+      "tone": "expert",
+      "brief": "Soft directional light that falls off gently across the baby, like a big window at forty five degrees. Claim window light on demand (MagBox Pro 42 with fabric diffusion)."
+    },
+    {
+      "slot": "newborn-14",
+      "persona": "newborn",
+      "angle": "creative-looks",
+      "format": "pov",
+      "painPoint": "flash-kills-mood",
+      "tone": "empathetic",
+      "brief": "POV: the parents wanted that calm, sleepy nursery feeling and the overhead bulb makes everything look like a hospital. You switch it off and bring your own window."
+    },
+    {
+      "slot": "newborn-15",
+      "persona": "newborn",
+      "angle": "gels-color",
+      "format": "pain-callout",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "A warm bedside lamp, cool window light and beige walls all landing on newborn skin. Call out the blotchy orange and blue skin tones that eat editing hours (Correction Gels)."
+    },
+    {
+      "slot": "newborn-16",
+      "persona": "newborn",
+      "angle": "gels-color",
+      "format": "question",
+      "painPoint": "color-mismatch",
+      "tone": "witty",
+      "brief": "Ask why the baby looks like a tiny orange in half the gallery. Mixed lamp color is the culprit and a snap on correction gel is the quiet fix."
+    },
+    {
+      "slot": "newborn-17",
+      "persona": "newborn",
+      "angle": "ecosystem",
+      "format": "story-opener",
+      "painPoint": "no-assistant",
+      "tone": "expert",
+      "brief": "Open in a nursery too small for a stand: the flash sits on a shelf with a MagBounce 2 or MagSphere 2 aimed at a white wall, and the wall becomes the softbox."
+    },
+    {
+      "slot": "newborn-18",
+      "persona": "newborn",
+      "angle": "ecosystem",
+      "format": "curiosity-gap",
+      "painPoint": "mismatched-mounts",
+      "tone": "bold",
+      "brief": "Tease the kit that works on a speedlight at Tuesday's in home session and on the studio strobe on Thursday (MagMod XL brings the same snap on idea to strobes)."
+    },
+    {
+      "slot": "newborn-19",
+      "persona": "newborn",
+      "angle": "value-vs-cost",
+      "format": "us-vs-them",
+      "painPoint": "turning-down-work",
+      "tone": "bold",
+      "brief": "A window is free and closes at 3 pm in December. A light costs money and is open all year. Compare the price of a kit to one winter of sessions not booked. Do not say affordable."
+    },
+    {
+      "slot": "newborn-20",
+      "persona": "newborn",
+      "angle": "value-vs-cost",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "empathetic",
+      "brief": "Acknowledge the instinct that natural light is free, so why pay for gear. Flip it: the free light sets your schedule. Stay honest about the price."
+    },
+    {
+      "slot": "newborn-21",
+      "persona": "newborn",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Customer voice of a former natural light only newborn photographer: I needed it to look like window light, and it does. No safety language at all, no invented name, needs proof."
+    },
+    {
+      "slot": "newborn-22",
+      "persona": "newborn",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "fear-of-flash",
+      "tone": "bold",
+      "brief": "Professional Flash Kit 2, the kit with the MagBounce and correction gels a nursery session leans on, sits at 4.9 from 39 reviews on the MagMod site (section 9). Reassurance for the nervous natural light shooter. Counts change, so recheck before publishing."
+    },
+    {
+      "slot": "newborn-23",
+      "persona": "newborn",
+      "angle": "identity-status",
+      "format": "curiosity-gap",
+      "painPoint": "watched-while-fumbling",
+      "tone": "witty",
+      "brief": "Tease what parents notice in the first five minutes of an in home session, before a single photo is taken: whether the photographer looks calm with their gear."
+    },
+    {
+      "slot": "newborn-24",
+      "persona": "newborn",
+      "angle": "identity-status",
+      "format": "contrarian",
+      "painPoint": "fear-of-flash",
+      "tone": "bold",
+      "brief": "Challenge the badge \"natural light newborn photographer\". Light is light. The pros who control it are the ones booked solid in January. Confident, not shaming."
+    },
+    {
+      "slot": "newborn-25",
+      "persona": "newborn",
+      "angle": "fear-of-flash",
+      "format": "question",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "I'm natural light, mostly because flash scares me. Ask gently whether that is a style choice or a fear. Invite, never shame, and make no safety claims in either direction."
+    },
+    {
+      "slot": "newborn-26",
+      "persona": "newborn",
+      "angle": "fear-of-flash",
+      "format": "pain-callout",
+      "painPoint": "flash-kills-mood",
+      "tone": "empathetic",
+      "brief": "Mom was already nervous about the flash. Name the photographer's own worry about a bare flash near a sleeping newborn, then steer to soft, bounced, diffused light. No medical or safety claim, and never say it will not wake the baby."
+    },
+    {
+      "slot": "newborn-27",
+      "persona": "newborn",
+      "angle": "before-after",
+      "format": "story-opener",
+      "painPoint": "light-runs-out",
+      "tone": "urgent",
+      "brief": "Open on a 3:30 pm session in January when the window light dies halfway through the sibling shots. Before, that meant packing up. After, the gallery looks like one continuous afternoon."
+    },
+    {
+      "slot": "newborn-28",
+      "persona": "newborn",
+      "angle": "before-after",
+      "format": "pov",
+      "painPoint": "harsh-flash",
+      "tone": "witty",
+      "brief": "POV: comparing last winter's grainy high ISO nursery gallery with this winter's. Same room, same dim afternoon, one soft light added."
+    },
+    {
+      "slot": "event-01",
+      "persona": "event",
+      "angle": "speed-on-set",
+      "format": "story-opener",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "Open mid scene: the keynote ends early and the CEO walks off stage straight toward the step and repeat wall. The light has to go from gridded stage reach to soft close up fill before she gets there."
+    },
+    {
+      "slot": "event-02",
+      "persona": "event",
+      "angle": "speed-on-set",
+      "format": "bold-claim",
+      "painPoint": "fiddly-attachments",
+      "tone": "bold",
+      "brief": "Cocktail candids, podium shots, then the dance floor, without ever opening the bag. Claim a new look in one snap with no straps."
+    },
+    {
+      "slot": "event-03",
+      "persona": "event",
+      "angle": "setup-time",
+      "format": "question",
+      "painPoint": "watched-while-fumbling",
+      "tone": "witty",
+      "brief": "Doors open in five minutes and the event planner is hovering. Ask how long the current flash setup takes with someone watching over your shoulder."
+    },
+    {
+      "slot": "event-04",
+      "persona": "event",
+      "angle": "setup-time",
+      "format": "pov",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "POV: back to back breakout rooms at a conference, ten minutes between sessions, every room a different size. The modifier swap takes a second, so the changeover is spent walking, not rigging."
+    },
+    {
+      "slot": "event-05",
+      "persona": "event",
+      "angle": "durability",
+      "format": "pain-callout",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "The plastic dome that cracked in the bag on the way to a gala, discovered at the coat check. Call out that sinking moment. Silicone squashes instead. Never say indestructible."
+    },
+    {
+      "slot": "event-06",
+      "persona": "event",
+      "angle": "durability",
+      "format": "bold-claim",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "Six hours on the hot shoe, bumped through doorways and crowds, set down on bar tops between shots. Claim a modifier built for a full gala season of knocks. Never say indestructible."
+    },
+    {
+      "slot": "event-07",
+      "persona": "event",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "bold",
+      "brief": "Ceiling's forty feet up and painted black. Name the moment the usual bounce does nothing and every frame goes dark (MagBounce 2 pushes light forward with no ceiling)."
+    },
+    {
+      "slot": "event-08",
+      "persona": "event",
+      "angle": "consistency",
+      "format": "us-vs-them",
+      "painPoint": "inconsistent-results",
+      "tone": "expert",
+      "brief": "Bounce card versus a system. Forum regulars say a bounce card does the job, and it does until the ballroom has no usable ceiling. Fair, factual comparison that gives bounce its credit."
+    },
+    {
+      "slot": "event-09",
+      "persona": "event",
+      "angle": "portability",
+      "format": "contrarian",
+      "painPoint": "bulky-kit",
+      "tone": "witty",
+      "brief": "Flip the complaint that modifiers hog the bag: a rigid dome takes the same space full or empty, silicone folds flat. Stay honest that MagBounce 2 is large and stark white when mounted."
+    },
+    {
+      "slot": "event-10",
+      "persona": "event",
+      "angle": "portability",
+      "format": "curiosity-gap",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "Tease what fits in a suit jacket pocket and covers a six hour gala (a MagGrid 2 and two Pro Gels), for shooters who cannot carry a bag through a seated dinner."
+    },
+    {
+      "slot": "event-11",
+      "persona": "event",
+      "angle": "missed-shots",
+      "format": "story-opener",
+      "painPoint": "missed-moment",
+      "tone": "urgent",
+      "brief": "The award winner hugged her team on stage for two seconds while the photographer adjusted a strap on diffuser. Open there. That was the frame the client wanted for the annual report."
+    },
+    {
+      "slot": "event-12",
+      "persona": "event",
+      "angle": "missed-shots",
+      "format": "question",
+      "painPoint": "missed-moment",
+      "tone": "bold",
+      "brief": "The client sends a shot list of forty executives. Ask how many of those handshakes you can afford to lose to a flash that was not ready."
+    },
+    {
+      "slot": "event-13",
+      "persona": "event",
+      "angle": "creative-looks",
+      "format": "bold-claim",
+      "painPoint": "light-spill",
+      "tone": "expert",
+      "brief": "A stage speaker lit clean from the back of the room with a MagGrid 2, with no flash spraying the first three rows or washing out the projector screen. Claim light only where you point it."
+    },
+    {
+      "slot": "event-14",
+      "persona": "event",
+      "angle": "creative-looks",
+      "format": "pov",
+      "painPoint": "flash-kills-mood",
+      "tone": "witty",
+      "brief": "POV: a nightlife client wants energy, not DMV photos. Gelled, gridded flash and a dragged shutter keep the party in the frame."
+    },
+    {
+      "slot": "event-15",
+      "persona": "event",
+      "angle": "gels-color",
+      "format": "pain-callout",
+      "painPoint": "color-mismatch",
+      "tone": "empathetic",
+      "brief": "Everything's purple from the uplights, every face comes out magenta, and the gallery needs two hours of skin tone repair. Call out the editing misery (Pro Correction Gels)."
+    },
+    {
+      "slot": "event-16",
+      "persona": "event",
+      "angle": "gels-color",
+      "format": "curiosity-gap",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "Tease the ten second check an event pro makes on walking into a tungsten ballroom, before the first frame: which correction gel goes on. Hold back which one."
+    },
+    {
+      "slot": "event-17",
+      "persona": "event",
+      "angle": "ecosystem",
+      "format": "us-vs-them",
+      "painPoint": "lost-pieces",
+      "tone": "bold",
+      "brief": "A pocket of loose gel sheets, a rubber band and a bounce card versus pieces that stick to each other and to the grip. Fact based contrast, with no promise that pieces cannot be lost."
+    },
+    {
+      "slot": "event-18",
+      "persona": "event",
+      "angle": "ecosystem",
+      "format": "testimonial",
+      "painPoint": "fiddly-attachments",
+      "tone": "witty",
+      "brief": "Customer voice of an event shooter who says the MagGrip just lives on the flash now and the Velcro strips went in the trash. No invented name, needs proof."
+    },
+    {
+      "slot": "event-19",
+      "persona": "event",
+      "angle": "value-vs-cost",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "Challenge \"a bounce card is free\". True, and it works under white ceilings. The well paid gigs happen in ballrooms with thirty foot ceilings. Frame MagBounce 2 as insurance for those rooms."
+    },
+    {
+      "slot": "event-20",
+      "persona": "event",
+      "angle": "value-vs-cost",
+      "format": "stat",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "MagGrip 2 at about $27 is the base every modifier snaps onto. Use it as the entry number for the bounce card loyalist. That price comes from the product cheat sheet, not section 9, so mark the line needs proof."
+    },
+    {
+      "slot": "event-21",
+      "persona": "event",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "harsh-flash",
+      "tone": "empathetic",
+      "brief": "Customer voice: softens and spreads the light nicely, no more shiny foreheads on the executive team. Echo the MagSphere review language, no invented name, needs proof."
+    },
+    {
+      "slot": "event-22",
+      "persona": "event",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "modifier-graveyard",
+      "tone": "witty",
+      "brief": "Lead with the multiple: the MagBox Kickstarter asked for $100,000 and closed at $902,043, roughly nine times the goal (section 9). Proof that working shooters voted with their wallets, aimed at the bounce card skeptic."
+    },
+    {
+      "slot": "event-23",
+      "persona": "event",
+      "angle": "identity-status",
+      "format": "story-opener",
+      "painPoint": "watched-while-fumbling",
+      "tone": "empathetic",
+      "brief": "Open on the marketing director watching the photographer wrestle gear two feet from the CEO. The feeling of being the amateur in a room full of suits, then the alternative."
+    },
+    {
+      "slot": "event-24",
+      "persona": "event",
+      "angle": "identity-status",
+      "format": "question",
+      "painPoint": "harsh-flash",
+      "tone": "bold",
+      "brief": "Raccoon eyes and hot foreheads across the leadership team photos. Ask whether the gallery looks like a hired pro shot it or like somebody's phone did."
+    },
+    {
+      "slot": "event-25",
+      "persona": "event",
+      "angle": "fear-of-flash",
+      "format": "contrarian",
+      "painPoint": "flash-kills-mood",
+      "tone": "empathetic",
+      "brief": "For the event shooter told \"no flash, it ruins the ambiance\". Flip it: bad flash ruins ambiance. Matched color and controlled spill keep the room looking like the room."
+    },
+    {
+      "slot": "event-26",
+      "persona": "event",
+      "angle": "fear-of-flash",
+      "format": "pov",
+      "painPoint": "harsh-flash",
+      "tone": "urgent",
+      "brief": "POV: you were hired as the available light person, the house lights just dropped for the awards, and high ISO alone will not save it. The moment flash stops being optional."
+    },
+    {
+      "slot": "event-27",
+      "persona": "event",
+      "angle": "before-after",
+      "format": "curiosity-gap",
+      "painPoint": "harsh-flash",
+      "tone": "witty",
+      "brief": "Step and repeat wall, one guest, two frames: one with a hard shadow on the sponsor logos behind them, one without. Tease the single piece that changed."
+    },
+    {
+      "slot": "event-28",
+      "persona": "event",
+      "angle": "before-after",
+      "format": "us-vs-them",
+      "painPoint": "color-mismatch",
+      "tone": "urgent",
+      "brief": "White flash on orange ballroom light gives blue faces on a muddy background. Gelled flash matches in camera. Set the two side by side for a shooter with a same night delivery deadline."
+    },
+    {
+      "slot": "sports-01",
+      "persona": "sports",
+      "angle": "speed-on-set",
+      "format": "pain-callout",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "I've got 200 kids and two hours. Call out media day math, about thirty six seconds per athlete, with none of it to spare for changing modifiers."
+    },
+    {
+      "slot": "sports-02",
+      "persona": "sports",
+      "angle": "speed-on-set",
+      "format": "us-vs-them",
+      "painPoint": "fiddly-attachments",
+      "tone": "expert",
+      "brief": "Switching the rim lights from the basketball look to the volleyball look: unclip, unstrap and retape versus pull one grid and snap on another. A step count comparison."
+    },
+    {
+      "slot": "sports-03",
+      "persona": "sports",
+      "angle": "setup-time",
+      "format": "question",
+      "painPoint": "slow-setup",
+      "tone": "bold",
+      "brief": "The gym is yours from 2:30 until practice starts at 3. Ask how much of that half hour goes to building the set."
+    },
+    {
+      "slot": "sports-04",
+      "persona": "sports",
+      "angle": "setup-time",
+      "format": "story-opener",
+      "painPoint": "slow-setup",
+      "tone": "witty",
+      "brief": "Open with the athletic director unlocking the gym twenty minutes late on picture day. The three light set was still up before the first team walked in."
+    },
+    {
+      "slot": "sports-05",
+      "persona": "sports",
+      "angle": "durability",
+      "format": "bold-claim",
+      "painPoint": "fragile-gear",
+      "tone": "bold",
+      "brief": "Media day gear gets kicked by cleats, hit by stray balls and knocked over by linemen. Claim modifiers that take the hit and keep their shape. Never say indestructible."
+    },
+    {
+      "slot": "sports-06",
+      "persona": "sports",
+      "angle": "durability",
+      "format": "pov",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "POV: a volleyball rockets into your rim light mid session. The stand wobbles, the silicone grid bounces across the floor, you snap it back on and call the next athlete."
+    },
+    {
+      "slot": "sports-07",
+      "persona": "sports",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "Gym lights are cycling green on me. Call out the frame to frame color shift under old gym lighting and the batch edit that never quite matches."
+    },
+    {
+      "slot": "sports-08",
+      "persona": "sports",
+      "angle": "consistency",
+      "format": "bold-claim",
+      "painPoint": "inconsistent-results",
+      "tone": "expert",
+      "brief": "Athlete number one and athlete number two hundred with identical light. Claim a set that repeats school after school because the modifiers go on the same way every time."
+    },
+    {
+      "slot": "sports-09",
+      "persona": "sports",
+      "angle": "portability",
+      "format": "curiosity-gap",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "Tease the three light dramatic portrait set that fits in one shoulder bag and walks into a locker room hallway (speedlights with MagGrid 2 and gels)."
+    },
+    {
+      "slot": "sports-10",
+      "persona": "sports",
+      "angle": "portability",
+      "format": "contrarian",
+      "painPoint": "bulky-kit",
+      "tone": "expert",
+      "brief": "Challenge \"real sports portraits need big strobes and a cart\". For indoor rim lit portraits, a few gridded speedlights do it. Be honest that full sun still wants strobe power, which MagMod XL covers."
+    },
+    {
+      "slot": "sports-11",
+      "persona": "sports",
+      "angle": "missed-shots",
+      "format": "stat",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "Make the math the stat: 200 athletes, 2 hours, 36 seconds each. It is arithmetic from the persona's own day, not a product fact, so frame it as a typical picture day and flag needs proof."
+    },
+    {
+      "slot": "sports-12",
+      "persona": "sports",
+      "angle": "missed-shots",
+      "format": "question",
+      "painPoint": "missed-moment",
+      "tone": "empathetic",
+      "brief": "Senior night: each athlete walks out once with their parents. Ask what it costs when the flash was not ready for one family's only walk."
+    },
+    {
+      "slot": "sports-13",
+      "persona": "sports",
+      "angle": "creative-looks",
+      "format": "pov",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "POV: the quarterback steps onto the set, two gridded rim lights carve out the shoulder pads, and he sees the back of the camera. Give me that edgy rim light."
+    },
+    {
+      "slot": "sports-14",
+      "persona": "sports",
+      "angle": "creative-looks",
+      "format": "story-opener",
+      "painPoint": "no-reach",
+      "tone": "expert",
+      "brief": "Open on the long lens crossover: a bird on a far branch at dusk, a flash that cannot reach on its own, and a MagBeam on the flash head. If the writer borrows the owner line about it being a must for bird photography, mark needs proof. No stop gain numbers."
+    },
+    {
+      "slot": "sports-15",
+      "persona": "sports",
+      "angle": "gels-color",
+      "format": "bold-claim",
+      "painPoint": "flat-boring-light",
+      "tone": "witty",
+      "brief": "Team colors on the rim lights in one snap (Creative Gels). Claim the poster look that makes the booster club reorder."
+    },
+    {
+      "slot": "sports-16",
+      "persona": "sports",
+      "angle": "gels-color",
+      "format": "curiosity-gap",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "Tease the gel that tames green gym lights: the Pro Correction set includes a half plus green. Let the writer hint at it without turning the hook into a tutorial."
+    },
+    {
+      "slot": "sports-17",
+      "persona": "sports",
+      "angle": "ecosystem",
+      "format": "us-vs-them",
+      "painPoint": "mismatched-mounts",
+      "tone": "expert",
+      "brief": "Speedlights for rims and a Bowens mount strobe for the key, each with its own incompatible modifiers, versus MagMod XL bringing the same snap on idea to the strobe. Note that the Profoto mount is sold separately."
+    },
+    {
+      "slot": "sports-18",
+      "persona": "sports",
+      "angle": "ecosystem",
+      "format": "question",
+      "painPoint": "mismatched-mounts",
+      "tone": "witty",
+      "brief": "Ask how many different grid sizes, speedrings and adapters live in the gear closet for the sake of one media day set."
+    },
+    {
+      "slot": "sports-19",
+      "persona": "sports",
+      "angle": "value-vs-cost",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "Challenge the price complaint with volume: a kit used on two hundred athletes a day, forty picture days a year. Cost per athlete lit is the real number. Do not call it cheap."
+    },
+    {
+      "slot": "sports-20",
+      "persona": "sports",
+      "angle": "value-vs-cost",
+      "format": "testimonial",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "Customer voice of a team photographer who fit one more school into the week once setup and teardown got shorter. No invented name, needs proof."
+    },
+    {
+      "slot": "sports-21",
+      "persona": "sports",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "no-reach",
+      "tone": "bold",
+      "brief": "Customer voice of a wildlife or long lens shooter on the MagBeam: worth every penny for the reach. Echo review excerpts, no invented name, needs proof."
+    },
+    {
+      "slot": "sports-22",
+      "persona": "sports",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "slow-setup",
+      "tone": "witty",
+      "brief": "Lead with the people: 2,292 backers funded the original MagBox on Kickstarter (section 9). Use that crowd to introduce the MagBox strip as a fast rim light for athlete portraits."
+    },
+    {
+      "slot": "sports-23",
+      "persona": "sports",
+      "angle": "identity-status",
+      "format": "curiosity-gap",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "Tease why one team photographer's banners get reposted by every athlete while another's stay in the envelope. The difference is light with an edge."
+    },
+    {
+      "slot": "sports-24",
+      "persona": "sports",
+      "angle": "identity-status",
+      "format": "pain-callout",
+      "painPoint": "flat-boring-light",
+      "tone": "empathetic",
+      "brief": "Bland yearbook light: flat, even, forgettable. Call out the feeling of handing over work that looks like every school photo since 1998."
+    },
+    {
+      "slot": "sports-25",
+      "persona": "sports",
+      "angle": "fear-of-flash",
+      "format": "pov",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "POV: a parent with a nice camera got volunteered to shoot the team photos and has never taken the flash off the hot shoe. One grid, one gel, one simple recipe."
+    },
+    {
+      "slot": "sports-26",
+      "persona": "sports",
+      "angle": "fear-of-flash",
+      "format": "contrarian",
+      "painPoint": "light-spill",
+      "tone": "expert",
+      "brief": "Challenge \"flash is banned at games, so I don't need to learn it\". Portraits, media day and banners happen off the clock, and that is where controlled flash earns the money. Respect venue rules."
+    },
+    {
+      "slot": "sports-27",
+      "persona": "sports",
+      "angle": "before-after",
+      "format": "story-opener",
+      "painPoint": "harsh-flash",
+      "tone": "witty",
+      "brief": "Open with last year's team banner: every kid lit flat from the front like a driver's license photo. This year's version stopped parents in the hallway."
+    },
+    {
+      "slot": "sports-28",
+      "persona": "sports",
+      "angle": "before-after",
+      "format": "question",
+      "painPoint": "light-spill",
+      "tone": "urgent",
+      "brief": "Ask the reader to look at the gym wall behind the athlete: lit up with bleachers and exit signs, or gone to black because the light went only where it was pointed (MagGrid 2)."
+    },
+    {
+      "slot": "commercial-01",
+      "persona": "commercial",
+      "angle": "speed-on-set",
+      "format": "pov",
+      "painPoint": "watched-while-fumbling",
+      "tone": "witty",
+      "brief": "POV: the client is standing behind you asking \"can we try it moodier?\" You swap the sphere for a grid before they finish the sentence. No faffing."
+    },
+    {
+      "slot": "commercial-02",
+      "persona": "commercial",
+      "angle": "speed-on-set",
+      "format": "question",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "Forty SKUs to shoot before the sample courier arrives at five. Ask how many lighting variations per product the current rig allows."
+    },
+    {
+      "slot": "commercial-03",
+      "persona": "commercial",
+      "angle": "setup-time",
+      "format": "pain-callout",
+      "painPoint": "fiddly-attachments",
+      "tone": "witty",
+      "brief": "I'm cutting cinefoil at midnight again. Call out the craft project of flags, foil and gaffer tape that comes before every tabletop shot."
+    },
+    {
+      "slot": "commercial-04",
+      "persona": "commercial",
+      "angle": "setup-time",
+      "format": "bold-claim",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "A spare room studio that has to be a guest room again by Friday. Claim a tabletop lighting set that goes up and comes down in minutes because every modifier is one snap."
+    },
+    {
+      "slot": "commercial-05",
+      "persona": "commercial",
+      "angle": "durability",
+      "format": "us-vs-them",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "Gel sheets that crease, fade and curl at the edges versus rigid polycarbonate Pro Gels with embedded magnets. Compare what each looks like after a year of shoots."
+    },
+    {
+      "slot": "commercial-06",
+      "persona": "commercial",
+      "angle": "durability",
+      "format": "curiosity-gap",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "Tease the one item in the studio that has been knocked off the shooting table more often than anything else and still works. Never say indestructible."
+    },
+    {
+      "slot": "commercial-07",
+      "persona": "commercial",
+      "angle": "consistency",
+      "format": "story-opener",
+      "painPoint": "inconsistent-results",
+      "tone": "expert",
+      "brief": "Open with a client email: \"Can you match the look from the March shoot for the new flavor?\" The setup notes say grid, snoot position, gel. It rebuilds in ten minutes."
+    },
+    {
+      "slot": "commercial-08",
+      "persona": "commercial",
+      "angle": "consistency",
+      "format": "question",
+      "painPoint": "light-spill",
+      "tone": "bold",
+      "brief": "Ask why the white background goes grey in one frame and blows out in the next. Uncontrolled spill is the variable, and stacked MagGrid 2 grids fix the aim."
+    },
+    {
+      "slot": "commercial-09",
+      "persona": "commercial",
+      "angle": "portability",
+      "format": "pov",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "POV: shooting plates in a restaurant between lunch and dinner service, one table by the window, no room for a C stand. The whole kit came in one small bag."
+    },
+    {
+      "slot": "commercial-10",
+      "persona": "commercial",
+      "angle": "portability",
+      "format": "contrarian",
+      "painPoint": "light-spill",
+      "tone": "witty",
+      "brief": "Challenge \"small modifiers are not real studio tools\". A product the size of a lipstick does not need a four foot octabox. It needs a small precise source close in."
+    },
+    {
+      "slot": "commercial-11",
+      "persona": "commercial",
+      "angle": "missed-shots",
+      "format": "story-opener",
+      "painPoint": "slow-setup",
+      "tone": "urgent",
+      "brief": "Open on the ice cream shoot: the hero scoop holds its shape for ninety seconds under any light. A lighting tweak that takes two minutes means a new scoop every time."
+    },
+    {
+      "slot": "commercial-12",
+      "persona": "commercial",
+      "angle": "missed-shots",
+      "format": "stat",
+      "painPoint": "clock-pressure",
+      "tone": "expert",
+      "brief": "Build the number around iteration: how many lighting variations fit in a one hour client session when each change takes seconds, not minutes. No product fact supports a figure, so the line needs proof."
+    },
+    {
+      "slot": "commercial-13",
+      "persona": "commercial",
+      "angle": "creative-looks",
+      "format": "bold-claim",
+      "painPoint": "flat-boring-light",
+      "tone": "expert",
+      "brief": "I need a hard little kiss of light on the label. Claim a tight, placeable circle of light on a bottle label from a MagSnoot 2 while the rest of the frame stays dark."
+    },
+    {
+      "slot": "commercial-14",
+      "persona": "commercial",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "light-spill",
+      "tone": "witty",
+      "brief": "Tease how a whiskey bottle gets that glowing edge and a pitch black background in a spare bedroom with white walls. Grids stacked two deep."
+    },
+    {
+      "slot": "commercial-15",
+      "persona": "commercial",
+      "angle": "gels-color",
+      "format": "pain-callout",
+      "painPoint": "fiddly-attachments",
+      "tone": "empathetic",
+      "brief": "Gel sheets clothes pinned and taped to a hot flash, slipping mid shot while the client looks on. Call out that small humiliation."
+    },
+    {
+      "slot": "commercial-16",
+      "persona": "commercial",
+      "angle": "gels-color",
+      "format": "us-vs-them",
+      "painPoint": "color-mismatch",
+      "tone": "bold",
+      "brief": "A brand color background built in post with masks and an hour of cleanup versus made in camera with one gelled flash on the backdrop (Creative or Artistic Gels)."
+    },
+    {
+      "slot": "commercial-17",
+      "persona": "commercial",
+      "angle": "ecosystem",
+      "format": "contrarian",
+      "painPoint": "mismatched-mounts",
+      "tone": "expert",
+      "brief": "Challenge \"I already own Bowens gear, so I'm set\". Reflector XL mounts to Bowens style strobes, so snap on speed adds to that gear instead of replacing it. The Profoto mount is separate."
+    },
+    {
+      "slot": "commercial-18",
+      "persona": "commercial",
+      "angle": "ecosystem",
+      "format": "bold-claim",
+      "painPoint": "lost-pieces",
+      "tone": "bold",
+      "brief": "One drawer, one system: grids, snoot and gels that all stack on the same magnets for AD200s and speedlights. Claim the end of the box of random holders and adapters."
+    },
+    {
+      "slot": "commercial-19",
+      "persona": "commercial",
+      "angle": "value-vs-cost",
+      "format": "question",
+      "painPoint": "price-doubt",
+      "tone": "empathetic",
+      "brief": "For the small brand shooter quoting jobs tightly: ask what three extra finished setups per shoot day are worth against the price of a snoot and a grid."
+    },
+    {
+      "slot": "commercial-20",
+      "persona": "commercial",
+      "angle": "value-vs-cost",
+      "format": "testimonial",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "Customer voice of a product shooter: stacking grids and gels is quick and honestly a joy, and I deliver more looks per session. Echo review language, no invented name, needs proof."
+    },
+    {
+      "slot": "commercial-21",
+      "persona": "commercial",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "Pro Gels come six to a set, rigid with embedded magnets, in Correction, Creative and Artistic sets (section 9). Lead with the count and tie it to how many looks one flash can deliver."
+    },
+    {
+      "slot": "commercial-22",
+      "persona": "commercial",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "fiddly-attachments",
+      "tone": "witty",
+      "brief": "Customer voice of a food photographer who retired the roll of gaffer tape from lighting duty. No invented name, needs proof."
+    },
+    {
+      "slot": "commercial-23",
+      "persona": "commercial",
+      "angle": "identity-status",
+      "format": "story-opener",
+      "painPoint": "watched-while-fumbling",
+      "tone": "empathetic",
+      "brief": "Open on the first shoot with an art director in the room, in a home studio, and the fear that the setup looks homemade. Gear that snaps into place looks deliberate."
+    },
+    {
+      "slot": "commercial-24",
+      "persona": "commercial",
+      "angle": "identity-status",
+      "format": "pain-callout",
+      "painPoint": "watched-while-fumbling",
+      "tone": "urgent",
+      "brief": "The client asks for one more option five minutes before the session ends. Call out the choice between saying no and making them watch you rebuild."
+    },
+    {
+      "slot": "commercial-25",
+      "persona": "commercial",
+      "angle": "fear-of-flash",
+      "format": "question",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "For the maker who shoots their own products by a window with white foam board: ask what happens to the product photos when the orders come in during a grey week."
+    },
+    {
+      "slot": "commercial-26",
+      "persona": "commercial",
+      "angle": "fear-of-flash",
+      "format": "pov",
+      "painPoint": "light-runs-out",
+      "tone": "witty",
+      "brief": "POV: racing a cloud across the sky to finish the last six product shots by the window. Then one small flash with a sphere on a shelf, and the clouds can do what they like."
+    },
+    {
+      "slot": "commercial-27",
+      "persona": "commercial",
+      "angle": "before-after",
+      "format": "curiosity-gap",
+      "painPoint": "light-spill",
+      "tone": "expert",
+      "brief": "Two frames of the same glossy box: one with a hot spot and a muddy grey background, one clean. Tease the two small changes (a grid, and where the flash sits)."
+    },
+    {
+      "slot": "commercial-28",
+      "persona": "commercial",
+      "angle": "before-after",
+      "format": "us-vs-them",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "A marketplace listing photo lit flat from the front versus the same product with a snooted accent and a gelled background. Which one stops the scroll."
+    },
+    {
+      "slot": "real-estate-01",
+      "persona": "real-estate",
+      "angle": "speed-on-set",
+      "format": "bold-claim",
+      "painPoint": "clock-pressure",
+      "tone": "bold",
+      "brief": "Pop, pop, done, next room. Claim a modifier change that fits inside the walk from the kitchen to the dining room."
+    },
+    {
+      "slot": "real-estate-02",
+      "persona": "real-estate",
+      "angle": "speed-on-set",
+      "format": "story-opener",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "Open with the agent texting \"sellers are back in 20\" while four rooms and the primary bath are still unshot."
+    },
+    {
+      "slot": "real-estate-03",
+      "persona": "real-estate",
+      "angle": "setup-time",
+      "format": "contrarian",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "Challenge the belief that modifiers slow a flambient workflow down. A grip that stays on the handheld flash adds zero setup per room. Position as a time saver, not a must have."
+    },
+    {
+      "slot": "real-estate-04",
+      "persona": "real-estate",
+      "angle": "setup-time",
+      "format": "question",
+      "painPoint": "clock-pressure",
+      "tone": "witty",
+      "brief": "I've got four more houses today. Ask how many minutes per house go to fighting one difficult room, and what that adds up to by Friday."
+    },
+    {
+      "slot": "real-estate-05",
+      "persona": "real-estate",
+      "angle": "durability",
+      "format": "pov",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "POV: the flash rides the passenger footwell between six listings a day and hits a tile floor about once a week. The modifier on it has not cracked yet. Never say indestructible."
+    },
+    {
+      "slot": "real-estate-06",
+      "persona": "real-estate",
+      "angle": "durability",
+      "format": "us-vs-them",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "A hard plastic diffuser cap that cracks after a summer in a hot car versus silicone that squashes and springs back. Compare what each looks like in September."
+    },
+    {
+      "slot": "real-estate-07",
+      "persona": "real-estate",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "bold",
+      "brief": "Dark wood ceiling, nothing bounces. Call out the lodge style great room where the usual ceiling pop simply disappears."
+    },
+    {
+      "slot": "real-estate-08",
+      "persona": "real-estate",
+      "angle": "consistency",
+      "format": "curiosity-gap",
+      "painPoint": "inconsistent-results",
+      "tone": "expert",
+      "brief": "Tease how to get the same clean, even flash frame in a white box condo and a cedar paneled cabin on the same day (MagSphere 2 as a bare bulb style source)."
+    },
+    {
+      "slot": "real-estate-09",
+      "persona": "real-estate",
+      "angle": "portability",
+      "format": "bold-claim",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "Everything for the flash layer fits in a jacket pocket. Claim no stands, no softboxes and no second trip to the car on a typical listing."
+    },
+    {
+      "slot": "real-estate-10",
+      "persona": "real-estate",
+      "angle": "portability",
+      "format": "story-opener",
+      "painPoint": "no-assistant",
+      "tone": "empathetic",
+      "brief": "Open on the solo shooter holding the flash at arm's length in one hand and the remote in the other, backed into a closet to get the bedroom wide shot."
+    },
+    {
+      "slot": "real-estate-11",
+      "persona": "real-estate",
+      "angle": "missed-shots",
+      "format": "pain-callout",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "Twenty minutes behind by the third house, and the twilight exterior slot at the last listing slips away. Call out the domino effect of one slow room."
+    },
+    {
+      "slot": "real-estate-12",
+      "persona": "real-estate",
+      "angle": "missed-shots",
+      "format": "stat",
+      "painPoint": "inconsistent-results",
+      "tone": "expert",
+      "brief": "Frame a number around reshoots or extra editing minutes per listing caused by color cast rooms. No product fact fits, so the line needs proof or should be posed as a question about their own numbers."
+    },
+    {
+      "slot": "real-estate-13",
+      "persona": "real-estate",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "light-spill",
+      "tone": "expert",
+      "brief": "Glossy kitchen, a streak of flash glare across the cabinets and the fridge. Tease how flagging the light with a MagGrid 2 keeps the pop off the shiny surfaces."
+    },
+    {
+      "slot": "real-estate-14",
+      "persona": "real-estate",
+      "angle": "creative-looks",
+      "format": "pov",
+      "painPoint": "light-runs-out",
+      "tone": "bold",
+      "brief": "POV: twilight exterior, sky going deep blue, and you walk the front yard popping a handheld flash to light the facade and the landscaping before the sky dies."
+    },
+    {
+      "slot": "real-estate-15",
+      "persona": "real-estate",
+      "angle": "gels-color",
+      "format": "pain-callout",
+      "painPoint": "color-mismatch",
+      "tone": "witty",
+      "brief": "The whole room went orange from the walls. Call out the terracotta dining room, the sage green bedroom and the flash frames that soak up every bit of it."
+    },
+    {
+      "slot": "real-estate-16",
+      "persona": "real-estate",
+      "angle": "gels-color",
+      "format": "question",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "Warm tungsten cans inside, cool daylight in the windows. Ask how long the color fix takes per image in the edit, then mention a correction gel matched to the room lights."
+    },
+    {
+      "slot": "real-estate-17",
+      "persona": "real-estate",
+      "angle": "ecosystem",
+      "format": "bold-claim",
+      "painPoint": "mismatched-mounts",
+      "tone": "expert",
+      "brief": "A speedlight for small rooms, a bigger strobe for the great room, the same snap on modifiers on both (MagSphere 2 and MagSphere XL). Claim one kit logic for every room size."
+    },
+    {
+      "slot": "real-estate-18",
+      "persona": "real-estate",
+      "angle": "ecosystem",
+      "format": "testimonial",
+      "painPoint": "fit-doubt",
+      "tone": "bold",
+      "brief": "Customer voice of a listing photographer who assumed modifiers were a portrait thing, checked the fit guide for a round head flash, tried one piece, and now carries it into every house. No invented name, needs proof, never say fits everything."
+    },
+    {
+      "slot": "real-estate-19",
+      "persona": "real-estate",
+      "angle": "value-vs-cost",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "Challenge \"I just bounce bare, why spend money\". Bare bounce is free and fine in white rooms. The paid piece earns its keep in the three rooms a week where bounce fails. Time saver framing."
+    },
+    {
+      "slot": "real-estate-20",
+      "persona": "real-estate",
+      "angle": "value-vs-cost",
+      "format": "stat",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "Run the payback: Starter Kit 2 lists at about $110 (section 9, rough price). Ask how many listings of saved minutes it takes to cover that, and let the reader do the division. Time saver framing, never call it cheap."
+    },
+    {
+      "slot": "real-estate-21",
+      "persona": "real-estate",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "empathetic",
+      "brief": "Customer voice of a shooter who used to dread log homes and dark coffered ceilings and now treats them like any other stop on the route. No invented name, needs proof."
+    },
+    {
+      "slot": "real-estate-22",
+      "persona": "real-estate",
+      "angle": "social-proof",
+      "format": "question",
+      "painPoint": "price-doubt",
+      "tone": "witty",
+      "brief": "Modifiers get filed as a portrait thing in this niche. Ask why wedding shooters, who work in the worst rooms on earth, carry these, and whether a dark paneled den is really so different."
+    },
+    {
+      "slot": "real-estate-23",
+      "persona": "real-estate",
+      "angle": "identity-status",
+      "format": "us-vs-them",
+      "painPoint": "inconsistent-results",
+      "tone": "bold",
+      "brief": "The listing photographer whose ceilings come out clean white and whose wall colors are true, versus the one whose rooms all lean yellow. Agents notice which one they rebook."
+    },
+    {
+      "slot": "real-estate-24",
+      "persona": "real-estate",
+      "angle": "identity-status",
+      "format": "pov",
+      "painPoint": "watched-while-fumbling",
+      "tone": "empathetic",
+      "brief": "POV: the homeowner stayed home and is following you from room to room. Quick, quiet, confident pops look like a pro at work. Fussing with gear does not."
+    },
+    {
+      "slot": "real-estate-25",
+      "persona": "real-estate",
+      "angle": "fear-of-flash",
+      "format": "story-opener",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Open with the HDR only shooter who tried flash once, got a white blob reflected in every window, and went back to brackets. Flambient with a soft bare bulb style source is the second attempt."
+    },
+    {
+      "slot": "real-estate-26",
+      "persona": "real-estate",
+      "angle": "fear-of-flash",
+      "format": "curiosity-gap",
+      "painPoint": "harsh-flash",
+      "tone": "witty",
+      "brief": "Tease how some agents can tell a flash blended listing from an HDR one at a glance: whites that are white and windows with a view."
+    },
+    {
+      "slot": "real-estate-27",
+      "persona": "real-estate",
+      "angle": "before-after",
+      "format": "us-vs-them",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "Ambient only frame: muddy shadows, orange cast, grey ceiling. Flash frame: clean ceiling and true wall color. Put the two layers side by side."
+    },
+    {
+      "slot": "real-estate-28",
+      "persona": "real-estate",
+      "angle": "before-after",
+      "format": "question",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "urgent",
+      "brief": "Vaulted living room with dark beams: ask which frame the agent gets, the one with a dim cave of a corner or the evenly lit one (MagBounce 2 pushes light forward when the ceiling is too high or too dark)."
+    },
+    {
+      "slot": "hobbyist-01",
+      "persona": "hobbyist",
+      "angle": "speed-on-set",
+      "format": "pov",
+      "painPoint": "missed-moment",
+      "tone": "urgent",
+      "brief": "POV: the birthday candles are lit, everyone is singing, and you have until the end of the song to get the light right. One snap, then shoot."
+    },
+    {
+      "slot": "hobbyist-02",
+      "persona": "hobbyist",
+      "angle": "speed-on-set",
+      "format": "question",
+      "painPoint": "fiddly-attachments",
+      "tone": "bold",
+      "brief": "Ask how long the dog will hold that head tilt while you strap a diffuser to the flash with a rubber band."
+    },
+    {
+      "slot": "hobbyist-03",
+      "persona": "hobbyist",
+      "angle": "setup-time",
+      "format": "bold-claim",
+      "painPoint": "slow-setup",
+      "tone": "witty",
+      "brief": "Christmas morning and the kids are already tearing paper. Claim better family photos with zero extra setup because the grip already lives on the flash."
+    },
+    {
+      "slot": "hobbyist-04",
+      "persona": "hobbyist",
+      "angle": "setup-time",
+      "format": "contrarian",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "Challenge the idea that good flash needs stands, triggers and a free afternoon. One speedlight on the camera with a MagSphere 2 angled up is a real upgrade in a living room."
+    },
+    {
+      "slot": "hobbyist-05",
+      "persona": "hobbyist",
+      "angle": "durability",
+      "format": "story-opener",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "Open with the toddler who found the camera bag and used the flash modifier as a teething toy, a hat and a frisbee. It went back on the flash that evening."
+    },
+    {
+      "slot": "hobbyist-06",
+      "persona": "hobbyist",
+      "angle": "durability",
+      "format": "stat",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "1 year limited warranty and a 30 day satisfaction guarantee (section 9). Use the 30 days as the number for the hobbyist asking \"will I actually use it\". State the terms exactly, never lifetime."
+    },
+    {
+      "slot": "hobbyist-07",
+      "persona": "hobbyist",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "inconsistent-results",
+      "tone": "empathetic",
+      "brief": "One good flash photo out of twenty and no idea why that one worked. Call out the feeling of getting lucky instead of getting it right."
+    },
+    {
+      "slot": "hobbyist-08",
+      "persona": "hobbyist",
+      "angle": "consistency",
+      "format": "question",
+      "painPoint": "light-runs-out",
+      "tone": "bold",
+      "brief": "Thanksgiving dinner starts at five and it is dark by four thirty. Ask whether the family photos depend on the sun or on you."
+    },
+    {
+      "slot": "hobbyist-09",
+      "persona": "hobbyist",
+      "angle": "portability",
+      "format": "curiosity-gap",
+      "painPoint": "bulky-kit",
+      "tone": "witty",
+      "brief": "Tease the lighting upgrade that fits in the glove box and comes along to every soccer game, recital and holiday (Starter Kit 2, three pieces)."
+    },
+    {
+      "slot": "hobbyist-10",
+      "persona": "hobbyist",
+      "angle": "portability",
+      "format": "us-vs-them",
+      "painPoint": "bulky-kit",
+      "tone": "expert",
+      "brief": "A rigid dome that takes half the camera bag versus silicone that folds flat next to the lens. One owner preferred MagMod for being compressible and smaller. Compare on size only, do not claim better light."
+    },
+    {
+      "slot": "hobbyist-11",
+      "persona": "hobbyist",
+      "angle": "missed-shots",
+      "format": "story-opener",
+      "painPoint": "missed-moment",
+      "tone": "empathetic",
+      "brief": "Open with the photo of grandma meeting the new baby for the first time, which came out washed out and flat. That moment does not get a retake. Gentle, no melodrama."
+    },
+    {
+      "slot": "hobbyist-12",
+      "persona": "hobbyist",
+      "angle": "missed-shots",
+      "format": "pain-callout",
+      "painPoint": "harsh-flash",
+      "tone": "urgent",
+      "brief": "I just want my kid's birthday to not look washed out. Call out the once a year moments that get one take: first steps, the recital bow, the surprise party reveal."
+    },
+    {
+      "slot": "hobbyist-13",
+      "persona": "hobbyist",
+      "angle": "creative-looks",
+      "format": "bold-claim",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "Pet portraits with a spotlight look in the living room from one flash and a MagGrid 2. Claim the \"wait, you took that?\" photo."
+    },
+    {
+      "slot": "hobbyist-14",
+      "persona": "hobbyist",
+      "angle": "creative-looks",
+      "format": "pov",
+      "painPoint": "harsh-flash",
+      "tone": "witty",
+      "brief": "POV: you take the flash off the camera for the first time, hold it at arm's length with a sphere on it, and the photo of your kid suddenly looks like it belongs in a magazine."
+    },
+    {
+      "slot": "hobbyist-15",
+      "persona": "hobbyist",
+      "angle": "gels-color",
+      "format": "curiosity-gap",
+      "painPoint": "color-mismatch",
+      "tone": "witty",
+      "brief": "Tease why everyone looks orange in the living room photos and blue near the window, and the snap on fix that costs less than the next lens."
+    },
+    {
+      "slot": "hobbyist-16",
+      "persona": "hobbyist",
+      "angle": "gels-color",
+      "format": "question",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "Halloween costumes, a dark hallway, one flash with a red or teal gel (Creative Gels). Ask if they have ever lit something for fun instead of just for brightness."
+    },
+    {
+      "slot": "hobbyist-17",
+      "persona": "hobbyist",
+      "angle": "ecosystem",
+      "format": "contrarian",
+      "painPoint": "modifier-graveyard",
+      "tone": "expert",
+      "brief": "Meet the lock in worry head on: yes, you are buying into a mounting system. Flip it: that is why the next modifier takes one second to use instead of joining the drawer of junk."
+    },
+    {
+      "slot": "hobbyist-18",
+      "persona": "hobbyist",
+      "angle": "ecosystem",
+      "format": "story-opener",
+      "painPoint": "modifier-graveyard",
+      "tone": "witty",
+      "brief": "I've got a drawer full of cheap diffusers. Open with an inventory of the drawer: the fold up card, the mini softbox, the cap, each one used twice."
+    },
+    {
+      "slot": "hobbyist-19",
+      "persona": "hobbyist",
+      "angle": "value-vs-cost",
+      "format": "pain-callout",
+      "painPoint": "price-doubt",
+      "tone": "witty",
+      "brief": "A hundred bucks for rubber? Say the objection out loud in the customer's words, then be honest: it is more than a $15 cap, and here is what the difference buys."
+    },
+    {
+      "slot": "hobbyist-20",
+      "persona": "hobbyist",
+      "angle": "value-vs-cost",
+      "format": "stat",
+      "painPoint": "modifier-graveyard",
+      "tone": "bold",
+      "brief": "Starter Kit 2: three pieces, about $110 (section 9, rough list price). Set it against the running total of the bargain diffusers already bought that did nothing. Do not call it cheap."
+    },
+    {
+      "slot": "hobbyist-21",
+      "persona": "hobbyist",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "modifier-graveyard",
+      "tone": "empathetic",
+      "brief": "Customer voice of a skeptical hobbyist who expected another gimmick and was surprised: very quick to set up, and stacking the pieces is a joy. No invented name, needs proof."
+    },
+    {
+      "slot": "hobbyist-22",
+      "persona": "hobbyist",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "fit-doubt",
+      "tone": "expert",
+      "brief": "Amazon listings say the kits fit 99 percent of speedlites. Section 9 says to phrase that as \"most speedlights\" and send people to the fit guide. Use the careful wording, never fits everything."
+    },
+    {
+      "slot": "hobbyist-23",
+      "persona": "hobbyist",
+      "angle": "identity-status",
+      "format": "question",
+      "painPoint": "harsh-flash",
+      "tone": "empathetic",
+      "brief": "Ask the enthusiast who owns a real camera and a real lens why their indoor photos still look like phone snapshots. The missing piece is the light."
+    },
+    {
+      "slot": "hobbyist-24",
+      "persona": "hobbyist",
+      "angle": "identity-status",
+      "format": "bold-claim",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "Claim the moment a relative asks \"did you hire someone for these?\" The jump from person with a camera to the family's photographer."
+    },
+    {
+      "slot": "hobbyist-25",
+      "persona": "hobbyist",
+      "angle": "fear-of-flash",
+      "format": "us-vs-them",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "The flash that has sat in the bag since the week it was bought versus the flash that comes out at every gathering. The difference was one easy first win, not a course."
+    },
+    {
+      "slot": "hobbyist-26",
+      "persona": "hobbyist",
+      "angle": "fear-of-flash",
+      "format": "pov",
+      "painPoint": "harsh-flash",
+      "tone": "witty",
+      "brief": "My flash photos look like crime scene photos. POV of checking the back of the camera after a direct flash shot of the family dinner."
+    },
+    {
+      "slot": "hobbyist-27",
+      "persona": "hobbyist",
+      "angle": "before-after",
+      "format": "testimonial",
+      "painPoint": "harsh-flash",
+      "tone": "bold",
+      "brief": "Customer voice describing two holiday card photos a year apart: same couch, same camera, same flash, one small addition. No invented name, needs proof."
+    },
+    {
+      "slot": "hobbyist-28",
+      "persona": "hobbyist",
+      "angle": "before-after",
+      "format": "curiosity-gap",
+      "painPoint": "harsh-flash",
+      "tone": "urgent",
+      "brief": "A hard shadow on the wall behind the kids in every indoor photo. Tease why it disappears, with the holiday gatherings only weeks away."
+    },
+    {
+      "slot": "beginner-01",
+      "persona": "beginner",
+      "angle": "speed-on-set",
+      "format": "question",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Ask what would change if trying a different light took one second instead of a menu dive. Fast swaps mean fast learning: try the sphere, look, try the grid, look."
+    },
+    {
+      "slot": "beginner-02",
+      "persona": "beginner",
+      "angle": "speed-on-set",
+      "format": "story-opener",
+      "painPoint": "watched-while-fumbling",
+      "tone": "witty",
+      "brief": "Open with the first paid indoor session: client waiting, flash manual open on the phone, sweat. Then the version where the only decision is which piece to snap on."
+    },
+    {
+      "slot": "beginner-03",
+      "persona": "beginner",
+      "angle": "setup-time",
+      "format": "pain-callout",
+      "painPoint": "slow-setup",
+      "tone": "empathetic",
+      "brief": "Flash feels like math: ratios, guide numbers, triggers, stands. Call out the overwhelm of believing flash needs a whole studio before the first photo."
+    },
+    {
+      "slot": "beginner-04",
+      "persona": "beginner",
+      "angle": "setup-time",
+      "format": "bold-claim",
+      "painPoint": "fear-of-flash",
+      "tone": "bold",
+      "brief": "Claim a first good flash photo within ten minutes of opening the box: grip on, sphere on, flash angled up, shoot. Keep the recipe that simple."
+    },
+    {
+      "slot": "beginner-05",
+      "persona": "beginner",
+      "angle": "durability",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "Challenge \"I'll buy bargain gear while I learn\". Gear that cracks or changes nothing teaches you that flash does not work. Buy once and learn on what working pros keep using."
+    },
+    {
+      "slot": "beginner-06",
+      "persona": "beginner",
+      "angle": "durability",
+      "format": "pov",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "POV: you are new, you are clumsy with the gear, and you just dropped the flash in a parking lot. The modifier bounced. Beginner proof, without saying indestructible."
+    },
+    {
+      "slot": "beginner-07",
+      "persona": "beginner",
+      "angle": "consistency",
+      "format": "curiosity-gap",
+      "painPoint": "inconsistent-results",
+      "tone": "expert",
+      "brief": "Tease the one starting recipe that gives a decent result in almost any ordinary room (MagSphere 2 on, flash angled up), so first attempts stop being a lottery."
+    },
+    {
+      "slot": "beginner-08",
+      "persona": "beginner",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "light-runs-out",
+      "tone": "urgent",
+      "brief": "I panic when the sun goes down. Call out the session that runs late, the light fading, and the creeping dread of having no plan B."
+    },
+    {
+      "slot": "beginner-09",
+      "persona": "beginner",
+      "angle": "portability",
+      "format": "question",
+      "painPoint": "bulky-kit",
+      "tone": "witty",
+      "brief": "Ask the natural light shooter who loves a light bag whether three small pieces really count as \"hauling lighting gear\"."
+    },
+    {
+      "slot": "beginner-10",
+      "persona": "beginner",
+      "angle": "portability",
+      "format": "us-vs-them",
+      "painPoint": "fear-of-flash",
+      "tone": "bold",
+      "brief": "What beginners picture when they hear flash: stands, softboxes, a cart. What it can be on day one: one flash and a three piece kit in a jacket pocket."
+    },
+    {
+      "slot": "beginner-11",
+      "persona": "beginner",
+      "angle": "missed-shots",
+      "format": "stat",
+      "painPoint": "turning-down-work",
+      "tone": "urgent",
+      "brief": "Count the dark months, roughly November through February with evenings gone by five, and put a number on the bookable weeks a natural light only shooter gives up. Not a product fact, so flag needs proof or frame it as their own calendar."
+    },
+    {
+      "slot": "beginner-12",
+      "persona": "beginner",
+      "angle": "missed-shots",
+      "format": "story-opener",
+      "painPoint": "turning-down-work",
+      "tone": "empathetic",
+      "brief": "Open with the inquiry for an indoor engagement party in December, and the reply typed and deleted three times before it finally says \"I'm not available\"."
+    },
+    {
+      "slot": "beginner-13",
+      "persona": "beginner",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "Tease the first \"how did you do that?\" photo a new flash user can pull off: one gridded flash behind the subject at dusk."
+    },
+    {
+      "slot": "beginner-14",
+      "persona": "beginner",
+      "angle": "creative-looks",
+      "format": "contrarian",
+      "painPoint": "flash-kills-mood",
+      "tone": "empathetic",
+      "brief": "Challenge \"flash looks fake\". The flash photos you noticed looked fake. The good ones you scrolled past, assuming they were natural light."
+    },
+    {
+      "slot": "beginner-15",
+      "persona": "beginner",
+      "angle": "gels-color",
+      "format": "bold-claim",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "Claim that matching flash to warm room light is one snap, not color science: a CTO gel from the correction set and the flash stops looking blue and pasted on."
+    },
+    {
+      "slot": "beginner-16",
+      "persona": "beginner",
+      "angle": "gels-color",
+      "format": "pov",
+      "painPoint": "flash-kills-mood",
+      "tone": "witty",
+      "brief": "POV: your first indoor flash photo, where the subject is ghost white and the room behind is pumpkin orange. Nobody told you about gels."
+    },
+    {
+      "slot": "beginner-17",
+      "persona": "beginner",
+      "angle": "ecosystem",
+      "format": "question",
+      "painPoint": "modifier-graveyard",
+      "tone": "expert",
+      "brief": "Ask a beginner how they would pick from the hundred random diffusers online. Three pieces that each do one clear job remove the guessing (Starter Kit 2)."
+    },
+    {
+      "slot": "beginner-18",
+      "persona": "beginner",
+      "angle": "ecosystem",
+      "format": "testimonial",
+      "painPoint": "fit-doubt",
+      "tone": "empathetic",
+      "brief": "Customer voice of a newcomer who worried it would not fit their entry level flash, checked the fit guide, and had it on within a minute. No invented name, needs proof, never fits everything."
+    },
+    {
+      "slot": "beginner-19",
+      "persona": "beginner",
+      "angle": "value-vs-cost",
+      "format": "us-vs-them",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "The price of the kit versus the fee from the first indoor session you say yes to instead of turning down. Honest math, and never call it cheap."
+    },
+    {
+      "slot": "beginner-20",
+      "persona": "beginner",
+      "angle": "value-vs-cost",
+      "format": "pain-callout",
+      "painPoint": "modifier-graveyard",
+      "tone": "witty",
+      "brief": "The $12 diffuser cap that arrived, changed nothing, and convinced you that you are just bad at flash. Call out that it was the gear's limits, not yours."
+    },
+    {
+      "slot": "beginner-21",
+      "persona": "beginner",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Customer voice: I tried flash once, it was awful, back in the bag it went. Then what changed on the second try. No invented name, needs proof."
+    },
+    {
+      "slot": "beginner-22",
+      "persona": "beginner",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "fear-of-flash",
+      "tone": "bold",
+      "brief": "Starter Kit 2 holds a 5.0 from 65 reviews on the MagMod site (section 9). Use it to tell the newcomer that plenty of first timers got their win with these three pieces. Counts change, so recheck before publishing."
+    },
+    {
+      "slot": "beginner-23",
+      "persona": "beginner",
+      "angle": "identity-status",
+      "format": "contrarian",
+      "painPoint": "fear-of-flash",
+      "tone": "bold",
+      "brief": "I'm a natural light photographer (because flash terrifies me). Flip the label kindly: choose natural light because you want it, not because it is your only option. Invite, never shame."
+    },
+    {
+      "slot": "beginner-24",
+      "persona": "beginner",
+      "angle": "identity-status",
+      "format": "story-opener",
+      "painPoint": "turning-down-work",
+      "tone": "empathetic",
+      "brief": "Open with the quiet moment at a styled shoot when the other photographers pulled out flashes at dusk and the beginner pretended to check their settings."
+    },
+    {
+      "slot": "beginner-25",
+      "persona": "beginner",
+      "angle": "fear-of-flash",
+      "format": "question",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Everyone looked like a deer in headlights. Ask whether that one bad first attempt is still the whole reason the flash stays in the bag."
+    },
+    {
+      "slot": "beginner-26",
+      "persona": "beginner",
+      "angle": "fear-of-flash",
+      "format": "curiosity-gap",
+      "painPoint": "harsh-flash",
+      "tone": "witty",
+      "brief": "Tease the single mistake behind almost every terrible first flash photo (bare flash aimed straight at the face), and that the fix is not a camera setting."
+    },
+    {
+      "slot": "beginner-27",
+      "persona": "beginner",
+      "angle": "before-after",
+      "format": "pov",
+      "painPoint": "harsh-flash",
+      "tone": "bold",
+      "brief": "POV: you take the same indoor shot twice, once with bare flash and once with the sphere on and the head tilted up, and for the first time you see why people bother."
+    },
+    {
+      "slot": "beginner-28",
+      "persona": "beginner",
+      "angle": "before-after",
+      "format": "us-vs-them",
+      "painPoint": "light-runs-out",
+      "tone": "urgent",
+      "brief": "Last winter: sessions ended at 4 pm and the calendar sat empty. This winter: evening sessions on the books. Compare the two calendars."
+    },
+    {
+      "slot": "pro-switcher-01",
+      "persona": "pro-switcher",
+      "angle": "speed-on-set",
+      "format": "us-vs-them",
+      "painPoint": "fiddly-attachments",
+      "tone": "expert",
+      "brief": "Mid reception the second shooter's flash dies and you hand over yours, a different brand. With a grip on every light the modifiers move across in one snap. Contrast that with brand locked mounts."
+    },
+    {
+      "slot": "pro-switcher-02",
+      "persona": "pro-switcher",
+      "angle": "speed-on-set",
+      "format": "question",
+      "painPoint": "mismatched-mounts",
+      "tone": "urgent",
+      "brief": "Three lights from two brands on one job. Ask whether a grid can move from the speedlight to the other flash without an adapter hunt."
+    },
+    {
+      "slot": "pro-switcher-03",
+      "persona": "pro-switcher",
+      "angle": "setup-time",
+      "format": "pov",
+      "painPoint": "slow-setup",
+      "tone": "witty",
+      "brief": "POV: first wedding on the new flash system and none of the old modifiers fit. You are learning a new mount at the worst possible time. Unless the mount never changed."
+    },
+    {
+      "slot": "pro-switcher-04",
+      "persona": "pro-switcher",
+      "angle": "setup-time",
+      "format": "bold-claim",
+      "painPoint": "mismatched-mounts",
+      "tone": "bold",
+      "brief": "Claim that switching flash brands should cost zero relearning: put a MagGrip 2 on the new head and every modifier you own works the way it did yesterday. Point to the fit guide."
+    },
+    {
+      "slot": "pro-switcher-05",
+      "persona": "pro-switcher",
+      "angle": "durability",
+      "format": "story-opener",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "Open with the owner who backed the first Kickstarter and still shoots on pieces from it, three flash brands later. Be honest that early units had magnet problems and the current design embeds them."
+    },
+    {
+      "slot": "pro-switcher-06",
+      "persona": "pro-switcher",
+      "angle": "durability",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "Challenge the old story \"the magnets fall out\". True of first generation gel holders. The current design embeds the magnets and owners call it far better. Honest, no overclaim."
+    },
+    {
+      "slot": "pro-switcher-07",
+      "persona": "pro-switcher",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "inconsistent-results",
+      "tone": "empathetic",
+      "brief": "New flash, new modifiers, and suddenly the light that took years to dial in looks different. Call out the unease of relearning your own look mid season."
+    },
+    {
+      "slot": "pro-switcher-08",
+      "persona": "pro-switcher",
+      "angle": "consistency",
+      "format": "curiosity-gap",
+      "painPoint": "mismatched-mounts",
+      "tone": "expert",
+      "brief": "Tease how a lead and a second shooter on two different flash brands deliver galleries that match: the same modifiers on both."
+    },
+    {
+      "slot": "pro-switcher-09",
+      "persona": "pro-switcher",
+      "angle": "portability",
+      "format": "question",
+      "painPoint": "mismatched-mounts",
+      "tone": "witty",
+      "brief": "Ask how much of the bag is adapters, speedrings and brand specific bits that exist only to make one thing fit another."
+    },
+    {
+      "slot": "pro-switcher-10",
+      "persona": "pro-switcher",
+      "angle": "portability",
+      "format": "stat",
+      "painPoint": "bulky-kit",
+      "tone": "expert",
+      "brief": "For the owner still running first generation pieces and weighing sunk cost: the second generation sphere dropped 40 percent of its weight (section 9). Less load on the flash head is the reason to move up."
+    },
+    {
+      "slot": "pro-switcher-11",
+      "persona": "pro-switcher",
+      "angle": "missed-shots",
+      "format": "story-opener",
+      "painPoint": "fit-doubt",
+      "tone": "urgent",
+      "brief": "Open the night before a wedding with a brand new round head flash on the table and a modifier that will not go on. That is the wrong night to find out. Check the fit guide first."
+    },
+    {
+      "slot": "pro-switcher-12",
+      "persona": "pro-switcher",
+      "angle": "missed-shots",
+      "format": "pain-callout",
+      "painPoint": "mismatched-mounts",
+      "tone": "urgent",
+      "brief": "The grid you needed was in the bag, on the wrong mount, for the flash you sold last year. Call out the orphaned modifier at the exact moment it mattered."
+    },
+    {
+      "slot": "pro-switcher-13",
+      "persona": "pro-switcher",
+      "angle": "creative-looks",
+      "format": "us-vs-them",
+      "painPoint": "flat-boring-light",
+      "tone": "expert",
+      "brief": "Name Godox AK-R1 fairly: great value and it snaps straight onto round heads. Compare on facts: hard plastic and Godox round heads only, versus squashable pieces that move to other flashes and grow into softboxes. Concede the price."
+    },
+    {
+      "slot": "pro-switcher-14",
+      "persona": "pro-switcher",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "light-spill",
+      "tone": "bold",
+      "brief": "Tease what two stacked grids and a snoot on the new flash can do that the bundled accessory kit could not: tighter control. No unverified beam angle numbers."
+    },
+    {
+      "slot": "pro-switcher-15",
+      "persona": "pro-switcher",
+      "angle": "gels-color",
+      "format": "bold-claim",
+      "painPoint": "lost-pieces",
+      "tone": "expert",
+      "brief": "Claim gels that outlive the flash: rigid polycarbonate with embedded magnets, six per set, stackable with no holder, the same on every light you own now or buy next."
+    },
+    {
+      "slot": "pro-switcher-16",
+      "persona": "pro-switcher",
+      "angle": "gels-color",
+      "format": "pov",
+      "painPoint": "color-mismatch",
+      "tone": "witty",
+      "brief": "POV: the old brand's gel holder does not fit the new flash, the reception is tungsten, and you are holding a gel over the flash head with your fingers."
+    },
+    {
+      "slot": "pro-switcher-17",
+      "persona": "pro-switcher",
+      "angle": "ecosystem",
+      "format": "bold-claim",
+      "painPoint": "mismatched-mounts",
+      "tone": "bold",
+      "brief": "One system for every light in the bag: speedlights, AD200s, strobes through MagMod XL, softboxes through MagRing 2. Claim it flat out."
+    },
+    {
+      "slot": "pro-switcher-18",
+      "persona": "pro-switcher",
+      "angle": "ecosystem",
+      "format": "pain-callout",
+      "painPoint": "modifier-graveyard",
+      "tone": "witty",
+      "brief": "I've got a bin of modifiers that fit nothing I own. Call out the bin: every flash brand you ever shot left a layer in it."
+    },
+    {
+      "slot": "pro-switcher-19",
+      "persona": "pro-switcher",
+      "angle": "value-vs-cost",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "The Godox ones came free, convince me. Concede it: AK-R1 runs about $50 and MagMod loses on price every time. The case is what happens to that kit the day you change flashes."
+    },
+    {
+      "slot": "pro-switcher-20",
+      "persona": "pro-switcher",
+      "angle": "value-vs-cost",
+      "format": "question",
+      "painPoint": "modifier-graveyard",
+      "tone": "bold",
+      "brief": "Ask the pro to add up what they have spent on modifiers for flashes they no longer own. Then ask what a mount that outlives the flash is worth."
+    },
+    {
+      "slot": "pro-switcher-21",
+      "persona": "pro-switcher",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "fit-doubt",
+      "tone": "empathetic",
+      "brief": "Customer voice of a round head flash owner who was nervous after reading old fit complaints and found version 2 went on fine. Honest tone, no invented name, needs proof, never fits everything."
+    },
+    {
+      "slot": "pro-switcher-22",
+      "persona": "pro-switcher",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "Founded in 2013 and launched on Kickstarter (section 9): more than a decade of working pros keeping one magnetic mount across flash generations. Lead with the year."
+    },
+    {
+      "slot": "pro-switcher-23",
+      "persona": "pro-switcher",
+      "angle": "identity-status",
+      "format": "story-opener",
+      "painPoint": "watched-while-fumbling",
+      "tone": "witty",
+      "brief": "Open on a mixed crew at a big wedding: three shooters, three flash brands, and the lead tossing a grid across the room that fits all of them."
+    },
+    {
+      "slot": "pro-switcher-24",
+      "persona": "pro-switcher",
+      "angle": "identity-status",
+      "format": "us-vs-them",
+      "painPoint": "mismatched-mounts",
+      "tone": "bold",
+      "brief": "Name Profoto Clic with respect: fast, beautiful, premium, and for Profoto flashes only. MagMod brings magnetic speed to the flash you already own. Concede the prestige."
+    },
+    {
+      "slot": "pro-switcher-25",
+      "persona": "pro-switcher",
+      "angle": "fear-of-flash",
+      "format": "question",
+      "painPoint": "fit-doubt",
+      "tone": "empathetic",
+      "brief": "Will it actually fit a round head this time? Ask the real question out loud and answer it straight: MagGrip 2 is designed for round heads and there is a published fit list to check."
+    },
+    {
+      "slot": "pro-switcher-26",
+      "persona": "pro-switcher",
+      "angle": "fear-of-flash",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "empathetic",
+      "brief": "The fear here is buying the wrong system twice. Challenge \"wait until the flash brands settle\". They never settle, so pick the modifier system that does not care which brand wins."
+    },
+    {
+      "slot": "pro-switcher-27",
+      "persona": "pro-switcher",
+      "angle": "before-after",
+      "format": "testimonial",
+      "painPoint": "mismatched-mounts",
+      "tone": "bold",
+      "brief": "Customer voice: before, a different pouch of modifiers for each light. After, one pouch for all of them. No invented name, needs proof."
+    },
+    {
+      "slot": "pro-switcher-28",
+      "persona": "pro-switcher",
+      "angle": "before-after",
+      "format": "pov",
+      "painPoint": "modifier-graveyard",
+      "tone": "witty",
+      "brief": "POV: listing the old brand specific modifiers for sale and realizing the magnetic kit is the only lighting gear that made it through three system changes."
+    },
+    {
+      "slot": "travel-01",
+      "persona": "travel",
+      "angle": "speed-on-set",
+      "format": "pov",
+      "painPoint": "clock-pressure",
+      "tone": "urgent",
+      "brief": "POV: elopement on a cliff, the fog is lifting and the sun clears the ridge in about one minute. The grid comes off and the sphere goes on while you walk."
+    },
+    {
+      "slot": "travel-02",
+      "persona": "travel",
+      "angle": "speed-on-set",
+      "format": "question",
+      "painPoint": "no-assistant",
+      "tone": "bold",
+      "brief": "Solo at a destination wedding, no second shooter, no local assistant. Ask how many hands the current modifier needs."
+    },
+    {
+      "slot": "travel-03",
+      "persona": "travel",
+      "angle": "setup-time",
+      "format": "bold-claim",
+      "painPoint": "slow-setup",
+      "tone": "witty",
+      "brief": "A hike in elopement where the couple gets summit light for ten minutes. Claim a full lighting setup that goes from backpack pocket to first frame before they catch their breath."
+    },
+    {
+      "slot": "travel-04",
+      "persona": "travel",
+      "angle": "setup-time",
+      "format": "curiosity-gap",
+      "painPoint": "bulky-kit",
+      "tone": "expert",
+      "brief": "Windy beach ceremony abroad, no assistant, and the stand came out of a checked suitcase. Tease the stand whose center pole pulls out to work as a monopole (MagStand 9 Pro, specs are search sourced)."
+    },
+    {
+      "slot": "travel-05",
+      "persona": "travel",
+      "angle": "durability",
+      "format": "story-opener",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "Open at a baggage carousel in another country: the hard plastic dome arrived in three pieces and the wedding is tomorrow. Silicone gets crushed in a bag and pops back."
+    },
+    {
+      "slot": "travel-06",
+      "persona": "travel",
+      "angle": "durability",
+      "format": "bold-claim",
+      "painPoint": "fragile-gear",
+      "tone": "bold",
+      "brief": "Squash it, stuff it, forget it. Claim modifiers made to be crushed under hiking boots in a duffel. Never say indestructible."
+    },
+    {
+      "slot": "travel-07",
+      "persona": "travel",
+      "angle": "consistency",
+      "format": "question",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "expert",
+      "brief": "A venue abroad you have only seen in photos: stone chapel, beach palapa or open courtyard. Ask what the plan is when there is nothing to bounce off anywhere."
+    },
+    {
+      "slot": "travel-08",
+      "persona": "travel",
+      "angle": "consistency",
+      "format": "testimonial",
+      "painPoint": "inconsistent-results",
+      "tone": "empathetic",
+      "brief": "Customer voice of a destination shooter who quit panic scouting venues the night before because the same small kit handles whatever the room turns out to be. No invented name, needs proof."
+    },
+    {
+      "slot": "travel-09",
+      "persona": "travel",
+      "angle": "portability",
+      "format": "stat",
+      "painPoint": "bulky-kit",
+      "tone": "expert",
+      "brief": "MagSphere 2 is 40 percent lighter than version 1 (section 9). Tie it to airline weight limits where every ounce is counted. Stay honest that stacking many pieces still adds weight."
+    },
+    {
+      "slot": "travel-10",
+      "persona": "travel",
+      "angle": "portability",
+      "format": "pain-callout",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "If it doesn't fit in the carry on, it's not coming. Call out the softbox, rods and rigid modifiers left at home on every trip, and the shots that stayed home with them."
+    },
+    {
+      "slot": "travel-11",
+      "persona": "travel",
+      "angle": "missed-shots",
+      "format": "story-opener",
+      "painPoint": "no-reach",
+      "tone": "empathetic",
+      "brief": "I hiked three miles with that softbox once. Once. Open with the trip after, when the light stayed home and the blue hour portraits on the ridge came out as silhouettes nobody asked for."
+    },
+    {
+      "slot": "travel-12",
+      "persona": "travel",
+      "angle": "missed-shots",
+      "format": "contrarian",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "urgent",
+      "brief": "Challenge \"I'll just shoot natural light on the trip, it's lighter\". The reception is in a candlelit cellar at 10 pm and there is no reshoot on another continent."
+    },
+    {
+      "slot": "travel-13",
+      "persona": "travel",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "Tease the night portrait under the stars at an elopement that came out of a pouch the size of a paperback (MagGrid 2 plus a gel on one flash)."
+    },
+    {
+      "slot": "travel-14",
+      "persona": "travel",
+      "angle": "creative-looks",
+      "format": "pov",
+      "painPoint": "no-reach",
+      "tone": "expert",
+      "brief": "POV: the couple is small in the frame against a huge landscape at dusk, with a flash tucked behind them for a rim of light. Epic scale needs a light you were willing to carry."
+    },
+    {
+      "slot": "travel-15",
+      "persona": "travel",
+      "angle": "gels-color",
+      "format": "bold-claim",
+      "painPoint": "color-mismatch",
+      "tone": "witty",
+      "brief": "A stone church abroad lit by mismatched warm bulbs and greenish tubes. Claim clean skin tones in any country from one flat set of six rigid gels that travels beside the passport."
+    },
+    {
+      "slot": "travel-16",
+      "persona": "travel",
+      "angle": "gels-color",
+      "format": "us-vs-them",
+      "painPoint": "light-runs-out",
+      "tone": "expert",
+      "brief": "Waiting on the weather versus packing your own golden hour. The sunset got rained out at a destination elopement: one shooter gets grey, the other puts a CTO gel on a flash behind the couple for warm backlight."
+    },
+    {
+      "slot": "travel-17",
+      "persona": "travel",
+      "angle": "ecosystem",
+      "format": "question",
+      "painPoint": "mismatched-mounts",
+      "tone": "witty",
+      "brief": "Ask why a minimalist packs three different mounting systems. One grip per flash and every modifier fits all of them."
+    },
+    {
+      "slot": "travel-18",
+      "persona": "travel",
+      "angle": "ecosystem",
+      "format": "pain-callout",
+      "painPoint": "fit-doubt",
+      "tone": "empathetic",
+      "brief": "Ordering gear the week before a trip and praying it fits the flash when it lands on the doorstep. Call out that worry and send them to the MagGrip 2 fit guide before they fly. Never say fits everything."
+    },
+    {
+      "slot": "travel-19",
+      "persona": "travel",
+      "angle": "value-vs-cost",
+      "format": "story-opener",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "Open with the tally from one destination season: two cracked caps, one bent umbrella, one softbox rod snapped by baggage handlers. Then the kit that came home in the shape it left."
+    },
+    {
+      "slot": "travel-20",
+      "persona": "travel",
+      "angle": "value-vs-cost",
+      "format": "contrarian",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "Challenge the idea that travel gear should be bargain gear because it gets wrecked anyway. Buy the thing that does not get wrecked. Honest that it costs more up front."
+    },
+    {
+      "slot": "travel-21",
+      "persona": "travel",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "bulky-kit",
+      "tone": "witty",
+      "brief": "Customer voice: excellent materials, very easy to pack, lives in the side pocket of my carry on. Based on review excerpts, no invented name, needs proof."
+    },
+    {
+      "slot": "travel-22",
+      "persona": "travel",
+      "angle": "social-proof",
+      "format": "stat",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "About 4.6 stars across 246 Amazon ratings (section 9): a crowd of owners who already threw it in a bag and took it on the road. Lead with the 246. Counts change, so recheck before publishing."
+    },
+    {
+      "slot": "travel-23",
+      "persona": "travel",
+      "angle": "identity-status",
+      "format": "pov",
+      "painPoint": "watched-while-fumbling",
+      "tone": "bold",
+      "brief": "POV: other photographers at the resort drag rolling cases across the sand. Your whole lighting kit is in a hip pouch and the couple assumes you pack light because you are that good."
+    },
+    {
+      "slot": "travel-24",
+      "persona": "travel",
+      "angle": "identity-status",
+      "format": "us-vs-them",
+      "painPoint": "bulky-kit",
+      "tone": "witty",
+      "brief": "The photographer who checks three bags versus the one who walks off the plane with a backpack and shoots the welcome dinner that same night."
+    },
+    {
+      "slot": "travel-25",
+      "persona": "travel",
+      "angle": "fear-of-flash",
+      "format": "question",
+      "painPoint": "turning-down-work",
+      "tone": "empathetic",
+      "brief": "For the adventure elopement shooter who markets \"all natural light\": ask what happens when the couple wants photos after dark at the cabin."
+    },
+    {
+      "slot": "travel-26",
+      "persona": "travel",
+      "angle": "fear-of-flash",
+      "format": "curiosity-gap",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Tease the smallest possible first step into flash for a natural light traveler: one flash, one grip, one sphere, in a jacket pocket."
+    },
+    {
+      "slot": "travel-27",
+      "persona": "travel",
+      "angle": "before-after",
+      "format": "pain-callout",
+      "painPoint": "harsh-flash",
+      "tone": "urgent",
+      "brief": "Beach reception under a palapa after sunset: bare flash gives ghost faces and a black ocean. Call out that gallery, then the one where the string lights and the faces both show."
+    },
+    {
+      "slot": "travel-28",
+      "persona": "travel",
+      "angle": "before-after",
+      "format": "us-vs-them",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "Before: a rolling case, a stand bag and overweight fees. After: one pouch in the camera bag. Compare the two packing lists item by item."
+    },
+    {
+      "slot": "run-and-gun-01",
+      "persona": "run-and-gun",
+      "angle": "speed-on-set",
+      "format": "bold-claim",
+      "painPoint": "clock-pressure",
+      "tone": "bold",
+      "brief": "If it takes more than five seconds, a run and gun shooter will not use it. Claim a whole new look between two frames."
+    },
+    {
+      "slot": "run-and-gun-02",
+      "persona": "run-and-gun",
+      "angle": "speed-on-set",
+      "format": "pov",
+      "painPoint": "missed-moment",
+      "tone": "urgent",
+      "brief": "POV: flash held out in the left hand, camera in the right, and the groom's grandmother just hit the dance floor. The modifier swap has to happen without looking down."
+    },
+    {
+      "slot": "run-and-gun-03",
+      "persona": "run-and-gun",
+      "angle": "setup-time",
+      "format": "contrarian",
+      "painPoint": "slow-setup",
+      "tone": "witty",
+      "brief": "Challenge \"bare flash is faster\". It is faster by about one snap, and that snap buys soft light or a tight grid. Honest framing, no invented numbers."
+    },
+    {
+      "slot": "run-and-gun-04",
+      "persona": "run-and-gun",
+      "angle": "setup-time",
+      "format": "us-vs-them",
+      "painPoint": "fiddly-attachments",
+      "tone": "bold",
+      "brief": "Strap on modifier: stop, set the camera down, both hands, wrap, check. Magnet: reach, snap, shoot. Contrast the step counts."
+    },
+    {
+      "slot": "run-and-gun-05",
+      "persona": "run-and-gun",
+      "angle": "durability",
+      "format": "story-opener",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "Open with the flash, modifier still attached, slammed in the trunk under two camera bags between ceremony and reception, then pulled out and shooting thirty seconds after parking."
+    },
+    {
+      "slot": "run-and-gun-06",
+      "persona": "run-and-gun",
+      "angle": "durability",
+      "format": "stat",
+      "painPoint": "fragile-gear",
+      "tone": "expert",
+      "brief": "MagGrip 2 holds modifiers with two rare earth magnets (section 9). Lead with the two and tie it to a modifier staying put at a jog across the venue lawn. Do not claim it never falls off."
+    },
+    {
+      "slot": "run-and-gun-07",
+      "persona": "run-and-gun",
+      "angle": "consistency",
+      "format": "curiosity-gap",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "expert",
+      "brief": "Cocktail hour on a patio, dinner in a barn, dancing in a tent: three spaces and no white ceiling in any of them. Tease the two piece combo that covers all three (MagSphere 2 and MagBounce 2)."
+    },
+    {
+      "slot": "run-and-gun-08",
+      "persona": "run-and-gun",
+      "angle": "consistency",
+      "format": "testimonial",
+      "painPoint": "inconsistent-results",
+      "tone": "empathetic",
+      "brief": "Customer voice of a solo photojournalistic shooter who stopped worrying about what the next room looks like. Plain everyday tool language, no invented name, needs proof."
+    },
+    {
+      "slot": "run-and-gun-09",
+      "persona": "run-and-gun",
+      "angle": "portability",
+      "format": "pain-callout",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "Both hands are busy and the camera bag is forty feet away by the DJ booth. Call out the truth that anything not riding on the flash or in a pocket never gets used."
+    },
+    {
+      "slot": "run-and-gun-10",
+      "persona": "run-and-gun",
+      "angle": "portability",
+      "format": "stat",
+      "painPoint": "bulky-kit",
+      "tone": "expert",
+      "brief": "MagSphere 2 is 40 percent lighter than version 1 (section 9). Tie it to the arm holding a flash out at hour eight and to the top heavy head objection."
+    },
+    {
+      "slot": "run-and-gun-11",
+      "persona": "run-and-gun",
+      "angle": "missed-shots",
+      "format": "question",
+      "painPoint": "missed-moment",
+      "tone": "urgent",
+      "brief": "Ask how many frames died last weekend because changing the light meant stopping. Reception moments do not offer a second take."
+    },
+    {
+      "slot": "run-and-gun-12",
+      "persona": "run-and-gun",
+      "angle": "missed-shots",
+      "format": "pov",
+      "painPoint": "clock-pressure",
+      "tone": "bold",
+      "brief": "POV: hybrid shooter, video rolling on the gimbal, and a photo moment erupts at the bar. Three seconds to get the flash right or it is gone."
+    },
+    {
+      "slot": "run-and-gun-13",
+      "persona": "run-and-gun",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "flat-boring-light",
+      "tone": "witty",
+      "brief": "Tease how one handheld flash gets three different looks during a single song on the dance floor: sphere, grid, gel. Do not reveal the order."
+    },
+    {
+      "slot": "run-and-gun-14",
+      "persona": "run-and-gun",
+      "angle": "creative-looks",
+      "format": "story-opener",
+      "painPoint": "light-spill",
+      "tone": "expert",
+      "brief": "Open on the toast: best man at the mic, guests packed in close, and a gridded flash held high that lights only him while the room stays moody (MagGrid 2)."
+    },
+    {
+      "slot": "run-and-gun-15",
+      "persona": "run-and-gun",
+      "angle": "gels-color",
+      "format": "bold-claim",
+      "painPoint": "lost-pieces",
+      "tone": "witty",
+      "brief": "Pro Gels ride in a shirt pocket and snap on with no holder. Claim color correction that takes less time than finding the gel sheet used to."
+    },
+    {
+      "slot": "run-and-gun-16",
+      "persona": "run-and-gun",
+      "angle": "gels-color",
+      "format": "pain-callout",
+      "painPoint": "color-mismatch",
+      "tone": "urgent",
+      "brief": "Walking from a daylight cocktail hour straight into a tungsten reception with no time to stop. Name the orange skin and blue flash mess that turns up in the edit."
+    },
+    {
+      "slot": "run-and-gun-17",
+      "persona": "run-and-gun",
+      "angle": "ecosystem",
+      "format": "pov",
+      "painPoint": "fiddly-attachments",
+      "tone": "witty",
+      "brief": "POV: the MagGrip 2 has lived on your flash for so long you forgot it comes off. Everything else just sticks to it."
+    },
+    {
+      "slot": "run-and-gun-18",
+      "persona": "run-and-gun",
+      "angle": "ecosystem",
+      "format": "contrarian",
+      "painPoint": "lost-pieces",
+      "tone": "expert",
+      "brief": "Challenge the idea that a modular system means more pieces to juggle. Pieces stack on each other and ride on the flash head, so there is less in your hands. No promise that nothing gets lost."
+    },
+    {
+      "slot": "run-and-gun-19",
+      "persona": "run-and-gun",
+      "angle": "value-vs-cost",
+      "format": "question",
+      "painPoint": "price-doubt",
+      "tone": "bold",
+      "brief": "Ask what a modifier that stays in the bag is worth. The honest pitch: this one costs more, and it is the one that gets used at a run."
+    },
+    {
+      "slot": "run-and-gun-20",
+      "persona": "run-and-gun",
+      "angle": "value-vs-cost",
+      "format": "us-vs-them",
+      "painPoint": "slow-setup",
+      "tone": "expert",
+      "brief": "A low cost strap on kit that gets skipped half the night versus a pricier snap on kit used on every frame. Compare cost per shot actually taken. Never call MagMod affordable."
+    },
+    {
+      "slot": "run-and-gun-21",
+      "persona": "run-and-gun",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "fiddly-attachments",
+      "tone": "bold",
+      "brief": "Customer voice: the magnets are strong and the modifiers stay on while I move. Echo the review excerpt about holding power without naming another brand. No invented name, needs proof."
+    },
+    {
+      "slot": "run-and-gun-22",
+      "persona": "run-and-gun",
+      "angle": "social-proof",
+      "format": "question",
+      "painPoint": "fiddly-attachments",
+      "tone": "empathetic",
+      "brief": "Ask why the shooters who move the most at receptions keep ending up with the same grip on their flash. Seeing a working pro use it is what tips many buyers."
+    },
+    {
+      "slot": "run-and-gun-23",
+      "persona": "run-and-gun",
+      "angle": "identity-status",
+      "format": "bold-claim",
+      "painPoint": "watched-while-fumbling",
+      "tone": "bold",
+      "brief": "Snap, shoot, move. Claim the identity of the shooter who never stops moving and never looks like they are fighting their gear."
+    },
+    {
+      "slot": "run-and-gun-24",
+      "persona": "run-and-gun",
+      "angle": "identity-status",
+      "format": "story-opener",
+      "painPoint": "flat-boring-light",
+      "tone": "empathetic",
+      "brief": "Open with the documentary shooter who used to say \"I don't do flash, I'm a storyteller\" and then delivered a dark, noisy dance floor gallery. Light on purpose is still storytelling."
+    },
+    {
+      "slot": "run-and-gun-25",
+      "persona": "run-and-gun",
+      "angle": "fear-of-flash",
+      "format": "pain-callout",
+      "painPoint": "flash-kills-mood",
+      "tone": "empathetic",
+      "brief": "For the photojournalist who believes flash announces itself and flattens what was really happening in the room. Name that fear exactly, then hint that a grid and a gel keep the scene honest."
+    },
+    {
+      "slot": "run-and-gun-26",
+      "persona": "run-and-gun",
+      "angle": "fear-of-flash",
+      "format": "contrarian",
+      "painPoint": "fear-of-flash",
+      "tone": "witty",
+      "brief": "Challenge \"real documentary shooters only use available light\". Available light includes the flash that is available in your hand."
+    },
+    {
+      "slot": "run-and-gun-27",
+      "persona": "run-and-gun",
+      "angle": "before-after",
+      "format": "us-vs-them",
+      "painPoint": "harsh-flash",
+      "tone": "urgent",
+      "brief": "Bare flash on the dance floor: ghost faces and a hard shadow. One snap later: soft wrap and a room that still glows. Same spot, same song."
+    },
+    {
+      "slot": "run-and-gun-28",
+      "persona": "run-and-gun",
+      "angle": "before-after",
+      "format": "curiosity-gap",
+      "painPoint": "nowhere-to-bounce",
+      "tone": "bold",
+      "brief": "Rooftop cocktail hour at dusk, open sky overhead. Frame one: flat face, black skyline. Frame two: soft face, skyline intact. Tease the one motion made in between."
+    },
+    {
+      "slot": "educator-01",
+      "persona": "educator",
+      "angle": "speed-on-set",
+      "format": "pov",
+      "painPoint": "watched-while-fumbling",
+      "tone": "witty",
+      "brief": "POV: thirty students watching you change modifiers during a live demo. Every second of fumbling is a second they spend deciding flash is too hard."
+    },
+    {
+      "slot": "educator-02",
+      "persona": "educator",
+      "angle": "speed-on-set",
+      "format": "bold-claim",
+      "painPoint": "clock-pressure",
+      "tone": "bold",
+      "brief": "Claim five lighting looks demonstrated in five minutes on one flash: bare, sphere, grid, snoot, gel. That pace keeps a room awake."
+    },
+    {
+      "slot": "educator-03",
+      "persona": "educator",
+      "angle": "setup-time",
+      "format": "pain-callout",
+      "painPoint": "slow-setup",
+      "tone": "empathetic",
+      "brief": "Half the workshop morning gone to helping twelve students assemble twelve different softboxes. Call out class time lost to setup instead of shooting."
+    },
+    {
+      "slot": "educator-04",
+      "persona": "educator",
+      "angle": "setup-time",
+      "format": "story-opener",
+      "painPoint": "slow-setup",
+      "tone": "urgent",
+      "brief": "Open on a workshop where the first student frame was shot eight minutes after the doors opened. I need them to get a win in the first ten minutes."
+    },
+    {
+      "slot": "educator-05",
+      "persona": "educator",
+      "angle": "durability",
+      "format": "question",
+      "painPoint": "fragile-gear",
+      "tone": "witty",
+      "brief": "Ask what demo gear looks like after forty workshops of being passed around by nervous beginners, dropped, stretched and stuffed back the wrong way."
+    },
+    {
+      "slot": "educator-06",
+      "persona": "educator",
+      "angle": "durability",
+      "format": "testimonial",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "Customer voice of a workshop leader whose loaner kits have survived several seasons of students. No invented name, needs proof, never indestructible."
+    },
+    {
+      "slot": "educator-07",
+      "persona": "educator",
+      "angle": "consistency",
+      "format": "bold-claim",
+      "painPoint": "inconsistent-results",
+      "tone": "expert",
+      "brief": "Claim a lighting recipe students can repeat at home with the same result they got in class, because the modifier goes on the same way on every flash."
+    },
+    {
+      "slot": "educator-08",
+      "persona": "educator",
+      "angle": "consistency",
+      "format": "pain-callout",
+      "painPoint": "mismatched-mounts",
+      "tone": "empathetic",
+      "brief": "A class of fifteen with six different flash brands, and the demo modifier only fits yours. Call out the moment a student realizes the lesson does not apply to their gear."
+    },
+    {
+      "slot": "educator-09",
+      "persona": "educator",
+      "angle": "portability",
+      "format": "curiosity-gap",
+      "painPoint": "bulky-kit",
+      "tone": "bold",
+      "brief": "Tease the entire traveling workshop lighting kit that flies in a carry on for a teaching tour: demo modifiers for a full day of looks."
+    },
+    {
+      "slot": "educator-10",
+      "persona": "educator",
+      "angle": "portability",
+      "format": "us-vs-them",
+      "painPoint": "bulky-kit",
+      "tone": "expert",
+      "brief": "Teaching with a van of stands and softboxes versus teaching with what a student could realistically carry to their own shoot. Lessons stick when the kit is one they would actually bring."
+    },
+    {
+      "slot": "educator-11",
+      "persona": "educator",
+      "angle": "missed-shots",
+      "format": "question",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Ask how many students leave a flash class inspired and never take the flash out again, because the setup they watched felt impossible to repeat alone."
+    },
+    {
+      "slot": "educator-12",
+      "persona": "educator",
+      "angle": "missed-shots",
+      "format": "contrarian",
+      "painPoint": "slow-setup",
+      "tone": "urgent",
+      "brief": "Challenge the standard workshop schedule of an hour of theory before anyone shoots. Attention is gone by then. Get a visible win in the first ten minutes."
+    },
+    {
+      "slot": "educator-13",
+      "persona": "educator",
+      "angle": "creative-looks",
+      "format": "story-opener",
+      "painPoint": "flat-boring-light",
+      "tone": "bold",
+      "brief": "Watch what happens when I add the grid. Open with the audible reaction in the room when the background drops to black on the tethered screen."
+    },
+    {
+      "slot": "educator-14",
+      "persona": "educator",
+      "angle": "creative-looks",
+      "format": "curiosity-gap",
+      "painPoint": "light-spill",
+      "tone": "witty",
+      "brief": "Tease the three second demo that makes a whole class gasp: same flash, same spot, the snoot goes on and the light turns into a spotlight."
+    },
+    {
+      "slot": "educator-15",
+      "persona": "educator",
+      "angle": "gels-color",
+      "format": "pov",
+      "painPoint": "color-mismatch",
+      "tone": "expert",
+      "brief": "POV: teaching color temperature. Instead of a slide about Kelvin, you snap a CTO onto the flash and the students watch the blue flash mismatch disappear on screen."
+    },
+    {
+      "slot": "educator-16",
+      "persona": "educator",
+      "angle": "gels-color",
+      "format": "question",
+      "painPoint": "flat-boring-light",
+      "tone": "witty",
+      "brief": "Ask what gets a sleepy Saturday class leaning in faster: a lecture on white balance or a magenta and teal two light portrait they shoot themselves (Creative Gels)."
+    },
+    {
+      "slot": "educator-17",
+      "persona": "educator",
+      "angle": "ecosystem",
+      "format": "bold-claim",
+      "painPoint": "mismatched-mounts",
+      "tone": "bold",
+      "brief": "Mixed brand classroom, one modifier system: MagGrip 2 is designed for round heads and standard heads, so the demo kit can pass from student to student. Say most flashes and point to the fit guide."
+    },
+    {
+      "slot": "educator-18",
+      "persona": "educator",
+      "angle": "ecosystem",
+      "format": "contrarian",
+      "painPoint": "modifier-graveyard",
+      "tone": "expert",
+      "brief": "Challenge the \"copy my gear list\" culture. Students who buy a list of unrelated modifiers fail. A system where each piece does one obvious job is teachable."
+    },
+    {
+      "slot": "educator-19",
+      "persona": "educator",
+      "angle": "value-vs-cost",
+      "format": "pain-callout",
+      "painPoint": "price-doubt",
+      "tone": "empathetic",
+      "brief": "The discomfort of recommending a $110 or $200 kit to a beginner on a budget. Call it out honestly and make the case in terms of gear they will not replace in six months."
+    },
+    {
+      "slot": "educator-20",
+      "persona": "educator",
+      "angle": "value-vs-cost",
+      "format": "stat",
+      "painPoint": "price-doubt",
+      "tone": "expert",
+      "brief": "For the class handout: one line item instead of a shopping list. Lead with the five: grip, sphere, bounce, grid and correction gels in one Professional Flash Kit 2 at about $200 (section 9, rough list price). A full flash curriculum, never called cheap."
+    },
+    {
+      "slot": "educator-21",
+      "persona": "educator",
+      "angle": "social-proof",
+      "format": "testimonial",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Voice of a former student: half the class showed up scared of their speedlight, and I was one of them. Then what they shoot now. No invented name, needs proof."
+    },
+    {
+      "slot": "educator-22",
+      "persona": "educator",
+      "angle": "social-proof",
+      "format": "us-vs-them",
+      "painPoint": "inconsistent-results",
+      "tone": "bold",
+      "brief": "Take on the paid shill worry: recommending gear because of a sponsor versus recommending what is on your flash at real jobs. Disclose plainly. MagMod sponsors the Flash Masters community, so honesty is the hook."
+    },
+    {
+      "slot": "educator-23",
+      "persona": "educator",
+      "angle": "identity-status",
+      "format": "contrarian",
+      "painPoint": "fear-of-flash",
+      "tone": "bold",
+      "brief": "Flash isn't hard, bad flash is easy. Use the educator's own line as the contrarian flip and the stance of the teacher who makes flash simple."
+    },
+    {
+      "slot": "educator-24",
+      "persona": "educator",
+      "angle": "identity-status",
+      "format": "pov",
+      "painPoint": "watched-while-fumbling",
+      "tone": "witty",
+      "brief": "POV: filming a YouTube tutorial in one take because the modifier changes happen on camera in a second, no cuts needed."
+    },
+    {
+      "slot": "educator-25",
+      "persona": "educator",
+      "angle": "fear-of-flash",
+      "format": "story-opener",
+      "painPoint": "fear-of-flash",
+      "tone": "empathetic",
+      "brief": "Open with the student in the back row who has owned a flash for three years and never turned it on, and the look on her face at her first soft, clean frame."
+    },
+    {
+      "slot": "educator-26",
+      "persona": "educator",
+      "angle": "fear-of-flash",
+      "format": "question",
+      "painPoint": "harsh-flash",
+      "tone": "empathetic",
+      "brief": "Ask a room of natural light shooters who has tried flash once, hated it and quit. Most hands go up. The second attempt is the lesson."
+    },
+    {
+      "slot": "educator-27",
+      "persona": "educator",
+      "angle": "before-after",
+      "format": "curiosity-gap",
+      "painPoint": "harsh-flash",
+      "tone": "urgent",
+      "brief": "Tease the two image slide that sells out the next workshop: bare flash on the left, one modifier on the right, taken ten seconds apart by a first timer."
+    },
+    {
+      "slot": "educator-28",
+      "persona": "educator",
+      "angle": "before-after",
+      "format": "stat",
+      "painPoint": "harsh-flash",
+      "tone": "expert",
+      "brief": "MagMod claims less than one stop of light loss for the MagSphere (section 9, a manufacturer claim, so attribute it to MagMod). Use it in the side by side demo of bare flash versus sphere."
+    }
+  ]
+}

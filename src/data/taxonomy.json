@@ -1,61 +1,247 @@
 {
-  "version": 1,
+  "version": 2,
   "personas": [
-    { "id": "wedding", "label": "Wedding" },
-    { "id": "portrait", "label": "Portrait" },
-    { "id": "newborn", "label": "Newborn" },
-    { "id": "event", "label": "Event" },
-    { "id": "sports", "label": "Sports" },
-    { "id": "commercial", "label": "Commercial / Product" },
-    { "id": "real-estate", "label": "Real Estate" },
-    { "id": "hobbyist", "label": "Hobbyist" },
-    { "id": "beginner", "label": "Beginner Afraid of Flash" },
-    { "id": "pro-switcher", "label": "Pro Switching Gear" },
-    { "id": "travel", "label": "Travel / Minimalist" },
-    { "id": "run-and-gun", "label": "Run and Gun" },
-    { "id": "educator", "label": "Educator" }
+    { "id": "wedding", "label": "Wedding", "description": "Full time or weekend wedding pros juggling two or three flashes through dark receptions, black ceilings, tents and tight timelines." },
+    { "id": "portrait", "label": "Portrait", "description": "Solo family, senior and headshot shooters on location who fight sun, wind and setup time without an assistant." },
+    { "id": "newborn", "label": "Newborn", "description": "In home and studio newborn photographers, natural light by habit, who want soft window style light in dim, tiny rooms." },
+    { "id": "event", "label": "Event", "description": "Corporate, gala, conference and nightlife shooters running on camera flash all night under high ceilings and colored uplighting." },
+    { "id": "sports", "label": "Sports", "description": "Team, media day and action portrait shooters who need edgy, repeatable light fast, often in gyms with ugly cycling lights." },
+    { "id": "commercial", "label": "Commercial / Product", "description": "Product, food and small brand shooters, often in a spare room, who need precise control and fast changes while clients watch." },
+    { "id": "real-estate", "label": "Real Estate", "description": "Listing photographers shooting several houses a day with flash pops, chasing clean ceilings and true wall color in minutes." },
+    { "id": "hobbyist", "label": "Hobbyist", "description": "Enthusiasts with one speedlight shooting family, pets and the odd paid gig who want an obvious jump in quality." },
+    { "id": "beginner", "label": "Beginner Afraid of Flash", "description": "Newer photographers who call themselves natural light shooters because their first flash attempts looked awful and they quit." },
+    { "id": "pro-switcher", "label": "Pro Switching Gear", "description": "Working pros changing flash brands or replacing mismatched modifiers who want one system across every light they own." },
+    { "id": "travel", "label": "Travel / Minimalist", "description": "Destination wedding, elopement and adventure shooters living out of a carry on, counting every ounce and every inch of bag space." },
+    { "id": "run-and-gun", "label": "Run and Gun", "description": "Photojournalistic wedding and event shooters, solo and always moving, who skip any setup that takes longer than five seconds." },
+    { "id": "educator", "label": "Educator", "description": "Workshop leaders, YouTubers and mentors teaching off camera flash who need instantly visible results and gear students will actually use." }
   ],
   "angles": [
-    { "id": "speed-on-set", "label": "Speed on Set" },
-    { "id": "setup-time", "label": "Setup Time" },
-    { "id": "durability", "label": "Durability" },
-    { "id": "consistency", "label": "Consistency" },
-    { "id": "portability", "label": "Portability" },
-    { "id": "missed-shots", "label": "Missed Shots Cost Money" },
-    { "id": "creative-looks", "label": "Creative Looks" },
-    { "id": "gels-color", "label": "Gels / Color" },
-    { "id": "ecosystem", "label": "Ecosystem" },
-    { "id": "value-vs-cost", "label": "Value vs Cost" },
-    { "id": "social-proof", "label": "Social Proof" },
-    { "id": "identity-status", "label": "Identity / Status" },
-    { "id": "fear-of-flash", "label": "Fear of Flash" },
-    { "id": "before-after", "label": "Before / After" }
+    { "id": "speed-on-set", "label": "Speed on Set", "description": "Changing the whole look mid shoot with one snap, in about a second, without taking your eyes off the moment." },
+    { "id": "setup-time", "label": "Setup Time", "description": "Going from bag to first frame in seconds instead of spending minutes on rods, speedrings, straps and stands." },
+    { "id": "durability", "label": "Durability", "description": "Squashable silicone and embedded magnets that survive being crushed, dropped and run around a job, season after season." },
+    { "id": "consistency", "label": "Consistency", "description": "Knowing the light will work in any venue, under any ceiling, at any time of day, with repeatable results." },
+    { "id": "portability", "label": "Portability", "description": "One pouch instead of a rolling case: modifiers that squash flat, pack small and keep the bag light." },
+    { "id": "missed-shots", "label": "Missed Shots Cost Money", "description": "Every shot skipped because the gear was too slow is a photo the client never gets and income lost." },
+    { "id": "creative-looks", "label": "Creative Looks", "description": "Grids, snoots, spheres and beams that create drama, shape and portfolio shots a phone cannot fake." },
+    { "id": "gels-color", "label": "Gels / Color", "description": "Rigid magnetic gels that fix ugly mixed light or add creative color in one snap, with no tape or flimsy sheets." },
+    { "id": "ecosystem", "label": "Ecosystem", "description": "One magnetic system across speedlights, strobes and softboxes, so modifiers keep working after a flash brand switch." },
+    { "id": "value-vs-cost", "label": "Value vs Cost", "description": "It costs more than a diffuser cap; the honest case is speed, toughness and years of paid use." },
+    { "id": "social-proof", "label": "Social Proof", "description": "Working pros, long time owners and strong reviews vouching for the system since its 2013 Kickstarter launch." },
+    { "id": "identity-status", "label": "Identity / Status", "description": "Being the calm, in control photographer who chooses light on purpose and whose work looks more expensive." },
+    { "id": "fear-of-flash", "label": "Fear of Flash", "description": "An inviting path from natural light only to confident flash, built on one simple recipe and a quick first win." },
+    { "id": "before-after", "label": "Before / After", "description": "The visible jump from harsh, flat direct flash to soft, shaped, color matched light in the same room." }
   ],
   "formats": [
-    { "id": "question", "label": "Question" },
-    { "id": "bold-claim", "label": "Bold Claim" },
-    { "id": "stat", "label": "Stat" },
-    { "id": "testimonial", "label": "Testimonial" },
-    { "id": "contrarian", "label": "Contrarian" },
-    { "id": "pain-callout", "label": "Pain Call Out" },
-    { "id": "story-opener", "label": "Story Opener" },
-    { "id": "us-vs-them", "label": "Us vs Them" },
-    { "id": "curiosity-gap", "label": "Curiosity Gap" },
-    { "id": "pov", "label": "POV" }
+    { "id": "question", "label": "Question", "description": "Opens with a pointed question the reader answers in their head, usually a yes to a pain they know well.", "example": "What's your plan when the ceiling is black?" },
+    { "id": "bold-claim", "label": "Bold Claim", "description": "States one confident, specific promise flat out, strong enough to stop the scroll and concrete enough to believe.", "example": "Change your entire lighting look in one second." },
+    { "id": "stat", "label": "Stat", "description": "Leads with one concrete number, then ties it to a benefit the photographer feels on the job.", "example": "MagSphere 2 is 40 percent lighter than the original. Your flash head will notice." },
+    { "id": "testimonial", "label": "Testimonial", "description": "First person customer voice describing one specific situation and result, believable and plain, with no invented name.", "example": "I haven't touched Velcro since my second wedding with these." },
+    { "id": "contrarian", "label": "Contrarian", "description": "Challenges a belief photographers repeat to each other, then flips it toward a sharper truth.", "example": "You're not a natural light photographer. You just had one bad night with a flash." },
+    { "id": "pain-callout", "label": "Pain Call Out", "description": "Names one specific frustrating moment in the customer's own words so they feel seen before anything is sold.", "example": "Black ceiling. Nothing to bounce off. Grand entrance in ninety seconds." },
+    { "id": "story-opener", "label": "Story Opener", "description": "Drops the reader mid scene with the first line of a real shooting story that begs for the next line.", "example": "The wind took my umbrella into the lake." },
+    { "id": "us-vs-them", "label": "Us vs Them", "description": "Sets the old way beside the MagMod way and lets a factual contrast do the selling, with no trashing.", "example": "Rods and speedrings: minutes. Magnets: seconds." },
+    { "id": "curiosity-gap", "label": "Curiosity Gap", "description": "Teases a result or a trick while holding back the how, so the reader has to keep going.", "example": "The one modifier that never leaves my flash on a wedding day." },
+    { "id": "pov", "label": "POV", "description": "Starts with POV and drops the reader into a you are there moment every photographer in the niche recognizes.", "example": "POV: the DJ just turned every light purple and you're already gelled." }
   ],
   "tones": [
-    { "id": "bold", "label": "Bold" },
-    { "id": "witty", "label": "Witty" },
-    { "id": "empathetic", "label": "Empathetic" },
-    { "id": "urgent", "label": "Urgent" },
-    { "id": "expert", "label": "Expert" }
+    { "id": "bold", "label": "Bold", "description": "Confident, punchy and direct, with short sentences, strong verbs and no hedging." },
+    { "id": "witty", "label": "Witty", "description": "Playful photographer to photographer humor that winks at shared misery and never mocks the customer." },
+    { "id": "empathetic", "label": "Empathetic", "description": "Warm and understanding, naming the fear or frustration first so the reader feels seen, not sold." },
+    { "id": "urgent", "label": "Urgent", "description": "Time pressure and real stakes: the moment is happening now and it will not happen twice." },
+    { "id": "expert", "label": "Expert", "description": "Calm, precise and technical, like a seasoned shooter sharing what actually works on the job." }
   ],
   "painPoints": [
-    { "id": "slow-setup", "label": "Setup eats the shoot", "description": "PLACEHOLDER. The Strategist replaces this list." },
-    { "id": "harsh-flash", "label": "Flash looks harsh and flat", "description": "PLACEHOLDER." },
-    { "id": "fear-of-flash", "label": "Flash feels intimidating", "description": "PLACEHOLDER." },
-    { "id": "bulky-kit", "label": "Kit is too bulky to carry", "description": "PLACEHOLDER." },
-    { "id": "missed-moment", "label": "Missed the moment fiddling with gear", "description": "PLACEHOLDER." },
-    { "id": "color-mismatch", "label": "Mixed light and ugly color", "description": "PLACEHOLDER." }
+    {
+      "id": "harsh-flash",
+      "label": "Direct flash looks like a snapshot",
+      "description": "Flat, blown out faces and a black hole background make real camera work look like a phone picture.",
+      "emotion": "Embarrassment: this looks amateur",
+      "personas": ["hobbyist", "beginner", "event", "wedding", "portrait"],
+      "angles": ["before-after", "creative-looks", "fear-of-flash", "identity-status"]
+    },
+    {
+      "id": "nowhere-to-bounce",
+      "label": "Nothing to bounce off",
+      "description": "Black ceilings, tents, cathedral heights, colored walls and open sky kill the bounce trick everyone relies on.",
+      "emotion": "Panic in front of paying clients",
+      "personas": ["wedding", "event", "real-estate", "run-and-gun", "travel"],
+      "angles": ["consistency", "missed-shots", "before-after"]
+    },
+    {
+      "id": "slow-setup",
+      "label": "Setup eats the shoot",
+      "description": "Rods, speedrings and stands take minutes to build, so session time and client patience drain away.",
+      "emotion": "Impatience and guilt while the client waits",
+      "personas": ["portrait", "wedding", "commercial", "educator", "sports"],
+      "angles": ["setup-time", "missed-shots", "value-vs-cost"]
+    },
+    {
+      "id": "missed-moment",
+      "label": "Missed the moment fiddling with gear",
+      "description": "The kiss, the laugh or the play happened while the photographer was still fumbling with a modifier.",
+      "emotion": "Regret about the photo they did not get",
+      "personas": ["wedding", "run-and-gun", "event", "sports"],
+      "angles": ["missed-shots", "speed-on-set"]
+    },
+    {
+      "id": "fear-of-flash",
+      "label": "Flash scares me",
+      "description": "A first attempt went badly, so the flash went back in the bag and they call themselves natural light.",
+      "emotion": "Shame and impostor feelings",
+      "personas": ["beginner", "newborn", "hobbyist", "educator"],
+      "angles": ["fear-of-flash", "identity-status", "before-after", "social-proof"]
+    },
+    {
+      "id": "fiddly-attachments",
+      "label": "Velcro, straps and gaffer tape",
+      "description": "Modifiers that need straps, rubber bands, tape or cinefoil to stay on make every change slow and clumsy.",
+      "emotion": "Irritation at feeling clumsy",
+      "personas": ["wedding", "run-and-gun", "commercial", "event", "pro-switcher"],
+      "angles": ["speed-on-set", "setup-time", "ecosystem"]
+    },
+    {
+      "id": "fragile-gear",
+      "label": "Gear that breaks mid job",
+      "description": "Cracked plastic caps, bent softbox rods and crushed modifiers fail in the bag or in the middle of a job.",
+      "emotion": "Dread of failing mid job",
+      "personas": ["travel", "wedding", "run-and-gun", "sports"],
+      "angles": ["durability", "value-vs-cost"]
+    },
+    {
+      "id": "lost-pieces",
+      "label": "Small pieces lost in the dark",
+      "description": "Loose gel sheets, straps and holders vanish into dark venues and the bottom of the bag.",
+      "emotion": "Nagging worry and minutes wasted hunting",
+      "personas": ["wedding", "event", "run-and-gun", "commercial"],
+      "angles": ["gels-color", "ecosystem", "speed-on-set"]
+    },
+    {
+      "id": "bulky-kit",
+      "label": "Kit is too bulky to carry",
+      "description": "Softboxes, rigid domes and rolling cases mean heavy bags, tired arms and gear left at home.",
+      "emotion": "Fatigue and resentment of the gear",
+      "personas": ["travel", "portrait", "event", "real-estate", "run-and-gun", "wedding"],
+      "angles": ["portability", "setup-time"]
+    },
+    {
+      "id": "no-assistant",
+      "label": "Solo with no assistant",
+      "description": "With nobody to hold a light, softboxes turn into sails in the wind and every setup is a one person wrestling match.",
+      "emotion": "Feeling stretched thin and alone",
+      "personas": ["portrait", "run-and-gun", "travel", "newborn", "real-estate"],
+      "angles": ["portability", "setup-time", "speed-on-set"]
+    },
+    {
+      "id": "color-mismatch",
+      "label": "Mixed light and ugly color",
+      "description": "Tungsten, colored uplights and cycling green gym lights clash with white flash and wreck skin tones.",
+      "emotion": "Frustration and hours lost in editing",
+      "personas": ["event", "wedding", "sports", "real-estate", "newborn"],
+      "angles": ["gels-color", "consistency", "before-after"]
+    },
+    {
+      "id": "inconsistent-results",
+      "label": "Different room, different results",
+      "description": "A new room every job means never knowing if the light will work until it is too late to fix.",
+      "emotion": "Anxiety and lack of control",
+      "personas": ["wedding", "event", "real-estate", "sports", "educator"],
+      "angles": ["consistency", "identity-status", "social-proof"]
+    },
+    {
+      "id": "modifier-graveyard",
+      "label": "Drawer full of useless diffusers",
+      "description": "A pile of cheap caps, cards and domes that promised soft light and changed nothing.",
+      "emotion": "Skepticism: I have been burned before",
+      "personas": ["hobbyist", "pro-switcher", "beginner", "educator"],
+      "angles": ["value-vs-cost", "social-proof", "ecosystem"]
+    },
+    {
+      "id": "light-spill",
+      "label": "Light spilling everywhere",
+      "description": "Flash sprays onto the background, the guests or the walls instead of landing only on the subject.",
+      "emotion": "Frustration at not being in control",
+      "personas": ["commercial", "sports", "wedding", "educator", "real-estate"],
+      "angles": ["creative-looks", "before-after", "consistency"]
+    },
+    {
+      "id": "flash-kills-mood",
+      "label": "Flash kills the room's mood",
+      "description": "Flash announces itself, flattens the scene and turns a beautiful room into a dark cave behind the subject.",
+      "emotion": "Disappointment that the photo lost the feeling",
+      "personas": ["wedding", "event", "newborn", "beginner"],
+      "angles": ["creative-looks", "gels-color", "fear-of-flash", "before-after"]
+    },
+    {
+      "id": "turning-down-work",
+      "label": "Turning down indoor and winter work",
+      "description": "Without confident flash they dread or decline dark venues, evening sessions and most of the winter season.",
+      "emotion": "Quiet shame and worry about lost income",
+      "personas": ["beginner", "newborn", "portrait", "hobbyist"],
+      "angles": ["missed-shots", "fear-of-flash", "identity-status", "value-vs-cost"]
+    },
+    {
+      "id": "mismatched-mounts",
+      "label": "Every flash needs different modifiers",
+      "description": "Each brand has its own mount, so every system switch orphans a bin of modifiers that fit nothing.",
+      "emotion": "Annoyance at money and gear wasted",
+      "personas": ["pro-switcher", "educator", "commercial", "sports"],
+      "angles": ["ecosystem", "value-vs-cost", "consistency", "setup-time"]
+    },
+    {
+      "id": "price-doubt",
+      "label": "A hundred bucks for rubber?",
+      "description": "It costs more than a diffuser cap or the kit that came with the flash, so buyers suspect hype.",
+      "emotion": "Fear of getting ripped off",
+      "personas": ["hobbyist", "pro-switcher", "beginner", "educator", "real-estate", "wedding", "portrait"],
+      "angles": ["value-vs-cost", "social-proof", "durability"]
+    },
+    {
+      "id": "fit-doubt",
+      "label": "Will it fit my flash?",
+      "description": "Round heads, new flash models and old stories about tight grips leave buyers unsure it will work on their light.",
+      "emotion": "Hesitation and distrust",
+      "personas": ["pro-switcher", "hobbyist", "educator", "wedding"],
+      "angles": ["ecosystem", "social-proof"]
+    },
+    {
+      "id": "flat-boring-light",
+      "label": "Flat, forgettable light",
+      "description": "Safe, even light with dead eyes and no shape makes the work look like everyone else's yearbook photos.",
+      "emotion": "Restlessness: my work looks ordinary",
+      "personas": ["sports", "portrait", "commercial", "hobbyist", "educator"],
+      "angles": ["creative-looks", "identity-status", "before-after", "gels-color"]
+    },
+    {
+      "id": "no-reach",
+      "label": "The flash doesn't reach",
+      "description": "A speedlight runs out of power and distance in full sun, from the sideline or across a big room.",
+      "emotion": "Feeling outgunned by the situation",
+      "personas": ["sports", "portrait", "wedding", "travel", "event"],
+      "angles": ["creative-looks", "consistency"]
+    },
+    {
+      "id": "clock-pressure",
+      "label": "No time, too many shots",
+      "description": "Two hundred athletes, six houses or a ninety second window leave zero slack for slow lighting changes.",
+      "emotion": "Stress and a racing mind",
+      "personas": ["sports", "real-estate", "wedding", "event", "run-and-gun"],
+      "angles": ["speed-on-set", "setup-time", "missed-shots"]
+    },
+    {
+      "id": "watched-while-fumbling",
+      "label": "Fumbling while the client watches",
+      "description": "Wrestling gear in front of a client, a CEO, nervous parents or a class makes the photographer look unsure.",
+      "emotion": "Self consciousness and fear of looking unprofessional",
+      "personas": ["commercial", "newborn", "event", "educator", "wedding"],
+      "angles": ["identity-status", "speed-on-set", "setup-time"]
+    },
+    {
+      "id": "light-runs-out",
+      "label": "The good light is gone",
+      "description": "Window light fades by mid afternoon in winter, golden hour ends, and the session ends with it.",
+      "emotion": "Helplessness at the mercy of the weather and the clock",
+      "personas": ["newborn", "portrait", "beginner", "hobbyist", "real-estate"],
+      "angles": ["consistency", "fear-of-flash", "missed-shots", "before-after"]
+    }
   ]
 }
