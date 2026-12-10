@@ -69,7 +69,7 @@ Upload reviews, check the detected columns, read the themes and get review sourc
 
 - Paste an Anthropic API key in **Settings**. The key is stored only in localStorage on this device, masked in the UI, and is only ever sent to api.anthropic.com. **Remove key** deletes it.
 - The app uses the official `@anthropic-ai/sdk` package straight from the browser, with the model `claude-sonnet-5-5`. Requests are billed to your key.
-- The prompt contains: a short brand digest (`src/lib/brandContext.js`), the writing rules (hooks not ads, under 12 words where possible, no generic fluff, no invented statistics or fake named testimonials, no em dashes), the filters you selected with their labels and descriptions, the full tag vocabulary, and 8 to 12 seed hooks as style anchors.
+- The prompt contains: a short brand digest (`src/lib/brandContext.js`), the writing rules (hooks not ads, under 12 words where possible, no generic fluff, no invented statistics or fake named testimonials, no em dashes), a never claim list taken from the research (no lifetime warranty, no "fits every flash", no newborn safety claims, no "cheap", no "no light loss" and so on), the filters you selected with their labels and descriptions, the full tag vocabulary, and 8 to 12 seed hooks as style anchors.
 - Claude must answer in strict JSON (structured outputs with a JSON schema). Every hook is then checked: unknown taxonomy ids are repaired from your selected filters when possible, otherwise the hook is dropped. Dashes are stripped. Anything with a number is marked Needs proof. AI hooks are deduped against the library and the current results and carry an **AI** badge.
 - If Claude returns fewer usable hooks than you asked for, library hooks top up the set and the app says so.
 - **If anything goes wrong the app says what happened and falls back to the seed library**: no key, a rejected key (401), no permission (403), rate limit (429), no network, a timeout, an unreadable answer, a truncated answer or a refusal.
@@ -151,7 +151,7 @@ It checks the schema and every taxonomy id, unique ids, duplicate and near dupli
 
 ### Other things you can change
 
-- `src/lib/brandContext.js`: the brand digest, product names and writing rules sent to Claude.
+- `src/lib/brandContext.js`: the brand digest, product names, writing rules and never claim list sent to Claude. It was written from `research/customers.md` and `research/taxonomy.md`, so update it when the research changes.
 - `src/lib/reviewLexicon.js`: the word lists and offline hook templates used for review mining.
 
 ## Tests

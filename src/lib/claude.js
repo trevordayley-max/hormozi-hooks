@@ -5,7 +5,7 @@
 // https://api.anthropic.com. It is never logged, never put in a URL and never sent anywhere else.
 
 import { DIMENSIONS, indexTaxonomy, labelFor } from './taxonomy.js'
-import { BRAND_CONTEXT, HOOK_RULES, PRODUCTS, PRODUCT_NAMES } from './brandContext.js'
+import { BRAND_CONTEXT, HOOK_RULES, NEVER_CLAIM, PRODUCTS, PRODUCT_NAMES } from './brandContext.js'
 import { generateOffline, clampCount, sortHooks } from './generator.js'
 import { dedupeHooks } from './dedupe.js'
 import { stripDashes, wordCount, normalizeText } from './text.js'
@@ -90,6 +90,7 @@ export function buildSystemPrompt(taxonomy) {
     'You write ad hook and headline ideas for MagMod. A hook is the single opening line of an ad or post: the thing that stops a photographer mid scroll. You are producing ideas for a marketer to pick from, not finished ads.',
     `<brand>\n${BRAND_CONTEXT}\n\nProducts you may mention by name when it helps:\n${PRODUCTS.map((p) => `- ${p.name}: ${p.note}`).join('\n')}\n</brand>`,
     `<rules>\n${HOOK_RULES.map((r) => `- ${r}`).join('\n')}\n</rules>`,
+    `<never_claim>\nThese claims are false or cannot be supported. Do not make them, and do not imply them.\n${NEVER_CLAIM.map((r) => `- ${r}`).join('\n')}\n</never_claim>`,
     `<taxonomy>\nEvery hook is tagged with ids from these lists so it can be filtered later. Use only these ids, spelled exactly as shown.\n\n${lists}\n</taxonomy>`,
   ].join('\n\n')
 }
@@ -102,7 +103,10 @@ function describeFilters(taxonomy, filters) {
     const lines = selected.map((id) => {
       const entry = index[dim.key].get(id)
       const example = entry?.example ? ` Example of the shape: ${entry.example}` : ''
-      return `  - ${id} (${entry?.label ?? id})${entry?.description ? `: ${entry.description}` : ''}${example}`
+      // Pain points carry the feeling behind them. Their personas and angles lists are only
+      // "hits hardest" hints, so they are passed along as hints and never used to filter.
+      const emotion = typeof entry?.emotion === 'string' && entry.emotion ? ` The feeling: ${entry.emotion}.` : ''
+      return `  - ${id} (${entry?.label ?? id})${entry?.description ? `: ${entry.description}` : ''}${emotion}${example}`
     })
     return `${dim.label}: only these\n${lines.join('\n')}`
   }).join('\n')

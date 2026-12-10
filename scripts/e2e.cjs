@@ -823,12 +823,18 @@ async function runViewport(browser, baseUrl, view) {
     await setQuantity(Math.min(3, libraryCount))
     await page.getByTestId('generate-button').focus()
     await page.keyboard.press('Enter')
+    // The button is marked busy in the same tick as the key press, so waiting for it to clear
+    // means the new draw has replaced whatever cards were on screen before.
+    await poll(async () => (await page.getByTestId('generate-button').getAttribute('aria-busy')) !== 'true', { timeout: 15000, message: 'keyboard generation to finish' })
+    await poll(async () => /ready/i.test(await page.getByTestId('status-live').textContent()), { message: 'the ready announcement' })
     await waitCards(panel('generate'), Math.min(3, libraryCount))
     const star = panel('generate').getByTestId('favorite-button').first()
+    const wasPressed = (await star.getAttribute('aria-pressed')) === 'true'
     await star.focus()
     await page.keyboard.press('Space')
-    assert.equal(await star.getAttribute('aria-pressed'), 'true')
+    await poll(async () => (await star.getAttribute('aria-pressed')) === String(!wasPressed), { message: 'the star to toggle from the keyboard' })
     await page.keyboard.press('Space')
+    await poll(async () => (await star.getAttribute('aria-pressed')) === String(wasPressed), { message: 'the star to toggle back' })
     const unnamed = await page.evaluate(() =>
       [...document.querySelectorAll('button, select, input, a[href]')]
         .filter((el) => !(el.getAttribute('aria-label') || el.textContent.trim() || el.labels?.length || el.getAttribute('title')))

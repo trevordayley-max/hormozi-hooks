@@ -78,6 +78,8 @@ test('the system prompt carries the brand, the rules and every taxonomy id', () 
   assert.match(prompt, /under 12 words/i)
   assert.match(prompt, /Never invent statistics/)
   assert.match(prompt, /em dashes/)
+  assert.match(prompt, /<never_claim>[\s\S]*lifetime warranty[\s\S]*<\/never_claim>/i, 'the never claim list from the research is a hard limit')
+  assert.match(prompt, /most speedlights/)
   for (const key of ['personas', 'angles', 'painPoints', 'formats', 'tones']) {
     for (const entry of taxonomy[key]) assert.ok(prompt.includes(entry.id), `${key} id ${entry.id} is in the prompt`)
   }
@@ -98,6 +100,19 @@ test('the user prompt names the selected filters with labels and descriptions, p
   for (const anchor of anchors) assert.ok(user.includes(anchor.text))
   assert.ok(system.length > 200)
   assert.deepEqual(schema.properties.hooks.items.properties.painPoint.enum, ['pp-harsh'])
+})
+
+test('a selected pain point brings its emotion into the prompt, and its persona hints never filter', () => {
+  const taxonomy = realTaxonomy()
+  const pain = taxonomy.painPoints.find((p) => p.emotion) || taxonomy.painPoints[0]
+  const filters = { ...emptyFilters(), painPoints: [pain.id] }
+  const { user, schema } = buildGenerateRequest({ taxonomy, filters, count: 5, anchors: [] })
+  assert.ok(user.includes(pain.id))
+  if (pain.emotion) assert.ok(user.includes(pain.emotion), 'the feeling behind the pain point is in the prompt')
+  // The "hits hardest" lists on a pain point are hints only: every persona and angle stays allowed.
+  assert.equal(schema.properties.hooks.items.properties.personas.items.enum.length, taxonomy.personas.length)
+  assert.equal(schema.properties.hooks.items.properties.angle.enum.length, taxonomy.angles.length)
+  assert.equal(hasDash(user), false)
 })
 
 test('pickAnchors copes with a tiny library and with an empty one', () => {
