@@ -1,6 +1,6 @@
 // Word lists for review mining. These are plain language concepts, not taxonomy ids.
 // Each concept is linked to whatever angles and pain points exist in taxonomy.json at runtime
-// (see linkConcepts in reviews.js), so renaming or removing taxonomy entries never breaks mining.
+// (see buildThemeDefinitions in reviews.js), so renaming or removing taxonomy entries never breaks mining.
 //
 // Entry syntax: "word" matches a whole word (plural insensitive), "prefix*" matches a word start,
 // "two words" matches a phrase.
@@ -14,7 +14,7 @@ export const POSITIVE_WORDS = [
 ]
 
 export const NEGATIVE_WORDS = [
-  'hate', 'hated', 'disappoint*', 'frustrat*', 'annoy*', 'terrible', 'awful', 'horrible', 'useless', 'waste', 'broke',
+  'hate', 'hated', 'disappoint*', 'frustrat*', 'annoy*', 'terrible', 'awful', 'horrible', 'useless', 'waste', 'wasted', 'wasting', 'broke',
   'broken', 'flimsy', 'overpriced', 'expensive', 'pricey', 'heavy', 'bulky', 'lost', 'lose', 'losing', 'fell', 'falls',
   'fall off', 'slip*', 'loose', 'struggl*', 'fumbl*', 'fiddl*', 'wrestl*', 'pain', 'nightmare', 'stress*', 'panic*',
   'dread*', 'scared', 'afraid', 'intimidat*', 'nervous', 'harsh', 'ugly', 'washed out', 'missed', 'problem', 'issue',
@@ -25,10 +25,11 @@ export const NEGATIVE_WORDS = [
 ]
 
 /** Signs that a pain is about the old way of working, not about this product. */
-export const OLD_WAY_PATTERN = /\b(?:used to|my old|our old|the old|before|until|would have|anymore|any more|back when)\b/i
+export const OLD_WAY_PATTERN =
+  /\b(?:used to|my old|our old|the old|before(?:,| this| these| that| magmod| i (?:bought|got|had|found|switched|owned|started|tried))|until i|would have|anymore|any more|back when|for (?:\w+ )?years|in the past|previous(?:ly)?|back then|wasted)(?=[\s,.;:!?]|$)/i
 
 export const NEGATIONS = new Set([
-  'not', 'no', 'never', 'dont', 'doesnt', 'didnt', 'isnt', 'wasnt', 'cant', 'wont', 'without', 'zero', 'stopped', 'longer',
+  'not', 'no', 'never', 'dont', 'doesnt', 'didnt', 'isnt', 'wasnt', 'cant', 'wont', 'without', 'zero', 'stopped', 'longer', 'nobody',
 ])
 
 export const FIRST_PERSON = new Set(['i', 'im', 'ive', 'id', 'ill', 'my', 'me', 'we', 'our', 'mine', 'myself'])
@@ -38,8 +39,32 @@ export const CONCRETE_WORDS = [
   'second', 'minute', 'hour', 'reception', 'ceremony', 'church', 'gym', 'session', 'shoot', 'wedding', 'client',
   'bride', 'groom', 'dance', 'venue', 'ceiling', 'ballroom', 'studio', 'bag', 'pocket', 'softbox', 'umbrella',
   'speedlight', 'strobe', 'newborn', 'baby', 'kitchen', 'listing', 'game', 'court', 'sideline', 'dark', 'outdoor',
-  'indoor', 'night', 'sunset', 'portrait', 'headshot', 'gig', 'job', 'season', 'toddler', 'family',
+  'indoor', 'night', 'sunset', 'portrait', 'headshot', 'gig', 'job', 'season', 'toddler', 'family', 'window',
+  'apartment', 'hallway', 'tent', 'barn', 'beach', 'field', 'banquet', 'dance floor', 'altar', 'aisle', 'cake', 'rings',
+  'couple', 'guests', 'planner', 'wind', 'rain', 'winter', 'summer', 'december', 'january', 'golden hour', 'living room',
+  'basement', 'hotel', 'restaurant', 'office', 'stage', 'locker room', 'car', 'trunk', 'airport', 'flight',
 ]
+
+/** Gear a photographer can picture. Naming one makes a quote concrete and gives pronouns something to point at. */
+export const THING_WORDS = [
+  'velcro', 'tape', 'gaffer', 'strap', 'softbox', 'umbrella', 'diffuser', 'dome', 'cap', 'grid', 'gel', 'snoot', 'sphere',
+  'magnet', 'bracket', 'speedring', 'rods', 'stand', 'modifier', 'kit', 'grip', 'bounce', 'reflector', 'flash', 'speedlight',
+  'strobe', 'camera', 'lens', 'setup',
+]
+
+/** Stock review phrases. A quote built on one says nothing a thousand other reviews do not say. */
+export const CLICHE_PATTERN =
+  /\b(?:game ?changers?|highly recommend(?:ed)?|would recommend|definitely recommend|love (?:it|this|these|them|the product)|loved (?:it|this|these|them)|great product|good product|nice product|awesome product|amazing product|excellent product|works great|works well|works as (?:described|advertised|expected)|as (?:described|advertised)|five stars?|5 stars?|must have|worth every penny|worth the money|best purchase|so happy|very happy|buy again|does the job|does what it says|no complaints|can(?:'|no)?t go wrong|life ?saver|well worth|fast shipping|great quality|good quality|great value|exactly what i (?:needed|wanted))\b/i
+
+/** Number words that carry a fact when a unit follows them. */
+export const NUMBER_WORD_PATTERN = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand|half|dozen|twice|\d+(?:[.,]\d+)?)\b/i
+export const UNIT_PATTERN = /\b(?:\d+\s?(?:am|pm)|seconds?|minutes?|hours?|days?|weeks?|months?|years?|seasons?|weddings?|shoots?|sessions?|times|stops?|feet|foot|bucks|dollars)\b/i
+
+/** Words a quote cannot end on: the thought is still open. */
+export const DANGLING_ENDS = new Set(
+  'a an the and or but so because that than then to of with for from in on at by my your our their his her its is are was were be been am do does did have has had will would can could should i we you they he she when while if as tried got made used bought needed wanted like about into over why how what where who since until though although'.split(' '),
+)
+
 
 /** Signals of a before and after story. */
 export const CHANGE_PHRASES = [
@@ -80,8 +105,17 @@ export const GENERIC_WORDS = new Set(
 
 /**
  * Concepts found in photography gear reviews.
- * `hints` are matched against taxonomy ids, labels, keywords and descriptions to find the angle and
- * pain point a concept belongs to. `templates` are offline hook starters, grouped by kind.
+ * `hints` are matched against taxonomy ids and labels to find the angle and pain point a concept
+ * belongs to.
+ *
+ * `lines` are hook lines written for the theme. A line is only ever shown above a review that backs
+ * that exact line:
+ *   needs   'struggle' = a pain told about the old way of working (or, when complaints are switched
+ *           on, any pain); 'praise' = a happy sentence; 'any' = either, but never a complaint.
+ *   all     groups of words. The review sentence must contain at least one entry from every group.
+ *           Every concrete noun in the line appears in a group, so a line about a softbox is never
+ *           shown above a review that does not mention one.
+ * Lines carry no numbers, no specs and nothing from the never claim list.
  */
 export const CONCEPTS = [
   {
@@ -89,201 +123,154 @@ export const CONCEPTS = [
     label: 'Speed on set',
     hints: ['speed', 'fast', 'quick', 'slow'],
     words: ['fast', 'faster', 'quick', 'quickly', 'quicker', 'speed', 'in seconds', 'few seconds', 'two seconds', 'five seconds', 'takes seconds', 'instant', 'instantly', 'snap*', 'swap*', 'on the fly', 'in a snap', 'rapid', 'in no time'],
-    templates: {
-      pain: ['Every second spent fiddling with a modifier is a shot you never get back.'],
-      question: ['What could you shoot with the time you spend swapping modifiers?'],
-      beforeAfter: ['Before: dig, strap, adjust. After: snap, shoot.'],
-      claim: ['Change your light faster than your subject changes their mind.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'Every second spent fiddling with a modifier is a shot you never get back.', all: [['fiddl*', 'fumbl*', 'wrestl*', 'struggl*', 'fighting'], ['miss*', 'late', 'skip*', 'slow', 'minutes', 'forever', 'too long']] },
+    ],
   },
   {
     key: 'setup',
     label: 'Setup and teardown',
     hints: ['setup', 'teardown', 'assemble', 'assembly'],
     words: ['setup', 'set up', 'setting up', 'assembl*', 'mount*', 'bracket', 'rods', 'speedring', 'teardown', 'tear down', 'pack up', 'put together', 'light stand', 'build'],
-    templates: {
-      pain: ['Rods, speedrings and stands were never on the shot list.'],
-      question: ['Why does your modifier take longer to set up than your shot?'],
-      beforeAfter: ['Before: build, bolt, balance. After: open, snap, shoot.'],
-      claim: ['Setup should take a snap, not a second shooter.'],
-    },
+    lines: [
+      { kind: 'question', needs: 'struggle', text: 'Why does your modifier take longer to set up than your shot?', all: [['set up', 'setup', 'setting up', 'assembl*', 'put together', 'build'], ['minutes', 'too long', 'slow', 'forever', 'took', 'ate', 'longer']] },
+      { kind: 'pain', needs: 'struggle', text: 'Rods and speedrings were never on the shot list.', all: [['rod', 'rods'], ['speedring*', 'speed ring', 'speed rings']] },
+    ],
   },
   {
     key: 'attachments',
     label: 'Straps, velcro and tape',
     hints: ['velcro', 'strap', 'tape', 'fiddly', 'attachment'],
     words: ['velcro', 'strap', 'tape', 'taped', 'gaffer', 'rubber band', 'bungee', 'fiddl*', 'fumbl*', 'wrestl*', 'attach*', 'clumsy'],
-    templates: {
-      pain: ['Velcro and gaffer tape are not a lighting system.'],
-      question: ['Still strapping modifiers on with velcro?'],
-      beforeAfter: ['Before: velcro, straps, tape. After: one magnetic snap.'],
-      claim: ['No straps. No tape. Just magnets.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'any', text: 'Velcro and gaffer tape are not a lighting system.', all: [['velcro'], ['gaffer', 'tape', 'taped']] },
+    ],
   },
   {
     key: 'durability',
     label: 'Durability',
     hints: ['durability', 'durable', 'tough', 'rugged', 'break'],
-    words: ['durable', 'durability', 'sturdy', 'tough', 'dropped', 'drop', 'survived', 'survive', 'indestructible', 'rubber', 'silicone', 'broke', 'broken', 'tore', 'torn', 'ripped', 'crack*', 'well made', 'build quality', 'built', 'lasts', 'lasted', 'held up', 'holding up', 'flimsy', 'beating'],
-    templates: {
-      pain: ['Cracked plastic domes do not survive wedding season.'],
-      question: ['How many modifiers has your camera bag already crushed?'],
-      beforeAfter: ['Before: handle with care. After: toss it in the bag.'],
-      claim: ['Built for the bottom of your camera bag.'],
-    },
+    words: ['durable', 'durability', 'sturdy', 'tough', 'dropped it', 'dropped them', 'dropped mine', 'drop it', 'been dropped', 'sat on', 'stepped on', 'crushed', 'survived', 'survive', 'indestructible', 'broke', 'broken', 'tore', 'torn', 'tear', 'ripped', 'crack*', 'well made', 'build quality', 'lasted', 'held up', 'holding up', 'holds up', 'felt flimsy', 'feels flimsy', 'feel flimsy', 'is flimsy', 'was flimsy', 'were flimsy', 'looks flimsy', 'too flimsy', 'flimsy plastic', 'beating', 'springs back', 'bounces back'],
+    lines: [
+      { kind: 'claim', needs: 'praise', text: 'Built for the bottom of your camera bag.', all: [['bag'], ['crush*', 'squash*', 'stuff*', 'sat on', 'dropped', 'bottom', 'beating', 'thrown', 'tossed']] },
+      { kind: 'pain', needs: 'struggle', text: 'Cracked plastic does not survive wedding season.', all: [['crack*', 'broke', 'broken', 'shatter*', 'snapped'], ['plastic'], ['wedding', 'weddings', 'season']] },
+    ],
   },
   {
     key: 'consistency',
     label: 'Consistent results',
     hints: ['consistency', 'consistent', 'inconsistent', 'reliable', 'predictable'],
     words: ['consistent', 'consistently', 'consistency', 'reliable', 'reliably', 'every time', 'predictable', 'repeatable', 'same result', 'same look', 'dependable'],
-    templates: {
-      pain: ['Great light at one shoot, guesswork at the next?'],
-      question: ['Can you get the same light twice, on purpose?'],
-      beforeAfter: ['Before: hope it works. After: know it will.'],
-      claim: ['Same snap. Same light. Every shoot.'],
-    },
+    lines: [
+      { kind: 'question', needs: 'struggle', text: 'Can you get the same light twice, on purpose?', all: [['guess*', 'hit or miss', 'inconsistent', 'different every', 'never knew', 'room to room', 'unpredictable', 'luck']] },
+    ],
   },
   {
     key: 'portability',
     label: 'Portability',
     hints: ['portability', 'portable', 'bulky', 'carry', 'compact', 'minimalist'],
     words: ['portable', 'compact', 'lightweight', 'bag', 'pocket', 'travel*', 'carry', 'carrying', 'fits in', 'fit in', 'fits into', 'squash*', 'pack', 'packs', 'packed', 'bulky', 'backpack', 'haul*', 'lug*', 'collaps*', 'folds', 'fold flat'],
-    templates: {
-      pain: ['Your back did not sign up to haul a softbox all day.'],
-      question: ['What if your whole lighting kit fit in a jacket pocket?'],
-      beforeAfter: ['Before: a rolling case of modifiers. After: one small pouch.'],
-      claim: ['Big light that packs small.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'Your back did not sign up to haul a softbox all day.', all: [['softbox', 'softboxes'], ['haul*', 'lug*', 'carry*', 'carried', 'drag*', 'heavy', 'bulky']] },
+      { kind: 'question', needs: 'praise', text: 'What if your whole lighting kit fit in one pocket?', all: [['pocket'], ['kit']] },
+    ],
   },
   {
     key: 'missed',
     label: 'Missed moments',
     hints: ['missed', 'miss', 'moment'],
     words: ['missed', 'miss', 'moment', 'first dance', 'first kiss', 'fleeting', 'too late', 'keep up', 'ready in time', 'never miss', 'split second', 'caught', 'grand entrance', 'bouquet'],
-    templates: {
-      pain: ['The moment will not wait while you fix your flash.'],
-      question: ['How many moments have you lost to a gear change?'],
-      beforeAfter: ['Before: still adjusting when it happened. After: already shooting.'],
-      claim: ['Be ready before the moment is.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'The moment will not wait while you fix your flash.', all: [['moment', 'first dance', 'first kiss', 'entrance', 'toast', 'bouquet'], ['miss*', 'too late', 'not ready', 'still adjusting', 'fixing', 'fumbl*', 'fiddl*']] },
+    ],
   },
   {
     key: 'lightQuality',
     label: 'Quality of light',
-    hints: ['harsh', 'flat', 'soft', 'flattering', 'diffuse'],
+    hints: ['harsh', 'flat', 'snapshot'],
     words: ['soft', 'softer', 'flattering', 'harsh', 'flat', 'diffus*', 'natural', 'natural looking', 'skin tone', 'shadow', 'catchlight', 'wrap', 'wraps', 'even light', 'hot spot', 'hotspot', 'washed out', 'deer in headlights', 'window light', 'glow'],
-    templates: {
-      pain: ['Flat, harsh flash is not a style. It is a modifier problem.'],
-      question: ['Tired of flash that looks like flash?'],
-      beforeAfter: ['Before: deer in headlights. After: soft, flattering light.'],
-      claim: ['Make on camera flash look like window light.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'Flat, harsh flash is not a style. It is a modifier problem.', all: [['flat', 'harsh'], ['flash', 'light', 'photos', 'faces']] },
+      { kind: 'question', needs: 'struggle', text: 'Tired of flash that looks like flash?', all: [['looks like flash', 'look like flash', 'looked like flash', 'flashy', 'deer in headlights', 'washed out', 'blown out', 'on camera flash look', 'snapshot']] },
+    ],
   },
   {
     key: 'creative',
     label: 'Creative control',
     hints: ['creative', 'creativity', 'dramatic', 'boring', 'forgettable'],
     words: ['creative', 'creativity', 'dramatic', 'mood', 'moody', 'spotlight', 'snoot', 'grid', 'control', 'shape', 'shaping', 'sculpt*', 'background', 'rim', 'effect', 'pattern', 'experiment*', 'spill'],
-    templates: {
-      pain: ['Bored of the same safe, flat flash photo?'],
-      question: ['What would you shoot if shaping light took one second?'],
-      beforeAfter: ['Before: light everywhere. After: light exactly where you want it.'],
-      claim: ['Grid it, gel it, snoot it. One snap each.'],
-    },
+    lines: [
+      { kind: 'claim', needs: 'praise', text: 'Grid it, gel it. One snap each.', all: [['grid'], ['gel', 'gels'], ['snap*', 'stack*', 'swap*', 'pop*']] },
+    ],
   },
   {
     key: 'color',
     label: 'Gels and color',
     hints: ['gel', 'color', 'colour', 'mixed'],
-    words: ['gel', 'color', 'colour', 'tungsten', 'cto', 'orange', 'white balance', 'mixed light', 'mixed lighting', 'ambient', 'color cast', 'colour cast', 'warm', 'match the room'],
-    templates: {
-      pain: ['Orange room, blue flash, hours of color correction.'],
-      question: ['Still fixing mixed light in post?'],
-      beforeAfter: ['Before: gels taped to your flash. After: gels that snap on and stay.'],
-      claim: ['Match the room light before the first frame.'],
-    },
+    words: ['gel', 'color', 'colour', 'tungsten', 'cto', 'orange', 'white balance', 'mixed light', 'mixed lighting', 'ambient', 'color cast', 'colour cast', 'warm', 'warm lamps', 'blue window', 'color temperature', 'colour temperature', 'kelvin', 'match the room'],
+    lines: [
+      { kind: 'question', needs: 'any', text: 'Still fixing mixed light in post?', all: [['mixed light', 'mixed lighting'], ['post', 'edit*', 'lightroom', 'fixing', 'correct*']] },
+    ],
   },
   {
     key: 'ecosystem',
     label: 'One system that stacks',
     hints: ['ecosystem', 'system', 'stack', 'modular', 'compatible', 'mismatched'],
     words: ['stack', 'stacking', 'stackable', 'system', 'combine', 'combined', 'collection', 'compatible', 'interchangeable', 'ecosystem', 'works with', 'fits my', 'fits every', 'fits all', 'fits both', 'all my flashes', 'every flash', 'mix and match', 'whole kit', 'add on'],
-    templates: {
-      pain: ['A drawer full of modifiers that do not work together.'],
-      question: ['What if every modifier you own fit every flash you own?'],
-      beforeAfter: ['Before: one modifier per job. After: stack them all.'],
-      claim: ['One system. Every look. Stack as you go.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'A drawer of modifiers that never fit the next flash.', all: [['drawer', 'box of', 'pile of', 'shelf'], ['modifier*', 'diffuser*', 'dome*', 'adapter*']] },
+    ],
   },
   {
     key: 'value',
     label: 'Price and value',
     hints: ['value', 'cost', 'price', 'worth', 'expensive'],
     words: ['price', 'priced', 'pricey', 'expensive', 'overpriced', 'cost', 'costs', 'worth', 'cheap', 'cheaper', 'money', 'investment', 'paid', 'pay', 'dollar', 'budget', 'steep', 'afford*', 'penny'],
-    templates: {
-      pain: ['Cheap modifiers cost more when they fail mid shoot.'],
-      question: ['Is a modifier a bargain if it costs you the shot?'],
-      beforeAfter: ['Before: replacing cheap gear every season. After: buying once.'],
-      claim: ['Buy your modifiers once.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'Cheap modifiers cost more when they fail mid shoot.', all: [['cheap', 'cheaper', 'knock off', 'knockoff', 'bargain'], ['wasted', 'broke', 'broken', 'crack*', 'fail*', 'replac*', 'fell', 'tore', 'threw']] },
+    ],
   },
   {
     key: 'confidence',
     label: 'Confidence with flash',
     hints: ['fear', 'afraid', 'scared', 'intimidating', 'intimidate', 'beginner', 'confidence'],
-    words: ['scared', 'afraid', 'intimidat*', 'nervous', 'confidence', 'confident', 'beginner', 'newbie', 'learn', 'learning', 'easy to use', 'simple', 'natural light only', 'avoided flash', 'new to flash', 'terrified', 'overwhelm*', 'foolproof', 'no idea'],
-    templates: {
-      pain: ['Avoiding flash because it feels complicated?'],
-      question: ['What if flash was the easy part?'],
-      beforeAfter: ['Before: natural light only. After: any room, any time.'],
-      claim: ['Flash, minus the fear.'],
-    },
+    words: ['scared of flash', 'afraid of flash', 'scared', 'afraid', 'intimidat*', 'nervous about flash', 'confidence', 'confident', 'beginner', 'newbie', 'easy to use', 'simple enough', 'natural light only', 'avoided flash', 'new to flash', 'terrified', 'overwhelm*', 'foolproof', 'no idea'],
+    lines: [
+      { kind: 'claim', needs: 'struggle', text: 'Flash, minus the fear.', all: [['scared', 'afraid', 'fear*', 'intimidat*', 'terrified', 'dread*'], ['flash']] },
+      { kind: 'question', needs: 'struggle', text: 'Avoiding flash because it feels complicated?', all: [['avoid*', 'skip*', 'stayed away', 'natural light only', 'never used'], ['flash']] },
+    ],
   },
   {
     key: 'magnetFit',
     label: 'Magnets and fit',
     hints: ['magnet', 'magnetic', 'fit', 'grip'],
     words: ['magnet', 'magnetic', 'grip', 'fall off', 'fell off', 'falls off', 'falling off', 'slip*', 'loose', 'tight', 'stays on', 'stayed on', 'stay put', 'snug', 'stretch*', 'knocked off', 'pops off', 'popped off', 'hold', 'holds'],
-    templates: {
-      pain: ['A modifier that falls off mid shoot is worse than none.'],
-      question: ['Would your modifier survive the dance floor?'],
-      beforeAfter: ['Before: tape and hope. After: magnets that hold.'],
-      claim: ['Snap it on. Forget it is there.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'A modifier that falls off mid shoot is worse than none.', all: [['fell off', 'falls off', 'fall off', 'falling off', 'popped off', 'pops off', 'knocked off', 'came off', 'flew off']] },
+    ],
   },
   {
     key: 'weight',
     label: 'Weight on the flash',
     hints: ['weight', 'heavy'],
     words: ['heavy', 'heavier', 'weight', 'weighs', 'top heavy', 'front heavy', 'sag*', 'droop*', 'tip over', 'tipping'],
-    templates: {
-      pain: ['Front heavy modifiers turn your flash head into a seesaw.'],
-      question: ['Is your modifier dragging your flash head down?'],
-      claim: ['Shape the light without weighing down the flash.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'Front heavy modifiers turn your flash head into a seesaw.', all: [['heavy', 'heavier', 'droop*', 'sag*', 'tip*', 'flop*'], ['flash head', 'head']] },
+    ],
   },
   {
     key: 'lostPieces',
     label: 'Lost and missing pieces',
     hints: ['lost', 'lose', 'piece', 'missing'],
     words: ['lost', 'lose one', 'lose them', 'losing them', 'missing', 'misplac*', 'replacement', 'small pieces', 'left behind', 'disappear*', 'keep track'],
-    templates: {
-      pain: ['Small parts vanish in dark venues.'],
-      question: ['How many gels have you left on a reception floor?'],
-      claim: ['Fewer loose parts. Fewer lost pieces.'],
-    },
+    lines: [],
   },
   {
     key: 'socialProof',
     label: 'Word of mouth',
     hints: ['social', 'proof', 'recommend', 'popular'],
     words: ['recommend*', 'everyone', 'other photographers', 'second shooter', 'friend', 'colleague', 'mentor', 'workshop', 'youtube', 'saw', 'told me', 'asked me', 'asks me', 'word of mouth', 'heard about'],
-    templates: {
-      pain: ['Wondering what the photographer next to you is using?'],
-      question: ['What do working photographers tell each other to buy first?'],
-      claim: ['The modifier photographers tell other photographers about.'],
-    },
+    lines: [],
     needsProof: true,
   },
   {
@@ -291,24 +278,16 @@ export const CONCEPTS = [
     label: 'Looking like a pro',
     hints: ['identity', 'status', 'professional', 'watched'],
     words: ['professional', 'pro', 'pros', 'clients noticed', 'compliment*', 'impress*', 'legit', 'look the part', 'in front of clients', 'planner', 'vendors'],
-    templates: {
-      pain: ['Fumbling with gear in front of clients never looks pro.'],
-      question: ['Do your clients see a pro or a gear struggle?'],
-      beforeAfter: ['Before: apologizing for setup time. After: already shooting.'],
-      claim: ['Look as prepared as you actually are.'],
-    },
+    lines: [
+      { kind: 'pain', needs: 'struggle', text: 'Fumbling with gear in front of clients never looks pro.', all: [['fumbl*', 'fiddl*', 'struggl*', 'wrestl*', 'fighting'], ['client', 'clients', 'couple', 'bride', 'guests', 'planner', 'in front of']] },
+    ],
   },
   {
     key: 'beforeAfter',
     label: 'Before and after the switch',
     hints: ['before', 'after', 'switch', 'transformation'],
     words: ['used to', 'no more', 'no longer', 'instead of', 'switched', 'ever since', 'night and day', 'difference', 'changed', 'upgrade*', 'replaced', 'never going back', 'game changer', 'gamechanger'],
-    templates: {
-      pain: ['Still doing flash the hard way?'],
-      question: ['Remember your flash photos before you had real control?'],
-      beforeAfter: ['Before: fighting your flash. After: forgetting it is there.'],
-      claim: ['The switch you will wish you made sooner.'],
-    },
+    lines: [],
   },
 ]
 

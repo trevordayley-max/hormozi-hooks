@@ -6,9 +6,10 @@
 //   E2E_SCREENSHOT_DIR=/some/dir npm run test:e2e     (default: ./e2e-artifacts)
 //   E2E_SKIP_BUILD=1 npm run test:e2e                  (reuse the existing dist folder)
 //
-// Needs Playwright with Chromium available to Node (globally, or `npm i -D playwright` followed by
-// `npx playwright install chromium`). Nothing here talks to the real Anthropic API: every call
-// to api.anthropic.com is intercepted and answered with a canned response.
+// Needs Playwright with Chromium available to Node. Playwright is not a dependency of this project,
+// so install it the way the Playwright documentation describes for your machine. Nothing here talks
+// to the real Anthropic API: every call to api.anthropic.com is intercepted and answered with a
+// canned response.
 
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -26,7 +27,7 @@ let chromium
 try {
   ;({ chromium } = require('playwright'))
 } catch {
-  console.error('Playwright is not available. Install it with:\n  npm i -D playwright && npx playwright install chromium')
+  console.error('Playwright is not available to Node. It is not a dependency of this project.\nInstall Playwright with Chromium (see the Playwright documentation), then run this again.')
   process.exit(1)
 }
 
@@ -510,7 +511,8 @@ async function runViewport(browser, baseUrl, view) {
     const counts = (await reviews.getByTestId('theme-count').allTextContents()).map((t) => Number.parseInt(t, 10))
     assert.ok(counts[0] >= counts[1] && counts[0] > 1, 'themes carry review counts, largest first')
     sampleHookCount = await reviewCards().count()
-    assert.ok(sampleHookCount >= 10, `expected at least 10 review hooks, got ${sampleHookCount}`)
+    assert.ok(sampleHookCount >= 10 && sampleHookCount <= 24, `expected 10 to 24 review hooks (quality beats count), got ${sampleHookCount}`)
+    assert.match(await reviews.getByTestId('review-bar-note').textContent(), /graded under 7 out of 10/)
     await noOverflow('reviews with the sample loaded')
     await shot('08-reviews-full', { fullPage: true })
     await reviews.getByTestId('themes-list').scrollIntoViewIfNeeded()
@@ -525,25 +527,42 @@ async function runViewport(browser, baseUrl, view) {
         text: node.querySelector('[data-testid="hook-text"]').textContent,
         quote: node.querySelector('[data-testid="original-quote"]')?.textContent ?? '',
         theme: node.querySelector('[data-testid="hook-theme"]')?.textContent ?? '',
-        badge: node.querySelector('[data-testid="badge-review"]')?.textContent ?? '',
+        badge: (node.querySelector('[data-testid="badge-review"]')?.textContent ?? '').trim(),
+        caption: node.querySelector('[data-testid="quote-caption"]')?.textContent ?? '',
         source: node.dataset.source,
       })),
     )
     assert.ok(data.length > 0)
     let quoted = 0
+    let written = 0
+    let themed = 0
     for (const item of data) {
       assert.equal(item.source, 'review')
-      assert.match(item.badge, /Review sourced/)
-      assert.ok(item.quote.length > 10, `"${item.text}" shows its original quote`)
-      assert.ok(item.theme.length > 0, `"${item.text}" shows its theme`)
+      // Every review hook says what it is: the customer's own words, or a line written from the reviews.
+      assert.match(item.badge, /^(Customer words|Written line)$/)
+      assert.ok(item.quote.length > 10, `"${item.text}" shows the review behind it`)
+      // A strong quote that fits no theme is still shown, so the theme may be blank.
+      if (item.theme.length > 0) themed += 1
       assert.ok(sampleFlat.includes(squash(item.quote)), `the quote "${item.quote}" is in the uploaded file word for word`)
-      for (const match of item.text.matchAll(/"([^"]+)"/g)) {
+      const spans = [...item.text.matchAll(/"([^"]+)"/g)]
+      for (const match of spans) {
         quoted += 1
         assert.ok(item.quote.includes(match[1]), `quoted words "${match[1]}" are an exact part of the original quote`)
+      }
+      if (item.badge === 'Customer words') {
+        assert.equal(spans.length, 1, `"${item.text}" puts the customer's words in quotation marks`)
+        assert.equal(item.caption, 'Original quote')
+      } else {
+        written += 1
+        assert.equal(spans.length, 0, `"${item.text}" is a written line and wears no quotation marks`)
+        assert.equal(item.caption, 'Review behind this line')
       }
       assert.doesNotMatch(item.text, /[–—]/)
     }
     assert.ok(quoted >= 3, 'several hooks quote the customer directly')
+    assert.ok(quoted > written, 'customer words outnumber written lines')
+    assert.ok(themed >= data.length / 2, 'most hooks carry a theme')
+    assert.equal(new Set(data.map((item) => item.quote)).size, data.length, 'a review sentence sits under one hook only')
     await reviewCards().first().scrollIntoViewIfNeeded()
     await shot('09-review-hooks')
   })
@@ -573,9 +592,10 @@ async function runViewport(browser, baseUrl, view) {
     const quoteCol = EXPORT_COLUMNS.indexOf('original quote')
     const themeCol = EXPORT_COLUMNS.indexOf('theme')
     for (const row of file.rows.slice(1)) {
-      assert.equal(row[1], 'Review sourced')
+      assert.match(row[1], /^(Review sourced|Written from reviews)$/)
+      assert.equal(row[1] === 'Review sourced', /"[^"]+"/.test(row[0]), 'the source column tells customer words from written lines')
       assert.ok(row[quoteCol].length > 10)
-      assert.ok(row[themeCol].length > 0)
+      assert.equal(typeof row[themeCol], 'string')
     }
     assert.equal(file.rows[1][quoteCol], quote)
     await goTab('favorites')
@@ -698,7 +718,7 @@ async function runViewport(browser, baseUrl, view) {
     ai.calls.length = 0
     assert.ok(await page.getByTestId('source-ai').isEnabled())
     await page.getByTestId('source-ai').click()
-    assert.equal(await page.getByTestId('source-ai').getAttribute('aria-checked'), 'true')
+    assert.equal(await page.getByTestId('source-ai').isChecked(), true)
     await pickFilter(panel('generate'), 'personas', persona.id)
     await setQuantity(4)
     await generate(4)
@@ -779,15 +799,16 @@ async function runViewport(browser, baseUrl, view) {
     assert.ok(await sharpen.isEnabled())
     await sharpen.click()
     await reviews.getByTestId('sharpen-notice').waitFor({ timeout: 15000 })
-    assert.match(await reviews.getByTestId('sharpen-notice').textContent(), /2 sharpened hooks/)
+    // The second canned hook quotes words that are in no review, so it is dropped and the notice says so.
+    assert.match(await reviews.getByTestId('sharpen-notice').textContent(), /1 sharpened hook\. 1 more was left out: 1 put words in quotation marks that are not in the review\./)
     const sharpened = reviews.locator('[data-testid="hook-card"]:has([data-testid="badge-ai"])')
-    assert.equal(await sharpened.count(), 2)
+    assert.equal(await sharpened.count(), 1)
     assert.equal(await sharpened.nth(0).getByTestId('hook-text').textContent(), cannedSharpen.hooks[0].text)
-    assert.equal(await sharpened.nth(1).getByTestId('hook-text').textContent(), 'Customers say these words were never written by anyone', 'quote marks are stripped from words no customer wrote')
-    for (let i = 0; i < 2; i++) {
+    assert.equal(await reviews.getByText('these words were never written by anyone').count(), 0, 'a hook that quotes words no customer wrote is dropped, not shown with the marks removed')
+    for (let i = 0; i < 1; i++) {
       const quote = await sharpened.nth(i).getByTestId('original-quote').textContent()
       assert.ok(sampleFlat.includes(squash(quote)), 'the sharpened hook shows a real quote from the file')
-      assert.match(await sharpened.nth(i).getByTestId('badge-review').textContent(), /Review sourced/)
+      assert.match(await sharpened.nth(i).getByTestId('badge-review').textContent(), /Customer words|Written line/)
     }
     const call = ai.calls[0]
     assert.equal(call.body.model, MODEL)
@@ -806,7 +827,7 @@ async function runViewport(browser, baseUrl, view) {
     assert.match(await page.getByTestId('api-key-status').textContent(), /No key saved/)
     await goTab('generate')
     assert.ok(await page.getByTestId('source-ai').isDisabled())
-    assert.equal(await page.getByTestId('source-library').getAttribute('aria-checked'), 'true')
+    assert.equal(await page.getByTestId('source-library').isChecked(), true)
   })
 
   /* ── accessibility and layout ── */

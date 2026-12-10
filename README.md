@@ -6,7 +6,7 @@ Three sources of ideas, one interface:
 
 1. **Seed library.** Hooks in `src/data/hooks.json`, tagged by persona, angle, pain point, format and tone. Works offline.
 2. **AI (optional).** With your own Anthropic API key, Claude writes new hooks in the style of the library, tagged with the same taxonomy.
-3. **Your reviews.** Upload a CSV or XLSX of customer reviews. The app finds the review column, groups what customers say into themes, pulls quotable lines and turns them into hooks that always show the original quote.
+3. **Your reviews.** Upload a CSV or XLSX of customer reviews. The app finds the review column, groups what customers say into themes, pulls quotable lines and turns the strongest into a short list of hooks that each show the review behind them.
 
 Everything runs in the browser. There is no backend and no account.
 
@@ -82,27 +82,42 @@ The app is fully usable with no key and no network. The automated tests never ca
 
 ### File shapes that work
 
-- `.csv`, `.tsv`, `.txt` or `.xlsx`, up to 25 MB. Old `.xls` workbooks are rejected with a message asking you to save as `.xlsx` or `.csv`.
-- CSV details handled: UTF-8 with or without a byte order mark, UTF-16 with a byte order mark, comma, semicolon, tab or pipe delimiters (auto detected), quoted fields that contain delimiters, quotes and line breaks, blank rows, ragged rows, missing or repeated header names, and files with no header row.
-- XLSX: every sheet is read and the one whose best column looks most like review text is used.
-- One column must hold the review text. A rating column (1 to 5, or 1 to 10, or values like "4 stars" and "5/5") and a product column are optional and are picked up when present.
+- `.csv`, `.tsv`, `.txt` or `.xlsx`, up to 25 MB. The size is checked before the file is read. Old binary `.xls` workbooks are rejected with a message asking you to save as `.xlsx` or `.csv`.
+- The content decides, not the file name. A workbook saved with a `.csv` name is read as a workbook, and a text file named `.xls` is read as text. Both get a note on screen.
+- Encodings: UTF-8 with or without a byte order mark, UTF-16 (little or big endian) with a byte order mark, UTF-16 without one when the byte pattern makes it plain, and Windows 1252 when the bytes are not valid UTF-8. The summary line names the encoding whenever it is not UTF-8, and a guessed encoding gets a warning. If the text still holds characters that could not be read, the app warns and never shows a damaged sentence as a quote.
+- CSV details handled: comma, semicolon, tab or pipe delimiters (auto detected), quoted fields that contain delimiters, quotes and line breaks, blank rows, ragged rows, and missing or repeated header names. A quotation mark that is opened and never closed ends at the end of its line, with a warning, so one typo cannot swallow the rest of the file.
+- Header row: the first row is judged against the rows under it, column by column (a label above numbers or dates, a known header word, a survey question of any length). A long survey question is kept as the column name and is never mined as a review. A file with no header row keeps its first row as data, and the app says so. Title lines and blank rows above the table are set aside and listed.
+- XLSX: every sheet is read. The sheet whose best column looks most like review text is used, and other sheets with the same column names are read with it (one sheet per year or per product). The summary names the sheets that were used and lists every sheet that was not, with the reason: empty, no review text, or different columns. There is no sheet picker, so to mine a sheet with different columns, save it as its own file.
+- One column must hold the review text. A rating column (1 to 5, or 1 to 10, or values like "4 stars" and "5/5") and a product column are optional and are picked up when present. A Pros and Cons pair is read together as one review, and everything in the Cons column is treated as a complaint.
+- A single cell is mined up to its first 6,000 characters. Longer cells are cut at a sentence or word boundary and counted in a note.
 
 ### What happens
 
 1. **Column detection.** Each column is scored on header hints (review, body, comment, feedback and so on) and on its contents: average length, words per cell, share of unique values and share of cells that read like sentences. The best column is preselected. You can override all three columns from dropdowns, with a preview of the chosen text column.
 2. **Mining.** Reviews are split into sentences. Each sentence is scored for how quotable it is (length, first person voice, emotion, concrete detail, a before and after turn) and matched against plain language word lists.
 3. **Themes.** The word lists are linked at runtime to whatever angles and pain points exist in `taxonomy.json`. Angles and pain points that no list covers get a theme from their own id words, and frequent terms that fit nowhere become "Also mentioned" themes. Each theme shows a review count, a positive and negative split and its top quotes. Pain points and repeated emotional phrases are listed beside them.
-4. **Hooks.** Each theme yields a few hooks in different formats: the customer's own words in quotation marks, a pain call out, a question, a before and after line or a bold claim. Every hook is tagged **Review sourced** and shows the **original quote** and the theme underneath.
+4. **Hooks.** Quality beats count: the sample file gives 24 hooks, a file with one review gives one or two. Every sentence that can stand alone is graded from 1 to 10 on signals the code can compute (a scene or a number, concrete nouns, feeling, a turn from the old way, six to fourteen words, no stock phrase such as "game changer"). Nothing under 7 is shown, and the page says how many lines were left out.
+
+There are two kinds of review hook, and every card says which it is:
+
+- **Customer words.** One sentence, or one complete clause, from one review, in quotation marks and word for word. The card shows the full sentence under the caption "Original quote". A struggle with the old way may open with "Sound familiar?", at most twice per run.
+- **Written line.** A line written for a theme, with no quotation marks. It is only shown above a review that backs that exact line: same subject, the right polarity (a pain line needs a struggle, a praise line needs praise) and every concrete noun of the line present in the review. That review is shown under the caption "Review behind this line", as support and not as the source. At most four per run, two per shape and one per theme. In a CSV export the source column reads "Review sourced" for customer words and "Written from reviews" for written lines.
 
 Rules the review hooks follow:
 
-- **Words inside quotation marks are always an exact slice of the review.** Nothing is paraphrased inside quotation marks, offline or with Claude.
-- Lines without quotation marks are written from the theme. The review that raised the theme is shown under them.
+- **Offline, words inside quotation marks are always an exact slice of one review.** Nothing is paraphrased inside quotation marks. The slice is taken from the text as the app decoded it, so check the encoding note if a file was not UTF-8.
+- A review sentence sits under one hook only, so there are never more hooks than distinct quotes. At most two hooks come from one review and three from one theme.
+- A quote is a whole thought. A sentence that is too long is cut only at a real clause boundary, and it is skipped if no part stands alone. Spans that open with "it", "this" or "they" with nothing named are skipped. An opening "it" is allowed only in praise, and only when the review has just named the product.
+- A quote that asserts something MagMod does not claim (fits every flash, indestructible, lifetime warranty, safe for newborns, no light loss and similar) is never used as a headline. The list lives in `src/lib/claims.js`.
 - Pain told in a happy review ("I used to dread receptions") is treated as the old way of working and can be quoted back as a pain hook.
-- Pain in a low star review is treated as a complaint about the product. Themes that are mostly complaints are shown, flagged and kept out of the hooks. If the file holds reviews of somebody else's product, tick **Use low star complaints as pains**.
+- Pain in a low star review is treated as a complaint about the product. Themes that are mostly complaints are shown and flagged. No line is written for them and neither their complaints nor their praise are quoted; only a story about the old way of working, told in a happy review, can still be quoted from one. If the file holds reviews of somebody else's product, tick **Use low star complaints as pains**.
 - Hooks that quote or paraphrase a customer are marked Needs proof.
 
-Files with no usable text column, empty files, images and other non spreadsheet files get a clear error. A file whose text does not read like reviews still loads, with a warning. Mining runs in small chunks so a file with thousands of rows does not freeze the page.
+Files with no usable text column and empty files get a clear error. Files that are not spreadsheets are recognised by their content, whatever they are called: images, PDFs, fonts, audio, video, archives and other binary data are refused by name, and a JSON file gets its own message. A file whose text does not read like reviews still loads, with a warning.
+
+Parsing and mining run in slices and hand control back to the page between them, by character count as well as by row count, so neither thousands of rows nor one enormous cell stalls the page for long. A 24 MB file of 160,000 rows took about 15 seconds in Chromium on the build machine, with the longest pause under one second.
+
+A file dropped anywhere on the page is read by the Reviews tab while that tab is open, and is never opened by the browser in place of the app. Only one file is read at a time; when several are dropped, the app names the one it read and says how many it ignored.
 
 ### Sample reviews are synthetic
 
@@ -152,7 +167,7 @@ It checks the schema and every taxonomy id, unique ids, duplicate and near dupli
 ### Other things you can change
 
 - `src/lib/brandContext.js`: the brand digest, product names, writing rules and never claim list sent to Claude. It was written from `research/customers.md` and `research/taxonomy.md`, so update it when the research changes.
-- `src/lib/reviewLexicon.js`: the word lists and offline hook templates used for review mining.
+- `src/lib/reviewLexicon.js`: the word lists used for review mining, and the written lines with the words a review must contain to back each one.
 
 ## Tests
 
@@ -160,7 +175,7 @@ It checks the schema and every taxonomy id, unique ids, duplicate and near dupli
 npm test
 ```
 
-Runs the unit tests with the Node test runner (`tests/*.test.mjs`) and then the seed library check. Covered: CSV parsing and writing, column detection including an odd header fixture, sentence scoring, theme linking, mining, review hook building with the word for word assertion, complaint handling, dedupe, filtering and near match relaxation, prompt and schema building, validation and repair of Claude responses, every fallback path with a mocked `fetch`, CSV export escaping, storage and the library validator itself.
+Runs the unit tests with the Node test runner (`tests/*.test.mjs`) and then the seed library check. Covered: CSV parsing and writing, column detection including an odd header fixture, sentence scoring, theme linking, mining, review hook building with the word for word assertion, the 7 out of 10 bar, grounding of written lines, the never claim guard, complaint handling, messy uploads (header rows, encodings, binary files, damaged quotes, title rows, multi sheet workbooks; fixtures in `tests/fixtures/qa/`), dedupe, filtering and near match relaxation, prompt and schema building, validation and repair of Claude responses, every fallback path with a mocked `fetch`, CSV export escaping, storage and the library validator itself.
 
 ```bash
 npm run test:e2e
@@ -199,9 +214,10 @@ src/lib/claude.js          Prompts, the API call, response validation, fallback
 src/lib/brandContext.js    Brand digest and writing rules for Claude
 src/lib/csv.js             CSV parser and writer
 src/lib/xlsx.js            XLSX reading (read-excel-file, loaded on demand)
-src/lib/ingest.js          File bytes to a table, with readable errors
-src/lib/reviews.js         Column detection, mining, themes, review hooks
-src/lib/reviewLexicon.js   Word lists and offline hook templates
+src/lib/ingest.js          File bytes to a table: type sniffing, decoding, readable errors
+src/lib/reviews.js         Column detection, mining, themes, grading, review hooks
+src/lib/claims.js          The never claim patterns, shared by review mining and AI checks
+src/lib/reviewLexicon.js   Word lists and written lines for review mining
 src/lib/exportHooks.js     CSV export
 src/lib/storage.js         localStorage wrapper, key masking
 src/lib/clipboard.js       Copy helper
@@ -212,5 +228,5 @@ tests/                     Unit tests and fixtures
 
 - Favorites and the API key live in this browser's localStorage. Clearing site data removes them. Anyone who can use this browser profile can use a saved key.
 - XLSX files are read with `read-excel-file`, loaded only when a workbook is opened. The Anthropic SDK is loaded only on the first AI request.
-- Review mining is rule based and English only. It is good at surfacing themes and quotable lines, and it will sometimes pair a theme line with a quote that is only loosely related. Read the quote before you use the hook.
+- Review mining is rule based and English only. The grade behind the 7 out of 10 bar is computed from word lists and patterns, not from judgement, so a flat line can slip through and a good one can be left out. A written line is matched to its review by the words they share, which is a strong hint and not proof. Read the review under a hook before you use it.
 - The seed library is the quality bar for AI generation. A thin library gives Claude fewer style anchors.

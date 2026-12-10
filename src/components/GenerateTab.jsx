@@ -1,14 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../context.js'
-import { countActive, emptyFilters } from '../lib/taxonomy.js'
+import { DIMENSIONS, countActive, emptyFilters } from '../lib/taxonomy.js'
 import { clampCount, countMatches, sortHooks } from '../lib/generator.js'
-import { generateHooks, CLAUDE_MODEL } from '../lib/claude.js'
+import { generateHooks, waitLimitMs, CLAUDE_MODEL } from '../lib/claude.js'
 import { hookKey } from '../lib/dedupe.js'
 import FilterPanel from './FilterPanel.jsx'
 import HookList from './HookList.jsx'
+import AiWait, { useElapsed } from './AiWait.jsx'
 import { IconRefresh, IconSpark } from './icons.jsx'
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+
+/** One string per filter selection, the same whatever order the chips were pressed in. */
+const filtersKey = (filters) => DIMENSIONS.map((dim) => [...(filters?.[dim.key] || [])].sort().join(',')).join('|')
 
 export default function GenerateTab() {
   const { taxonomy, library, apiKey, announce, goTo } = useApp()
@@ -18,8 +22,13 @@ export default function GenerateTab() {
   const [results, setResults] = useState([])
   const [meta, setMeta] = useState(null)
   const [loading, setLoading] = useState(false)
+  // What the request in flight is: null, or { source, limitMs }.
+  const [pending, setPending] = useState(null)
+  // The filters the hooks on screen were drawn with.
+  const [drawnWith, setDrawnWith] = useState(null)
   const [sort, setSort] = useState('default')
   const runId = useRef(0)
+  const abortRef = useRef(null)
   const resultsRef = useRef(null)
 
   const hasKey = Boolean(apiKey)
@@ -28,22 +37,47 @@ export default function GenerateTab() {
     if (!hasKey && source === 'ai') setSource('library')
   }, [hasKey, source])
 
+  // Leaving the page with a request in flight stops it.
+  useEffect(() => () => abortRef.current?.abort(), [])
+
   const matches = useMemo(() => countMatches(library, filters), [library, filters])
   const activeCount = countActive(filters)
   const shown = useMemo(() => sortHooks(results, sort), [results, sort])
+  const waitingOnClaude = loading && pending?.source === 'ai'
+  const elapsed = useElapsed(waitingOnClaude)
+  const stale = !loading && results.length > 0 && drawnWith !== null && drawnWith !== filtersKey(filters)
 
   const run = async () => {
     if (loading || library.length === 0) return
     const id = (runId.current += 1)
+    const usedFilters = filters
+    const controller = source === 'ai' ? new AbortController() : null
+    const limitMs = waitLimitMs(count)
+    abortRef.current = controller
     setLoading(true)
-    announce(source === 'ai' ? 'Asking Claude for hooks.' : 'Generating hooks.')
+    setPending({ source, limitMs })
+    announce(source === 'ai' ? `Asking Claude for hooks. This can take up to ${Math.round(limitMs / 1000)} seconds. Cancel is next to the Generate button.` : 'Generating hooks.')
     // Regenerate should feel fresh: whatever is on screen goes to the back of the queue.
     const avoidKeys = new Set(results.map((h) => hookKey(h)))
-    const result = await generateHooks({ source, apiKey, hooks: library, taxonomy, filters, count, avoidKeys, existing: source === 'ai' ? results : [] })
+    const result = await generateHooks({
+      source,
+      apiKey,
+      hooks: library,
+      taxonomy,
+      filters: usedFilters,
+      count,
+      avoidKeys,
+      existing: source === 'ai' ? results : [],
+      signal: controller?.signal,
+      timeoutMs: limitMs,
+    })
     if (id !== runId.current) return
+    abortRef.current = null
     setResults(result.hooks)
     setMeta(result)
+    setDrawnWith(filtersKey(usedFilters))
     setLoading(false)
+    setPending(null)
     const summary = result.fellBack ? `${result.notice.text} ` : ''
     announce(`${summary}${plural(result.hooks.length, 'hook')} ready.`)
     // On a phone the results sit below the controls, so bring them into view.
@@ -51,6 +85,8 @@ export default function GenerateTab() {
       window.requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
     }
   }
+
+  const cancel = () => abortRef.current?.abort()
 
   const nearNote =
     meta && meta.nearUsed > 0
@@ -73,18 +109,24 @@ export default function GenerateTab() {
         <div className="workbench-main">
           <form
             className="controls"
+            aria-label="Generate controls"
+            data-skip-target
+            tabIndex={-1}
             onSubmit={(event) => {
               event.preventDefault()
               run()
             }}
           >
             <div className="control control-quantity">
-              <label htmlFor="quantity-slider" className="control-label">
-                How many
-                <output className="quantity-value" data-testid="quantity-value" htmlFor="quantity-slider">
+              <div className="control-label-row">
+                <label htmlFor="quantity-slider" className="control-label">
+                  How many
+                </label>
+                {/* The slider says its own value to a screen reader, so this copy is for the eye only. */}
+                <span className="quantity-value" data-testid="quantity-value" aria-hidden="true">
                   {count}
-                </output>
-              </label>
+                </span>
+              </div>
               <input
                 id="quantity-slider"
                 data-testid="quantity-slider"
@@ -94,6 +136,7 @@ export default function GenerateTab() {
                 max="50"
                 step="1"
                 value={count}
+                aria-valuetext={plural(count, 'hook')}
                 style={{ '--fill': `${((count - 1) / 49) * 100}%` }}
                 onChange={(event) => setCount(clampCount(event.target.value))}
               />
@@ -105,25 +148,28 @@ export default function GenerateTab() {
 
             <fieldset className="control control-source">
               <legend className="control-label">Source</legend>
-              <div className="segmented" role="radiogroup" aria-label="Where hooks come from">
-                <button type="button" role="radio" aria-checked={source === 'library'} className={`segment${source === 'library' ? ' is-on' : ''}`} data-testid="source-library" onClick={() => setSource('library')}>
-                  Library
-                </button>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={source === 'ai'}
-                  className={`segment${source === 'ai' ? ' is-on' : ''}`}
-                  data-testid="source-ai"
-                  disabled={!hasKey}
-                  title={hasKey ? `Write new hooks with Claude (${CLAUDE_MODEL})` : 'Add an API key in Settings to use AI'}
-                  onClick={() => setSource('ai')}
-                >
-                  AI
-                </button>
+              <div className="segmented">
+                <label className={`segment${source === 'library' ? ' is-on' : ''}`}>
+                  <input type="radio" className="segment-input" name="hook-source" value="library" data-testid="source-library" checked={source === 'library'} onChange={() => setSource('library')} />
+                  <span className="segment-text">Library</span>
+                </label>
+                <label className={`segment${source === 'ai' ? ' is-on' : ''}${hasKey ? '' : ' is-disabled'}`} title={hasKey ? `Write new hooks with Claude (${CLAUDE_MODEL})` : 'Add an API key in Settings to use AI'}>
+                  <input
+                    type="radio"
+                    className="segment-input"
+                    name="hook-source"
+                    value="ai"
+                    data-testid="source-ai"
+                    checked={source === 'ai'}
+                    disabled={!hasKey}
+                    aria-describedby={hasKey ? undefined : 'ai-hint'}
+                    onChange={() => setSource('ai')}
+                  />
+                  <span className="segment-text">AI</span>
+                </label>
               </div>
               {!hasKey && (
-                <p className="control-hint" data-testid="ai-hint">
+                <p className="control-hint" id="ai-hint" data-testid="ai-hint">
                   AI needs an Anthropic API key.{' '}
                   <button type="button" className="link-button" onClick={() => goTo('settings')}>
                     Add one in Settings
@@ -137,6 +183,7 @@ export default function GenerateTab() {
                 <IconSpark />
                 {loading ? 'Generating...' : source === 'ai' ? 'Generate with AI' : 'Generate'}
               </button>
+              {waitingOnClaude && <AiWait elapsed={elapsed} limitMs={pending.limitMs} onCancel={cancel} giveUpNote="and uses the seed library." />}
               <p className="match-count" data-testid="match-count" aria-live="polite">
                 <strong data-testid="match-count-number">{matches}</strong> of {library.length} library {library.length === 1 ? 'hook matches' : 'hooks match'}
                 {activeCount === 0 ? ' (no filters)' : ''}
@@ -146,6 +193,14 @@ export default function GenerateTab() {
           </form>
 
           <div ref={resultsRef} className="results-anchor" />
+          {stale && (
+            <p className="notice notice-info stale-note" data-testid="stale-note" role="status">
+              <span>You changed the filters after these hooks were drawn, so they may not match what is selected now.</span>{' '}
+              <button type="button" className="link-button" data-testid="stale-regenerate" onClick={run}>
+                Regenerate with the current filters
+              </button>
+            </p>
+          )}
           {meta?.notice && (
             <p className={`notice notice-${meta.notice.kind}`} data-testid="generate-notice" role={meta.notice.kind === 'error' ? 'alert' : 'status'}>
               {meta.notice.text}
@@ -180,8 +235,8 @@ export default function GenerateTab() {
                 </div>
               ) : loading ? (
                 <div className="empty" data-testid="results-loading">
-                  <h3>{source === 'ai' ? 'Claude is writing...' : 'Drawing hooks...'}</h3>
-                  <p>This usually takes a few seconds.</p>
+                  <h3>{pending?.source === 'ai' ? 'Claude is writing...' : 'Drawing hooks...'}</h3>
+                  <p>{pending?.source === 'ai' ? 'This usually takes under half a minute. You can cancel next to the Generate button.' : 'This usually takes a few seconds.'}</p>
                 </div>
               ) : (
                 <div className="empty" data-testid="results-empty">

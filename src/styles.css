@@ -61,6 +61,9 @@ button:disabled {
   left: 8px;
   top: -60px;
   z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 10px 14px;
   background: var(--mm-brand);
   color: var(--mm-black);
@@ -269,8 +272,23 @@ button:disabled {
   color: var(--fg-2);
   font-size: var(--fs-1);
 }
+/* A label on the left and its current value on the right. The value sits outside the label so
+   the label reads cleanly to a screen reader. */
+.control-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-2);
+}
+.control-label-row .control-label {
+  margin: 0;
+}
 
 .link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   padding: 0;
   background: none;
   border: 0;
@@ -284,7 +302,7 @@ button:disabled {
   color: var(--mm-neutral-500);
 }
 .link-button:disabled {
-  color: var(--mm-neutral-400);
+  color: var(--mm-neutral-500);
   text-decoration: none;
 }
 
@@ -339,7 +357,7 @@ select {
   text-overflow: ellipsis;
 }
 input::placeholder {
-  color: var(--mm-neutral-400);
+  color: var(--mm-neutral-500);
 }
 
 .notice {
@@ -404,6 +422,10 @@ input::placeholder {
   justify-content: space-between;
   gap: var(--sp-3);
   padding-bottom: var(--sp-3);
+}
+.filters-head .link-button {
+  min-width: 44px;
+  min-height: 44px;
 }
 .filters-title {
   margin: 0;
@@ -541,7 +563,7 @@ input::placeholder {
   display: flex;
   justify-content: space-between;
   margin-top: -6px;
-  color: var(--mm-neutral-400);
+  color: var(--mm-neutral-500);
   font-size: 11px;
   font-weight: var(--fw-bold);
 }
@@ -550,14 +572,20 @@ input::placeholder {
   display: inline-flex;
   border: 1px solid var(--mm-black);
 }
+/* Each segment is a label around a real radio button. The radio fills the whole segment and
+   has no drawing of its own, so the segment is the control: click, arrow keys and focus ring. */
 .segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 84px;
   min-height: 44px;
   padding: 8px 16px;
   background: var(--mm-white);
-  border: 0;
   font-weight: var(--fw-bold);
   font-size: 14px;
+  cursor: pointer;
 }
 .segment + .segment {
   border-left: 1px solid var(--mm-black);
@@ -566,12 +594,28 @@ input::placeholder {
   background: var(--mm-black);
   color: var(--mm-white);
 }
-.segment:disabled {
+.segment.is-disabled {
   background: var(--mm-neutral-100);
-  color: var(--mm-neutral-400);
+  color: var(--mm-neutral-500);
+  cursor: not-allowed;
 }
-.segment:focus-visible {
-  outline-offset: -3px;
+.segment-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  appearance: none;
+  cursor: inherit;
+}
+.segment-input:focus-visible {
+  outline-offset: -4px;
+}
+.segment-text {
+  position: relative;
+  pointer-events: none;
 }
 
 .go-button {
@@ -630,7 +674,7 @@ input::placeholder {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 7px 12px;
   background: var(--mm-white);
   border: 1px solid var(--mm-black);
@@ -649,7 +693,7 @@ input::placeholder {
 }
 .tool-button:disabled {
   border-color: var(--mm-neutral-300);
-  color: var(--mm-neutral-400);
+  color: var(--mm-neutral-500);
 }
 .tool-button.is-danger {
   background: var(--mm-error-dark);
@@ -658,7 +702,7 @@ input::placeholder {
 }
 .sort-control select {
   width: auto;
-  min-height: 40px;
+  min-height: 44px;
   padding-top: 6px;
   padding-bottom: 6px;
   font-weight: var(--fw-bold);
@@ -696,7 +740,7 @@ input::placeholder {
 
 .hook-number {
   padding-top: 5px;
-  color: var(--mm-neutral-300);
+  color: var(--mm-neutral-500);
   font-family: var(--font-display);
   font-weight: var(--fw-black);
   font-size: 17px;
@@ -757,6 +801,21 @@ input::placeholder {
   color: var(--mm-warning-400);
   cursor: help;
 }
+/* The focusable box around the Needs proof badge. It is 44 px tall so it is easy to tap, and the
+   negative margin keeps the row of badges the height it always was. */
+.proof-target {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -11px 0;
+  cursor: help;
+}
+.proof-target.has-tip:hover::after,
+.proof-target.has-tip:focus::after {
+  top: calc(100% - 5px);
+}
 .has-tip:hover::after,
 .has-tip:focus::after {
   content: attr(data-tip);
@@ -809,7 +868,7 @@ input::placeholder {
   min-width: 0;
 }
 .hook-tag dt {
-  color: var(--mm-neutral-400);
+  color: var(--mm-neutral-500);
   font-weight: var(--fw-bold);
   font-size: 10px;
   letter-spacing: 0.08em;
@@ -837,7 +896,7 @@ input::placeholder {
   white-space: nowrap;
 }
 .hook-score-max {
-  color: var(--mm-neutral-300);
+  color: var(--mm-neutral-500);
   font-weight: var(--fw-medium);
   font-size: 11px;
 }
@@ -1172,7 +1231,7 @@ input::placeholder {
 }
 .pain-count {
   padding: 1px 6px;
-  background: var(--mm-error);
+  background: var(--mm-error-dark);
   color: var(--mm-white);
   font-size: 11px;
   line-height: 16px;
@@ -1301,6 +1360,105 @@ input::placeholder {
   font-size: var(--fs-6);
   letter-spacing: var(--ls-tight);
   line-height: 1.1;
+}
+
+/* ───────────── waiting on Claude, stale results, storage, errors ───────────── */
+
+.ai-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+  margin: var(--sp-2) 0 0;
+  padding: 8px 10px 8px 12px;
+  background: var(--bg-raised);
+  border-left: var(--accent-bar) solid var(--mm-brand);
+}
+.ai-wait-text {
+  flex: 1 1 180px;
+  margin: 0;
+  font-size: var(--fs-1);
+  line-height: 1.35;
+}
+.ai-wait-text strong {
+  font-variant-numeric: tabular-nums;
+}
+.ai-wait-limit {
+  color: var(--mm-neutral-600);
+}
+
+.stale-note {
+  border-left-color: var(--mm-brand);
+}
+.stale-note .link-button {
+  font-size: inherit;
+}
+
+.filters-hint {
+  display: none;
+  margin: 0 0 var(--sp-3);
+  color: var(--fg-2);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.filters:has(:focus-visible) .filters-hint {
+  display: block;
+}
+
+.storage-banner {
+  width: calc(100% - 2 * var(--sp-5));
+  max-width: calc(1360px - 2 * var(--sp-5));
+  margin: var(--sp-4) auto 0;
+  padding: 12px 16px;
+  background: var(--mm-warning-100);
+  border-left: var(--accent-bar) solid var(--mm-warning-400);
+  color: var(--mm-black);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.error-screen {
+  max-width: 720px;
+  margin: var(--sp-6) auto;
+  padding: var(--sp-5);
+  background: var(--mm-white);
+  border: 1px solid var(--stroke-1);
+  border-top: var(--accent-bar) solid var(--mm-error-dark);
+}
+.error-screen.is-app {
+  margin-top: 12vh;
+}
+.error-screen .page-title {
+  margin-top: var(--sp-2);
+}
+.error-screen-text {
+  margin: var(--sp-3) 0 0;
+  color: var(--mm-neutral-600);
+}
+.error-screen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+.error-screen-actions .is-danger {
+  border-color: var(--mm-error-dark);
+  color: var(--mm-error-dark);
+}
+.error-screen-details {
+  margin-top: var(--sp-4);
+  color: var(--mm-neutral-600);
+  font-size: var(--fs-1);
+}
+.error-screen-details summary {
+  min-height: 24px;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+.error-screen-details p {
+  margin: var(--sp-2) 0 0;
+  overflow-wrap: anywhere;
 }
 
 /* ───────────── toast ───────────── */
@@ -1545,5 +1703,22 @@ input::placeholder {
   }
   .key-row {
     flex-direction: column;
+  }
+}
+
+/* A touch screen at any width, including a tablet wider than the phone layout: finger sized targets. */
+@media (max-width: 880px) {
+  .storage-banner {
+    width: calc(100% - 2 * var(--sp-4));
+  }
+}
+@media (pointer: coarse) {
+  .chip {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  .link-button {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

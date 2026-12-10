@@ -1,24 +1,41 @@
 import { useState } from 'react'
 import { useApp } from '../context.js'
-import { looksLikeAnthropicKey, maskKey } from '../lib/storage.js'
+import { checkApiKey, cleanApiKey, looksLikeAnthropicKey, maskKey } from '../lib/storage.js'
 import { CLAUDE_MODEL } from '../lib/claude.js'
 import { DIMENSIONS } from '../lib/taxonomy.js'
 
 export default function SettingsTab() {
-  const { apiKey, saveApiKey, removeApiKey, library, taxonomy, favorites, storagePersistent } = useApp()
+  const { apiKey, apiKeySaved, saveApiKey, removeApiKey, library, taxonomy, favorites, storagePersistent } = useApp()
   const [draft, setDraft] = useState('')
-  const [warning, setWarning] = useState('')
+  // { kind: 'info' | 'error', text } or null
+  const [warning, setWarning] = useState(null)
+  const savedKeyProblem = apiKey ? checkApiKey(apiKey) : null
 
   const onSave = (event) => {
     event.preventDefault()
-    const value = draft.trim()
-    if (!value) {
-      setWarning('Paste a key first.')
+    const result = saveApiKey(draft)
+    if (!result.ok) {
+      // Nothing was saved. The draft stays in the box so the user can see what was pasted.
+      setWarning({ kind: 'error', text: result.message })
       return
     }
-    setWarning(looksLikeAnthropicKey(value) ? '' : 'Saved, but this does not look like an Anthropic key. They normally start with sk-ant-.')
-    saveApiKey(value)
+    const notes = []
+    if (!looksLikeAnthropicKey(result.key)) notes.push('Saved, but this does not look like an Anthropic key. They normally start with sk-ant-.')
+    if (!result.saved) notes.push('This browser is not saving data for this site, so the key will be forgotten when you reload or close the tab.')
+    setWarning(notes.length ? { kind: 'info', text: notes.join(' ') } : null)
     setDraft('')
+  }
+
+  // A paste often brings quotation marks, line breaks or odd spaces with it. Take them off as the key goes in.
+  const onPaste = (event) => {
+    const pasted = event.clipboardData?.getData('text')
+    if (typeof pasted !== 'string') return
+    event.preventDefault()
+    const input = event.currentTarget
+    const start = input.selectionStart ?? draft.length
+    const end = input.selectionEnd ?? draft.length
+    setDraft(`${draft.slice(0, start)}${cleanApiKey(pasted)}${draft.slice(end)}`)
+    setWarning(null)
   }
 
   return (
@@ -34,19 +51,26 @@ export default function SettingsTab() {
           Anthropic API key
         </h2>
         <p className="panel-text" data-testid="api-key-privacy">
-          The key is stored only in localStorage on this device, masked in the UI, and is only ever sent to api.anthropic.com. Remove it at any time with the button below.
+          {storagePersistent
+            ? 'The key is stored only in localStorage on this device, masked in the UI, and is only ever sent to api.anthropic.com. Remove it at any time with the button below.'
+            : 'This browser is not saving new data for this site. A key you add now is kept in this tab only and is forgotten when you reload or close it. It is masked in the UI and is only ever sent to api.anthropic.com.'}
         </p>
 
         <p className={`key-status${apiKey ? ' has-key' : ''}`} data-testid="api-key-status" role="status">
           {apiKey ? (
             <>
-              Key saved: <code data-testid="masked-key">{maskKey(apiKey)}</code>
+              {apiKeySaved ? 'Key saved: ' : 'Key in use for this tab only, not saved: '}
+              <code data-testid="masked-key">{maskKey(apiKey)}</code>
             </>
           ) : (
             'No key saved. AI features are off.'
           )}
         </p>
-        {!storagePersistent && apiKey && <p className="notice notice-info">This browser is blocking storage, so the key will be forgotten when you close the tab.</p>}
+        {savedKeyProblem && !savedKeyProblem.ok && (
+          <p className="notice notice-error" data-testid="api-key-damaged" role="alert">
+            The saved key has characters an API key never contains, so it will not be sent to Anthropic. Paste the key again below.
+          </p>
+        )}
 
         <form className="key-form" onSubmit={onSave}>
           <label className="control-label" htmlFor="api-key-input">
@@ -61,9 +85,12 @@ export default function SettingsTab() {
               spellCheck="false"
               placeholder="sk-ant-..."
               value={draft}
+              aria-invalid={warning?.kind === 'error' ? true : undefined}
+              aria-describedby={warning ? 'api-key-warning' : undefined}
+              onPaste={onPaste}
               onChange={(event) => {
                 setDraft(event.target.value)
-                setWarning('')
+                setWarning(null)
               }}
             />
             <button type="submit" className="btn btn-reverse btn-small" data-testid="save-key-button">
@@ -71,8 +98,8 @@ export default function SettingsTab() {
             </button>
           </div>
           {warning && (
-            <p className="notice notice-info" data-testid="api-key-warning" role="status">
-              {warning}
+            <p className={`notice notice-${warning.kind}`} id="api-key-warning" data-testid="api-key-warning" role={warning.kind === 'error' ? 'alert' : 'status'}>
+              {warning.text}
             </p>
           )}
         </form>
@@ -84,7 +111,7 @@ export default function SettingsTab() {
             data-testid="remove-key-button"
             onClick={() => {
               removeApiKey()
-              setWarning('')
+              setWarning(null)
             }}
           >
             Remove key
@@ -96,6 +123,7 @@ export default function SettingsTab() {
             Model: <code>{CLAUDE_MODEL}</code>. Requests go straight from this browser to Anthropic and are billed to your key.
           </li>
           <li>If Claude cannot be reached, or the key is rejected, the app says why and falls back to the seed library.</li>
+          <li>Each request is sent once and is given about a minute. You can cancel it while it runs.</li>
           <li>Requests opt in to Anthropic's refusal fallback, so a declined request can be answered by a fallback model instead of failing.</li>
           <li>Anyone with access to this browser profile can use a saved key. Remove it on shared computers.</li>
         </ul>

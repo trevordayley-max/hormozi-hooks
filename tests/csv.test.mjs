@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { parseCsv, parseCsvTable, rowsToTable, detectDelimiter, toCsv, escapeCsvCell, stripBom } from '../src/lib/csv.js'
+import { parseCsv, parseCsvAsync, parseCsvTable, rowsToTable, isHeaderRow, countTitleRows, detectDelimiter, toCsv, escapeCsvCell, stripBom, MAX_QUOTED_LINE_BREAKS } from '../src/lib/csv.js'
 
 test('parses a simple comma file', () => {
   const { rows, delimiter } = parseCsv('a,b,c\n1,2,3\n')
@@ -74,10 +74,12 @@ test('stray quotes inside unquoted fields are kept as typed', () => {
 })
 
 test('an unterminated quote does not lose the rest of the file', () => {
-  const { rows } = parseCsv('id,review\n1,"never closed\n2,still here')
-  assert.equal(rows.length, 2)
-  assert.match(rows[1][1], /never closed/)
-  assert.match(rows[1][1], /still here/)
+  // QA-05: the open quote ends at its own line, so the next record survives as a record.
+  const { rows, unterminatedQuotes } = parseCsv('id,review\n1,"never closed\n2,still here')
+  assert.equal(rows.length, 3)
+  assert.deepEqual(rows[1], ['1', 'never closed'])
+  assert.deepEqual(rows[2], ['2', 'still here'])
+  assert.equal(unterminatedQuotes, 1)
 })
 
 test('unquoted cells are trimmed, quoted cells keep their spaces', () => {
@@ -152,4 +154,79 @@ test('parses 20,000 rows quickly', () => {
   assert.equal(rows.length, 20001)
   assert.equal(rows[20000][3], 'Row 19999: soft light, quick swap, and a "wow" from the client')
   assert.ok(Date.now() - started < 3000, 'parse should take well under three seconds')
+})
+
+/* ───────────── fix round: QA-02, QA-05, QA-06, QA-08 ───────────── */
+
+test('QA-02 isHeaderRow judges the first row against the rows below it', () => {
+  const below = [
+    ['3/1/2025 10:02:11', '5', 'I used to dread dark receptions with no ceiling to bounce off. Now I snap the sphere on.'],
+    ['3/2/2025 09:15:40', '4', 'Swapping modifiers takes about two seconds, which saved my first dance coverage.'],
+    ['3/3/2025 18:44:02', '5', 'My old softbox took ten minutes and a lot of swearing, this takes one.'],
+  ]
+  const question = ['Timestamp', 'How many stars would you give it?', 'What did you love about your MagMod gear, and what is the one thing you would change if you could?']
+  const statement = ['Timestamp', 'Stars', 'Tell us about your experience with the MagMod gear you bought and how it changed the way you light a room']
+  assert.equal(isHeaderRow(question, below), true, 'a survey question is a header however long it is')
+  assert.equal(isHeaderRow(statement, below), true, 'labels above dates and numbers make it a header')
+  assert.equal(isHeaderRow(below[0], below.slice(1)), false, 'a date above dates and a number above numbers is data')
+  assert.equal(isHeaderRow(['My old softbox took ten minutes and a lot of swearing, this takes one.'], [['I used to dread dark receptions with no ceiling to bounce off.']]), false)
+  assert.equal(isHeaderRow(['Comments'], [['I used to dread dark receptions with no ceiling to bounce off.'], ['Fast and soft.']]), true)
+  assert.equal(isHeaderRow(['Review', 'Rating'], []), true, 'a row of labels with nothing under it is still a header')
+})
+
+test('QA-02 rowsToTable: a long header is kept, a first review is not eaten', () => {
+  const long = 'Please tell us in your own words what you think of the product and what we could do better next time'
+  const withHeader = rowsToTable([['id', long], ['1', 'I used to dread dark receptions with no ceiling to bounce off.'], ['2', 'My old softbox took ten minutes and a lot of swearing.']])
+  assert.equal(withHeader.hadHeader, true)
+  assert.equal(withHeader.headers[1], long)
+  assert.equal(withHeader.rows.length, 2)
+  const noHeader = rowsToTable([['1', 'I used to dread dark receptions with no ceiling to bounce off.'], ['2', 'My old softbox took ten minutes and a lot of swearing.'], ['3', 'The magnets hold on in wind that used to destroy my umbrellas.']])
+  assert.equal(noHeader.hadHeader, false)
+  assert.deepEqual(noHeader.headers, ['Column 1', 'Column 2'])
+  assert.equal(noHeader.rows.length, 3)
+})
+
+test('QA-08 countTitleRows sets aside a title and a date line above the table', () => {
+  const rows = [['Review export', '', ''], ['Run on 3 March', '', ''], ['Date', 'Stars', 'Review'], ['2025-03-01', '5', 'Soft light every time.'], ['2025-03-02', '4', 'Fast to swap.']]
+  assert.equal(countTitleRows(rows), 2)
+  assert.equal(countTitleRows(rows.slice(2)), 0)
+  assert.equal(countTitleRows([['Only one column'], ['of plain text'], ['in this file']]), 0, 'a single column file has no title rows')
+  const table = rowsToTable(rows)
+  assert.deepEqual(table.headers, ['Date', 'Stars', 'Review'])
+  assert.deepEqual(table.titleRows, ['Review export', 'Run on 3 March'])
+  assert.equal(table.rows.length, 2)
+})
+
+test('QA-05 an unterminated quote is closed at the end of its line and counted', () => {
+  const text = 'id,review\n1,"I love it\n2,Second review here\n3,"Properly, quoted"\n4,Last one'
+  const parsed = parseCsv(text)
+  assert.equal(parsed.unterminatedQuotes, 1)
+  assert.deepEqual(parsed.rows, [['id', 'review'], ['1', 'I love it'], ['2', 'Second review here'], ['3', 'Properly, quoted'], ['4', 'Last one']])
+  // A real multi line cell is still one cell.
+  const fine = parseCsv('id,review\n1,"Line one\nLine two"\n2,Next')
+  assert.equal(fine.unterminatedQuotes, 0)
+  assert.equal(fine.rows[1][1], 'Line one\nLine two')
+})
+
+test('QA-05 a quoted cell that swallows too many lines is treated as unterminated', () => {
+  const lines = ['id,review', '1,"Opened and never closed']
+  for (let i = 2; i < MAX_QUOTED_LINE_BREAKS + 40; i++) lines.push(`${i},Review number ${i} is fine`)
+  const parsed = parseCsv(lines.join('\n'))
+  assert.equal(parsed.unterminatedQuotes, 1)
+  assert.equal(parsed.rows.length, lines.length)
+  assert.deepEqual(parsed.rows[1], ['1', 'Opened and never closed'])
+  assert.deepEqual(parsed.rows[parsed.rows.length - 1], [String(MAX_QUOTED_LINE_BREAKS + 39), `Review number ${MAX_QUOTED_LINE_BREAKS + 39} is fine`])
+})
+
+test('QA-06 parseCsvAsync gives the same rows as parseCsv and pauses between slices', async () => {
+  const lines = ['id,review,rating']
+  for (let i = 0; i < 4000; i++) lines.push(`${i},"Review ${i}, with a comma and a ""quote""${i % 7 === 0 ? '\nand a second line' : ''}",${(i % 5) + 1}`)
+  const text = lines.join('\r\n')
+  let pauses = 0
+  const sliced = await parseCsvAsync(text, { sliceChars: 5000, pause: async () => { pauses += 1 } })
+  const whole = parseCsv(text)
+  assert.deepEqual(sliced.rows, whole.rows)
+  assert.equal(sliced.delimiter, whole.delimiter)
+  assert.equal(sliced.unterminatedQuotes, 0)
+  assert.ok(pauses >= 10, `paused ${pauses} times`)
 })

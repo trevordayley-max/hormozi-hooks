@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../context.js'
-import { tableFromFile, IngestError } from '../lib/ingest.js'
-import { detectColumns, extractReviews, mineReviewsAsync, buildReviewHooks, quotesForSharpening } from '../lib/reviews.js'
-import { sharpenWithClaude, describeClaudeError } from '../lib/claude.js'
+import { tableFromFile, IngestError, MAX_FILE_BYTES, TOO_LARGE_MESSAGE } from '../lib/ingest.js'
+import { detectColumns, extractReviews, mineReviewsAsync, buildReviewHooks, quotesForSharpening, MAX_REVIEW_CHARS, REVIEW_HOOK_BAR } from '../lib/reviews.js'
+import { sharpenWithClaude, describeClaudeError, WAIT_LIMIT_MS } from '../lib/claude.js'
 import { dedupeHooks } from '../lib/dedupe.js'
 import { labelFor } from '../lib/taxonomy.js'
 import HookList from './HookList.jsx'
+import AiWait, { useElapsed } from './AiWait.jsx'
 import { IconSpark, IconUpload } from './icons.jsx'
 
 const SAMPLES = {
@@ -15,11 +16,17 @@ const SAMPLES = {
 const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`
 const THEMES_SHOWN = 10
 const clip = (text, max = 160) => (text.length > max ? `${text.slice(0, max).trimEnd()}...` : text)
+const NO_MAPPING = { text: -1, rating: -1, product: -1, extraText: [], consColumn: -1 }
+const SKIP_REASONS = { empty: 'empty', 'no review text': 'no review text', 'different columns': 'its columns differ' }
+const listNames = (names) => (names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`)
+const carriesFiles = (event) => Array.from(event.dataTransfer?.types || []).includes('Files')
 
 export default function ReviewsTab() {
   const { taxonomy, taxonomyIndex, library, apiKey, announce, goTo } = useApp()
   const [file, setFile] = useState(null) // { name, table, sample }
-  const [mapping, setMapping] = useState({ text: -1, rating: -1, product: -1 })
+  const [mapping, setMapping] = useState(NO_MAPPING)
+  const [fileNote, setFileNote] = useState('')
+  const rootRef = useRef(null)
   const [detected, setDetected] = useState(null)
   const [busy, setBusy] = useState('') // '', 'reading', 'mining'
   const [progress, setProgress] = useState(0)
@@ -29,6 +36,8 @@ export default function ReviewsTab() {
   const [includeComplaints, setIncludeComplaints] = useState(false)
   const [sharpened, setSharpened] = useState([])
   const [sharpening, setSharpening] = useState(false)
+  const sharpenAbort = useRef(null)
+  const sharpenElapsed = useElapsed(sharpening)
   const [sharpenNotice, setSharpenNotice] = useState(null)
   const [dragging, setDragging] = useState(false)
   const [allThemes, setAllThemes] = useState(false)
@@ -38,7 +47,8 @@ export default function ReviewsTab() {
   const reset = () => {
     loadId.current += 1
     setFile(null)
-    setMapping({ text: -1, rating: -1, product: -1 })
+    setMapping(NO_MAPPING)
+    setFileNote('')
     setDetected(null)
     setBusy('')
     setError('')
@@ -61,7 +71,7 @@ export default function ReviewsTab() {
       const found = detectColumns(table.headers, table.rows)
       setFile({ name, table, sample })
       setDetected(found)
-      setMapping({ text: found.text, rating: found.rating, product: found.product })
+      setMapping({ text: found.text, rating: found.rating, product: found.product, extraText: found.extraText || [], consColumn: found.consColumn ?? -1 })
       if (found.text < 0) {
         setBusy('')
         setError(found.error)
@@ -89,8 +99,46 @@ export default function ReviewsTab() {
 
   const onFiles = (files) => {
     const picked = files && files[0]
-    if (picked) load(picked.name, () => picked.arrayBuffer())
+    if (!picked) return
+    const extra = files.length - 1
+    const note = extra > 0 ? `Only one file is read at a time. ${picked.name} was read and ${plural(extra, 'other file')} ${extra === 1 ? 'was' : 'were'} ignored.` : ''
+    // The size is known before a single byte is read, so a file that is too large is never loaded into memory.
+    if (typeof picked.size === 'number' && picked.size > MAX_FILE_BYTES) {
+      reset()
+      setFileNote(note)
+      setError(TOO_LARGE_MESSAGE)
+      announce(TOO_LARGE_MESSAGE)
+      return
+    }
+    load(picked.name, () => picked.arrayBuffer())
+    setFileNote(note)
+    if (note) announce(note)
   }
+  const onFilesRef = useRef(onFiles)
+  onFilesRef.current = onFiles
+
+  // A file dropped beside the dropzone must never make the browser leave the app. While this tab is
+  // open the whole page takes the drop; on the other tabs the drop is simply swallowed.
+  useEffect(() => {
+    const onDragOver = (event) => {
+      if (carriesFiles(event)) event.preventDefault()
+    }
+    const onDrop = (event) => {
+      if (!carriesFiles(event)) return
+      const handled = event.defaultPrevented
+      event.preventDefault()
+      if (handled) return
+      const visible = rootRef.current && !rootRef.current.closest('[hidden]')
+      if (visible) onFilesRef.current(event.dataTransfer.files)
+      else announce('Files are read on the Reviews tab. Open it and drop the file there.')
+    }
+    window.addEventListener('dragover', onDragOver)
+    window.addEventListener('drop', onDrop)
+    return () => {
+      window.removeEventListener('dragover', onDragOver)
+      window.removeEventListener('drop', onDrop)
+    }
+  }, [announce])
 
   // Mine whenever the file or the chosen columns change.
   useEffect(() => {
@@ -120,7 +168,10 @@ export default function ReviewsTab() {
     }
   }, [file, mapping, taxonomy, announce])
 
-  const offline = useMemo(() => (mined ? buildReviewHooks(mined, taxonomy, { includeComplaints, against: library }) : { hooks: [], duplicatesRemoved: 0, skippedThemes: 0 }), [mined, taxonomy, includeComplaints, library])
+  const offline = useMemo(
+    () => (mined ? buildReviewHooks(mined, taxonomy, { includeComplaints, against: library }) : { hooks: [], duplicatesRemoved: 0, skippedThemes: 0, belowBar: 0, neverClaimSkipped: 0, customerWords: 0, themeLines: 0 }),
+    [mined, taxonomy, includeComplaints, library],
+  )
   const hooks = useMemo(() => {
     if (sharpened.length === 0) return offline.hooks
     return [...sharpened, ...dedupeHooks(offline.hooks, { against: sharpened }).hooks]
@@ -130,19 +181,24 @@ export default function ReviewsTab() {
     if (!mined || sharpening) return
     setSharpening(true)
     setSharpenNotice(null)
-    announce('Asking Claude to sharpen the review hooks.')
+    const controller = new AbortController()
+    sharpenAbort.current = controller
+    announce(`Asking Claude to sharpen the review hooks. This can take up to ${Math.round(WAIT_LIMIT_MS / 1000)} seconds. Cancel is next to the Sharpen button.`)
     try {
       const quotes = quotesForSharpening(mined)
-      const result = await sharpenWithClaude({ apiKey, taxonomy, quotes, reviews: mined.reviews, count: Math.min(16, quotes.length), against: library })
+      const result = await sharpenWithClaude({ apiKey, taxonomy, quotes, reviews: mined.reviews, count: Math.min(16, quotes.length), against: library, signal: controller.signal })
       setSharpened(result.hooks)
-      const text = `Claude added ${plural(result.hooks.length, 'sharpened hook')}. Each one still shows the quote it came from.`
+      // The summary counts what was added, what was left out and why, and what was corrected.
+      const text = result.summary
       setSharpenNotice({ kind: 'info', text })
       announce(text)
     } catch (problem) {
       const text = `${describeClaudeError(problem)} Your offline review hooks are unchanged.`
-      setSharpenNotice({ kind: 'error', text })
+      // Cancelling is the user's own choice, so it reads as a note and not as an error.
+      setSharpenNotice({ kind: problem?.kind === 'cancelled' ? 'info' : 'error', text })
       announce(text)
     } finally {
+      sharpenAbort.current = null
       setSharpening(false)
     }
   }
@@ -160,10 +216,23 @@ export default function ReviewsTab() {
   }, [table, mapping.text])
 
   const columnOptions = table ? table.headers.map((header, index) => ({ index, label: header || `Column ${index + 1}` })) : []
-  const setColumn = (field) => (event) => setMapping((current) => ({ ...current, [field]: Number(event.target.value) }))
+  const setColumn = (field) => (event) => {
+    const value = Number(event.target.value)
+    setMapping((current) => {
+      if (field !== 'text') return { ...current, [field]: value }
+      // The second text column (a Pros and Cons pair) only goes with the column that was detected.
+      const paired = detected && value === detected.text
+      return { ...current, text: value, extraText: paired ? detected.extraText || [] : [], consColumn: paired ? detected.consColumn ?? -1 : -1 }
+    })
+  }
+  const extraNames = table ? (mapping.extraText || []).filter((i) => i !== mapping.text && table.headers[i] !== undefined).map((i) => table.headers[i]) : []
+  const titleRows = table?.titleRows || []
+  const sheetsUsed = table?.sheetsUsed || []
+  const sheetsSkipped = table?.sheetsSkipped || []
+  const fileWarnings = table?.warnings || []
 
   return (
-    <div className="page">
+    <div className="page" ref={rootRef}>
       <header className="page-head">
         <p className="eyebrow">Voice of customer</p>
         <h1 className="page-title">Mine your reviews</h1>
@@ -222,6 +291,12 @@ export default function ReviewsTab() {
         </p>
       )}
 
+      {fileNote && (
+        <p className="notice notice-info" data-testid="review-file-note" role="status">
+          {fileNote}
+        </p>
+      )}
+
       {file && (
         <section className="panel" aria-label="File and columns">
           <div className="panel-head">
@@ -229,12 +304,28 @@ export default function ReviewsTab() {
               <h2 className="panel-title">{file.name}</h2>
               <p className="panel-text" data-testid="review-summary">
                 {plural(table.rows.length, 'row')}, {plural(table.headers.length, 'column')}
-                {table.kind === 'xlsx' ? `, sheet "${table.sheet}"${table.sheetCount > 1 ? ` (1 of ${table.sheetCount})` : ''}` : ''}
+                {table.kind === 'xlsx' ? (sheetsUsed.length > 1 ? `, sheets ${listNames(sheetsUsed.map((name) => `"${name}"`))} read together` : `, sheet "${table.sheet}"`) : ''}
+                {table.encoding ? `, read as ${table.encoding}` : ''}
                 {extracted && mapping.text >= 0 ? `. ${plural(extracted.reviews.length, 'review')} used` : ''}
                 {extracted && extracted.empty > 0 ? `, ${plural(extracted.empty, 'blank row')} skipped` : ''}
                 {extracted && extracted.repeated > 0 ? `, ${plural(extracted.repeated, 'repeat')} skipped` : ''}
                 {mined?.stats.avgRating != null ? `. Average rating ${mined.stats.avgRating}` : ''}.
               </p>
+              {sheetsSkipped.length > 0 && (
+                <p className="panel-text" data-testid="review-sheets-note">
+                  This workbook has {plural(table.sheetCount, 'sheet')}. Not used: {listNames(sheetsSkipped.map((sheet) => `"${sheet.name}" (${SKIP_REASONS[sheet.reason] || sheet.reason})`))}.
+                </p>
+              )}
+              {titleRows.length > 0 && (
+                <p className="panel-text" data-testid="review-title-rows-note">
+                  {plural(titleRows.length, 'title row')} above the table {titleRows.length === 1 ? 'was' : 'were'} set aside: {clip(titleRows.join(' / '), 120)}
+                </p>
+              )}
+              {table.hadHeader === false && (
+                <p className="panel-text" data-testid="review-no-header-note">
+                  This file has no header row, so the columns are numbered and the first row is read as a review.
+                </p>
+              )}
               {file.sample && (
                 <p className="sample-flag" data-testid="sample-flag">
                   Synthetic sample data
@@ -284,6 +375,28 @@ export default function ReviewsTab() {
               </select>
             </label>
           </div>
+
+          {fileWarnings.map((warning, i) => (
+            <p className="notice notice-info" data-testid="review-file-warning" key={i}>
+              {warning}
+            </p>
+          ))}
+          {extraNames.length > 0 && (
+            <p className="notice notice-info" data-testid="review-extra-columns-note">
+              {listNames([mapping.text, ...(mapping.extraText || [])].filter((i, at, all) => table.headers[i] !== undefined && all.indexOf(i) === at).sort((a, b) => a - b).map((i) => `"${table.headers[i]}"`))} are read together as one review.
+              {mapping.consColumn >= 0 ? ` Everything in "${table.headers[mapping.consColumn]}" is treated as a complaint and kept out of the hooks.` : ''}
+            </p>
+          )}
+          {extracted && extracted.truncated > 0 && (
+            <p className="notice notice-info" data-testid="review-truncated-note">
+              {plural(extracted.truncated, 'very long cell')} {extracted.truncated === 1 ? 'was' : 'were'} cut to the first {MAX_REVIEW_CHARS.toLocaleString('en-US')} characters. The rest of {extracted.truncated === 1 ? 'that cell' : 'those cells'} was not mined.
+            </p>
+          )}
+          {extracted && extracted.damaged > 0 && (
+            <p className="notice notice-info" data-testid="review-damaged-note">
+              {plural(extracted.damaged, 'review')} {extracted.damaged === 1 ? 'holds' : 'hold'} characters that could not be read. The damaged sentences are counted in the themes but never shown as quotes.
+            </p>
+          )}
 
           {detected && detected.text >= 0 && detected.confidence === 'low' && mapping.text === detected.text && (
             <p className="notice notice-info" data-testid="column-low-confidence">
@@ -340,7 +453,7 @@ export default function ReviewsTab() {
                       <p className="theme-links">
                         {theme.angle && <span>Angle: {labelFor(taxonomyIndex, 'angles', theme.angle)}</span>}
                         {theme.painPoint && <span>Pain point: {labelFor(taxonomyIndex, 'painPoints', theme.painPoint)}</span>}
-                        {theme.complaintLed && <span className="theme-flag">Mostly complaints, kept out of the hooks</span>}
+                        {theme.complaintLed && <span className="theme-flag">Mostly complaints. Only old way stories from it are quoted</span>}
                       </p>
                       <ul className="theme-quotes">
                         {theme.quotes.slice(0, 2).map((quote, i) => (
@@ -408,6 +521,7 @@ export default function ReviewsTab() {
                   <IconSpark />
                   {sharpening ? 'Sharpening...' : 'Sharpen with Claude'}
                 </button>
+                {sharpening && <AiWait testId="sharpen-wait" elapsed={sharpenElapsed} limitMs={WAIT_LIMIT_MS} onCancel={() => sharpenAbort.current?.abort()} giveUpNote="and keeps your current hooks." />}
                 {!apiKey && (
                   <p className="control-hint">
                     Optional. Needs an Anthropic API key.{' '}
@@ -438,7 +552,17 @@ export default function ReviewsTab() {
             )}
             {offline.skippedThemes > 0 && (
               <p className="notice notice-quiet" data-testid="review-skipped-note">
-                {plural(offline.skippedThemes, 'theme')} left out of the hooks because {offline.skippedThemes === 1 ? 'it is' : 'they are'} mostly complaints about the product.
+                {plural(offline.skippedThemes, 'theme')} {offline.skippedThemes === 1 ? 'is' : 'are'} mostly complaints about the product. No line is written for {offline.skippedThemes === 1 ? 'it' : 'them'}, and neither the complaints nor the praise in {offline.skippedThemes === 1 ? 'it' : 'them'} are quoted. A story about the old way of working can still be.
+              </p>
+            )}
+            {offline.belowBar > 0 && (
+              <p className="notice notice-quiet" data-testid="review-bar-note">
+                {plural(offline.belowBar, 'other line')} graded under {REVIEW_HOOK_BAR} out of 10 and {offline.belowBar === 1 ? 'was' : 'were'} left out. Fewer, stronger hooks beat a long list.
+              </p>
+            )}
+            {offline.neverClaimSkipped > 0 && (
+              <p className="notice notice-quiet" data-testid="review-claims-note">
+                {plural(offline.neverClaimSkipped, 'quote')} left out because {offline.neverClaimSkipped === 1 ? 'it makes' : 'they make'} a claim MagMod does not make, such as fitting every flash or never breaking.
               </p>
             )}
 
@@ -450,11 +574,13 @@ export default function ReviewsTab() {
               empty={
                 <div className="empty" data-testid="review-hooks-empty">
                   <h3>No hooks from this file</h3>
-                  <p>The reviews did not contain lines strong enough to build on. Longer, more specific reviews work best.</p>
+                  <p>No line in these reviews graded {REVIEW_HOOK_BAR} out of 10 or better as a hook. Longer, more specific reviews work best.</p>
                 </div>
               }
             />
-            <p className="muted small">Words inside quotation marks are copied exactly from a review. Lines without quotation marks are written from the theme, with the review that raised it shown underneath.</p>
+            <p className="muted small" data-testid="review-hooks-key">
+              Cards marked Customer words quote one review word for word: everything inside the quotation marks is copied exactly, and the full sentence is shown underneath. Cards marked Written line were written for a theme. They only appear above a review that backs the line, and that review is shown as support, not as the source.
+            </p>
           </div>
         </>
       )}
@@ -462,7 +588,7 @@ export default function ReviewsTab() {
       {!file && busy === '' && !error && (
         <div className="empty" data-testid="reviews-empty">
           <h3>What you will get</h3>
-          <p>Themes with counts and top quotes, the pains customers describe, the emotional phrases they repeat, and a set of hooks that each show the original quote they came from.</p>
+          <p>Themes with counts and top quotes, the pains customers describe, the emotional phrases they repeat, and a short list of hooks that each show the review behind them.</p>
           <p className="muted small">Works with exports from Shopify review apps, Amazon, Google Sheets and survey tools. One column must hold the review text. Rating and product columns are picked up when present.</p>
         </div>
       )}

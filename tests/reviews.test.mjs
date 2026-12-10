@@ -341,7 +341,10 @@ test('bestSpan is always an exact slice and never crosses quote marks or dashes'
   assert.ok(span.length > 0)
   assert.ok(long.includes(span))
   assert.ok(span.split(/\s+/).length <= 14)
-  assert.equal(bestSpan('Short and sweet line here.'), 'Short and sweet line here.')
+  assert.equal(span, 'I used to dread receptions with low ceilings', 'cut at the clause boundary, keeping the stronger half')
+  assert.equal(bestSpan('My old softbox took ten minutes and a lot of swearing.'), 'My old softbox took ten minutes and a lot of swearing.')
+  // Changed in the fix round (QA-01): five words is too thin to carry a hook, so it is no longer returned.
+  assert.equal(bestSpan('Short and sweet line here.'), '')
   assert.equal(bestSpan('He said "wow" and left.'), '')
   assert.equal(bestSpan('Soft light — quick swap'), '')
   assert.equal(bestSpan(''), '')
@@ -351,7 +354,13 @@ function assertHooksAreHonest(hooks, reviews) {
   for (const h of hooks) {
     assert.equal(h.source, 'review')
     assert.ok(h.text.trim().length > 0)
-    assert.ok(h.quote && h.theme, 'every review hook carries its quote and theme')
+    // Changed in the fix round (QA-01): a strong quote that fits no theme is still a hook, so the
+    // theme may be blank. The quote is always there.
+    assert.ok(h.quote, 'every review hook carries the review it came from')
+    assert.equal(typeof h.theme, 'string')
+    assert.ok(['customerWords', 'themeLine'].includes(h.kind))
+    if (h.kind === 'customerWords') assert.ok(quotedSpans(h.text).length === 1, 'customer words are in quotation marks')
+    else assert.equal(quotedSpans(h.text).length, 0, 'a written line never wears quotation marks')
     const review = reviews.find((r) => r.id === h.reviewId)
     assert.ok(review, 'hook points at a real review')
     assert.ok(review.text.includes(h.quote), `original quote is verbatim: ${h.quote}`)
@@ -374,16 +383,20 @@ test('review hooks: quoted text is a verbatim span of the source review', () => 
 test('review hooks cover several formats and only use real taxonomy ids', () => {
   const { mined, taxonomy } = minedSample()
   const { hooks } = buildReviewHooks(mined, taxonomy)
+  // Changed in the fix round (QA-01): hooks are now customer words or written lines, and the
+  // "shape" says how the line is built. The old kinds (testimonial, beforeAfter and so on) are gone.
   const kinds = new Set(hooks.map((h) => h.kind))
-  for (const kind of ['testimonial', 'pain', 'question']) assert.ok(kinds.has(kind), `missing ${kind}`)
-  assert.ok(kinds.has('beforeAfter') || kinds.has('claim'))
+  for (const kind of ['customerWords', 'themeLine']) assert.ok(kinds.has(kind), `missing ${kind}`)
+  const shapes = new Set(hooks.map((h) => h.shape))
+  for (const shape of ['quote', 'soundFamiliar']) assert.ok(shapes.has(shape), `missing ${shape}`)
+  assert.ok(shapes.has('question') || shapes.has('claim') || shapes.has('pain'))
   const index = indexTaxonomy(taxonomy)
   for (const h of hooks) {
     for (const dim of DIMENSIONS) {
       const values = Array.isArray(h[dim.hookField]) ? h[dim.hookField] : [h[dim.hookField]]
       for (const v of values) if (v) assert.ok(index[dim.key].has(v), `${dim.key} id ${v} exists`)
     }
-    if (h.kind === 'testimonial') assert.equal(h.needsProof, true, 'customer claims need the real review behind them')
+    if (h.kind === 'customerWords') assert.equal(h.needsProof, true, 'customer claims need the real review behind them')
   }
   assert.ok(new Set(hooks.map((h) => h.format).filter(Boolean)).size >= 3)
   assert.ok(new Set(hooks.map((h) => h.themeId)).size >= 6)

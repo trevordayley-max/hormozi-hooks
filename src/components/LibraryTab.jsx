@@ -54,7 +54,7 @@ export default function LibraryTab() {
 
       <div className="workbench">
         <FilterPanel filters={filters} onChange={setFilters} />
-        <div className="workbench-main">
+        <div className="workbench-main" data-skip-target tabIndex={-1} role="group" aria-label="Search and results">
           <div className="search-row">
             <label className="search-field">
               <span className="control-label">Search</span>

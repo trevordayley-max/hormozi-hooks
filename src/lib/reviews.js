@@ -18,7 +18,13 @@ import {
   CONCEPTS,
   PERSONA_SIGNALS,
   OLD_WAY_PATTERN,
+  THING_WORDS,
+  CLICHE_PATTERN,
+  NUMBER_WORD_PATTERN,
+  UNIT_PATTERN,
+  DANGLING_ENDS,
 } from './reviewLexicon.js'
+import { assertsNeverClaim } from './claims.js'
 
 /* ────────────────────────────── column detection ────────────────────────────── */
 
@@ -192,25 +198,69 @@ export function detectColumns(headers, rows) {
     .filter((c) => c.textEligible && c.index !== textCol.index)
     .sort((a, b) => b.textScore - a.textScore)[0]
   const confidence = !runnerUp || textCol.textScore - runnerUp.textScore >= 1.5 ? 'high' : 'low'
-  const ratingCol = bestColumn(columns, 'ratingScore', 'ratingEligible', [textCol.index])
-  const productCol = bestColumn(columns, 'productScore', 'productEligible', [textCol.index, ratingCol ? ratingCol.index : -1])
+  // A form with a "Pros" box and a "Cons" box holds one review in two columns: read both.
+  const partner = findPartnerColumn(columns, textCol)
+  const taken = [textCol.index, partner ? partner.index : -1]
+  const ratingCol = bestColumn(columns, 'ratingScore', 'ratingEligible', taken)
+  const productCol = bestColumn(columns, 'productScore', 'productEligible', [...taken, ratingCol ? ratingCol.index : -1])
   return {
     text: textCol.index,
+    extraText: partner ? [partner.index] : [],
+    consColumn: partner ? (sideOf(textCol.header) === 'cons' ? textCol.index : partner.index) : -1,
     rating: ratingCol ? ratingCol.index : -1,
     product: productCol ? productCol.index : -1,
     columns,
-    confidence,
+    confidence: partner ? 'high' : confidence,
     error: '',
   }
 }
 
-/** Build review records from table rows using a column mapping. Blank and repeated texts are skipped. */
+const PROS_WORDS = ['pros', 'pro', 'likes', 'liked', 'like', 'positives', 'positive', 'good', 'best', 'love', 'loved', 'strengths', 'advantages']
+const CONS_WORDS = ['cons', 'con', 'dislikes', 'disliked', 'dislike', 'negatives', 'negative', 'bad', 'worst', 'improve', 'improvements', 'weaknesses', 'disadvantages', 'change']
+
+function sideOf(header) {
+  const tokens = headerTokens(header)
+  if (tokens.some((t) => CONS_WORDS.includes(t))) return 'cons'
+  if (tokens.some((t) => PROS_WORDS.includes(t))) return 'pros'
+  return ''
+}
+
+function findPartnerColumn(columns, textCol) {
+  const side = sideOf(textCol.header)
+  if (!side) return null
+  const wanted = side === 'pros' ? 'cons' : 'pros'
+  return columns.find((c) => c.index !== textCol.index && c.stats.filled > 0 && c.stats.numericShare < 0.5 && c.stats.avgWords >= 3 && sideOf(c.header) === wanted) || null
+}
+
+/** Longest review that is mined in full. Longer cells are cut at a sentence end so one cell cannot stall the page. */
+export const MAX_REVIEW_CHARS = 6000
+
+function capText(text) {
+  if (text.length <= MAX_REVIEW_CHARS) return text
+  const head = text.slice(0, MAX_REVIEW_CHARS)
+  const stop = Math.max(head.lastIndexOf('. '), head.lastIndexOf('! '), head.lastIndexOf('? '), head.lastIndexOf('\n'))
+  if (stop > MAX_REVIEW_CHARS * 0.6) return head.slice(0, stop + 1)
+  const space = head.lastIndexOf(' ')
+  return space > MAX_REVIEW_CHARS * 0.6 ? head.slice(0, space) : head
+}
+
+/**
+ * Build review records from table rows using a column mapping. Blank and repeated texts are skipped.
+ * `mapping.extraText` lists more text columns that belong to the same review (a Pros and a Cons box);
+ * each part keeps its own line, and the part from `mapping.consColumn` is marked as the complaint side.
+ * Returns counts for everything that was set aside: blank rows, repeats, cells cut for length and
+ * reviews with characters that could not be decoded.
+ */
 export function extractReviews(table, mapping) {
   const reviews = []
   const seen = new Set()
   let empty = 0
   let repeated = 0
-  if (!table || mapping.text < 0) return { reviews, empty, repeated }
+  let truncated = 0
+  let damaged = 0
+  if (!table || mapping.text < 0) return { reviews, empty, repeated, truncated, damaged }
+  const textColumns = [mapping.text, ...(mapping.extraText || []).filter((i) => i >= 0 && i !== mapping.text)].sort((a, b) => a - b)
+  const consColumn = textColumns.length > 1 && textColumns.includes(mapping.consColumn) ? mapping.consColumn : -1
 
   // Ratings on a 10 point scale are halved so the rest of the code can assume 1 to 5.
   let scale = 1
@@ -224,10 +274,23 @@ export function extractReviews(table, mapping) {
   }
 
   table.rows.forEach((row, rowIndex) => {
-    const text = String(row[mapping.text] ?? '').trim()
+    let text = ''
+    let consFrom = -1
+    for (const column of textColumns) {
+      const part = String(row[column] ?? '').trim()
+      if (!part) continue
+      if (text) text += '\n'
+      if (column === consColumn) consFrom = text.length
+      text += part
+    }
     if (!text) {
       empty += 1
       return
+    }
+    const capped = capText(text)
+    if (capped.length < text.length) {
+      truncated += 1
+      text = capped
     }
     const key = normalizeText(text)
     if (!key) {
@@ -240,15 +303,21 @@ export function extractReviews(table, mapping) {
     }
     seen.add(key)
     const rawRating = mapping.rating >= 0 ? parseRating(row[mapping.rating]) : null
-    reviews.push({
+    const review = {
       id: reviews.length,
       row: rowIndex,
       text,
       rating: rawRating === null ? null : rawRating / scale,
       product: mapping.product >= 0 ? String(row[mapping.product] ?? '').trim() : '',
-    })
+    }
+    if (consFrom >= 0 && consFrom < text.length) review.consFrom = consFrom
+    if (text.includes('\uFFFD')) {
+      review.damaged = true
+      damaged += 1
+    }
+    reviews.push(review)
   })
-  return { reviews, empty, repeated }
+  return { reviews, empty, repeated, truncated, damaged }
 }
 
 /* ────────────────────────────── sentence level mining ────────────────────────────── */
@@ -462,7 +531,9 @@ function bestLink(entries, concept) {
     score += Math.min(weakScore, 3)
     // Tie breaker: prefer the entry whose own name is mostly covered by the concept.
     const ranked = score + (strong.size ? hits / strong.size : 0)
-    if (score >= 3 && ranked > bestScore) {
+    // The entry's own name must be hit. Words that only appear in its description are not enough,
+    // or "soft" in a description would tie Quality of light to an unrelated angle.
+    if (hits > 0 && score >= 3 && ranked > bestScore) {
       bestScore = ranked
       best = entry.id
     }
@@ -480,7 +551,7 @@ export function buildThemeDefinitions(taxonomy) {
     id: `concept:${concept.key}`,
     label: concept.label,
     words: concept.words,
-    templates: concept.templates || {},
+    lines: concept.lines || [],
     needsProof: Boolean(concept.needsProof),
     angle: bestLink(taxonomy.angles, concept),
     painPoint: bestLink(taxonomy.painPoints, concept),
@@ -499,7 +570,7 @@ export function buildThemeDefinitions(taxonomy) {
       id: `taxonomy:${field}:${entry.id}`,
       label: entry.label,
       words,
-      templates: {},
+      lines: [],
       needsProof: false,
       angle: field === 'angle' ? entry.id : '',
       painPoint: field === 'painPoint' ? entry.id : '',
@@ -539,33 +610,95 @@ function detectProduct(review, sentenceText) {
   return inReview ? PRODUCT_NAMES.find((n) => n.toLowerCase() === inReview[1].toLowerCase()) || inReview[1] : ''
 }
 
+const EMOTION_BY_FIRST_TOKEN = (() => {
+  const map = new Map()
+  for (const norm of new Set(EMOTION_PHRASES.map((p) => normalizeText(p)))) {
+    const tokens = norm.split(' ')
+    if (!map.has(tokens[0])) map.set(tokens[0], [])
+    map.get(tokens[0]).push(tokens)
+  }
+  // Longest phrases first, so a short phrase inside a longer one is not counted twice.
+  for (const list of map.values()) list.sort((x, y) => y.length - x.length)
+  return map
+})()
+
+const MAX_PHRASES_PER_SENTENCE = 12
+
+/** One pass over the tokens. Cost grows with the length of the sentence and nothing else. */
 function findEmotionPhrases(info) {
-  // Longest phrases first, and do not count a short phrase inside a longer one twice.
   const found = []
-  let remaining = info.norm
-  for (const phrase of EMOTION_PHRASES_SORTED) {
-    const needle = ` ${phrase.norm} `
-    let at = remaining.indexOf(needle)
-    while (at !== -1) {
-      const before = remaining.slice(0, at).trim().split(' ').pop()
-      const withIntensifier = before && INTENSIFIERS.has(before) ? `${before} ${phrase.norm}` : phrase.norm
-      found.push(withIntensifier)
-      remaining = `${remaining.slice(0, at)} ${'_'.repeat(phrase.norm.length)} ${remaining.slice(at + needle.length)}`
-      at = remaining.indexOf(needle)
+  const tokens = info.rawTokens
+  for (let i = 0; i < tokens.length && found.length < MAX_PHRASES_PER_SENTENCE; i++) {
+    const options = EMOTION_BY_FIRST_TOKEN.get(tokens[i])
+    if (!options) continue
+    for (const phrase of options) {
+      let ok = i + phrase.length <= tokens.length
+      for (let k = 1; ok && k < phrase.length; k++) if (tokens[i + k] !== phrase[k]) ok = false
+      if (!ok) continue
+      const before = tokens[i - 1]
+      const text = phrase.join(' ')
+      found.push(before && INTENSIFIERS.has(before) ? `${before} ${text}` : text)
+      i += phrase.length - 1
+      break
     }
   }
   return found
 }
-
-const EMOTION_PHRASES_SORTED = [...new Set(EMOTION_PHRASES.map((p) => normalizeText(p)))]
-  .map((norm) => ({ norm }))
-  .sort((a, b) => b.norm.length - a.norm.length)
 
 const NEGATIVE_PHRASE = compileLexicon([{ key: 'neg', words: NEGATIVE_WORDS }])
 
 function phrasePolarity(phrase) {
   const info = describeSentence(phrase)
   return matchLexicon(NEGATIVE_PHRASE, info).has('neg') ? 'negative' : 'positive'
+}
+
+const THING_LEXICON = compileLexicon([{ key: 'thing', words: THING_WORDS }])
+
+/** A phrase hit says more about the topic than a single word, so it counts double. */
+function hitWeight(entries) {
+  let weight = 0
+  for (const entry of entries) weight += /\s/.test(entry.trim()) ? 2 : 1
+  return weight
+}
+
+/** Does this sentence contain at least one entry from every word group of a written line? */
+function supportsLine(line, info) {
+  return (line.all || []).every((group) =>
+    group.some((raw) => {
+      const term = raw.toLowerCase()
+      if (term.endsWith('*')) {
+        const prefix = normalizeText(term.slice(0, -1))
+        return info.rawTokens.some((t) => t.startsWith(prefix))
+      }
+      const norm = normalizeText(term)
+      if (norm.includes(' ')) return info.norm.includes(` ${norm} `)
+      return info.tokens.includes(stem(norm))
+    }),
+  )
+}
+
+// Words that must never name an "Also mentioned" theme: they carry feeling, count things or set a
+// scene, but they are not a topic.
+const NOT_A_TOPIC = (() => {
+  const set = new Set()
+  const addAll = (list) => {
+    for (const raw of list) for (const t of normalizeText(String(raw).replace('*', '')).split(' ')) if (t) set.add(stem(t))
+  }
+  addAll(POSITIVE_WORDS)
+  addAll(NEGATIVE_WORDS)
+  addAll(CONCRETE_WORDS)
+  addAll(EMOTION_PHRASES)
+  addAll(CHANGE_PHRASES)
+  for (const signal of PERSONA_SIGNALS) addAll(signal.words)
+  addAll('one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand first second third half dozen couple several few'.split(' '))
+  addAll('monday tuesday wednesday thursday friday saturday sunday january february march april june july august september october november december today yesterday tomorrow weekend'.split(' '))
+  addAll('about after again almost along already always among because before behind below between during enough every might never often other rather since their there these thing those through under until where which while whole without would should could wish hope'.split(' '))
+  return set
+})()
+
+/** A grumble about the product as it is now, whatever the star rating. Old way stories do not count. */
+function isGripe(sentence) {
+  return sentence.complaint || (sentence.pain && sentence.polarity === 'negative' && !sentence.oldWay)
 }
 
 /**
@@ -576,16 +709,19 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
   const definitions = buildThemeDefinitions(taxonomy)
   const themeLexicon = compileLexicon(definitions.map((d) => ({ key: d.id, words: d.words })))
   const personaLexicon = buildPersonaMatcher(taxonomy)
+  const themeOrder = new Map(definitions.map((d, i) => [d.id, i]))
 
-  const themeData = new Map(definitions.map((d) => [d.id, { def: d, sentences: [], reviewIds: new Set(), positive: 0, negative: 0, complaints: 0 }]))
+  const themeData = new Map(definitions.map((d) => [d.id, { def: d, sentences: [], reviewIds: new Set(), positive: 0, negative: 0, complaints: 0, primary: 0 }]))
   const unassigned = []
   const allSentences = []
+  let candidatePool = []
   const phraseCounts = new Map()
   const productCounts = new Map()
   const reviews = []
   let ratingSum = 0
   let ratingCount = 0
   let voiceCount = 0
+  let damagedSentences = 0
   const reviewPolarity = { positive: 0, negative: 0, neutral: 0 }
 
   function add(review) {
@@ -601,35 +737,44 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
     let pos = 0
     let neg = 0
     let hasVoice = false
-    for (const piece of splitSentences(review.text)) {
+    // Does the reader of this sentence already know which thing "it" is?
+    let contextNamesThing = true
+    const pieces = splitSentences(review.text)
+    for (let index = 0; index < pieces.length; index++) {
+      const piece = pieces[index]
       const scored = scoreSentence(piece.text, { rating: review.rating })
       if (scored.features.firstPerson || scored.features.emotion > 0) hasVoice = true
-      if (scored.polarity === 'positive') pos += 1
-      if (scored.polarity === 'negative') neg += 1
+      const fromCons = review.consFrom !== undefined && piece.start >= review.consFrom
+      const polarity = fromCons ? 'negative' : scored.polarity
+      if (polarity === 'positive') pos += 1
+      if (polarity === 'negative') neg += 1
+      const damaged = piece.text.includes('�')
+      if (damaged) damagedSentences += 1
 
-      for (const phrase of findEmotionPhrases(scored.info)) {
-        phraseCounts.set(phrase, (phraseCounts.get(phrase) || 0) + 1)
+      if (!damaged) {
+        for (const phrase of findEmotionPhrases(scored.info)) phraseCounts.set(phrase, (phraseCounts.get(phrase) || 0) + 1)
       }
 
       const hits = matchLexicon(themeLexicon, scored.info)
-      const ranked = [...hits.entries()].sort((a, b) => b[1].size - a[1].size)
+      // How strongly the sentence belongs to each theme: its distinct theme words, phrases counting double.
+      const ranked = [...hits.entries()].map(([id, set]) => [id, hitWeight(set)]).sort((a, b) => b[1] - a[1] || themeOrder.get(a[0]) - themeOrder.get(b[0]))
       const themeIds = ranked.map(([id]) => id)
-      // How strongly the sentence belongs to each theme: the number of distinct theme words it uses.
-      const themeHits = Object.fromEntries(ranked.map(([id, set]) => [id, set.size]))
-      const topHits = ranked.length ? ranked[0][1].size : 0
-      const hurts = scored.pain || scored.polarity === 'negative'
+      const themeHits = Object.fromEntries(ranked)
+      const topHits = ranked.length ? ranked[0][1] : 0
+      const hurts = fromCons || scored.pain || polarity === 'negative'
       const happyReview = review.rating == null || review.rating >= 4
       // Pain told in the past tense inside a happy review is the old way of working: hook material.
-      const oldWay = scored.polarity === 'negative' && happyReview && (scored.features.change || OLD_WAY_PATTERN.test(piece.text))
+      const oldWay = !fromCons && polarity === 'negative' && happyReview && (scored.features.change || OLD_WAY_PATTERN.test(piece.text))
       const sentence = {
         text: piece.text,
         score: scored.score,
-        polarity: scored.polarity,
+        polarity,
         pain: hurts,
         oldWay,
         // A complaint is a pain voiced in an unhappy review (or, with no rating, any pain that is not
-        // about the old way), so it is probably about this product.
-        complaint: hurts && !oldWay && (review.rating != null ? review.rating <= 3 : scored.polarity === 'negative'),
+        // about the old way), so it is probably about this product. The Cons box always is.
+        complaint: fromCons || (hurts && !oldWay && (review.rating != null ? review.rating <= 3 : polarity === 'negative')),
+        damaged,
         words: scored.features.words,
         reviewId: review.id,
         rating: review.rating ?? null,
@@ -639,10 +784,16 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
         themeHits,
         topHits,
         primaryTheme: themeIds[0] || '',
+        contextNamesThing: index === 0 || contextNamesThing,
       }
+      contextNamesThing = PRODUCT_PATTERN.test(piece.text) || matchLexicon(THING_LEXICON, scored.info).has('thing')
       allSentences.push(sentence)
+      if (!damaged && sentence.words >= 5 && sentence.words <= 40 && sentence.score >= 4) {
+        candidatePool.push(sentence)
+        if (candidatePool.length > 6000) candidatePool = candidatePool.sort((a, b) => b.score - a.score).slice(0, 3000)
+      }
       if (themeIds.length === 0) {
-        if (sentence.words >= 4) unassigned.push({ sentence, info: scored.info })
+        if (sentence.words >= 4 && !damaged) unassigned.push({ sentence, info: scored.info })
       }
       for (const id of themeIds) {
         const data = themeData.get(id)
@@ -650,7 +801,8 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
         data.reviewIds.add(review.id)
         if (sentence.polarity === 'positive') data.positive += 1
         if (sentence.polarity === 'negative') data.negative += 1
-        if (sentence.complaint) data.complaints += 1
+        if (isGripe(sentence)) data.complaints += 1
+        if (id === sentence.primaryTheme) data.primary += 1
       }
     }
     if (hasVoice) voiceCount += 1
@@ -669,14 +821,15 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
   function rankInTheme(sentence, themeId) {
     if (!themeId) return sentence.score
     const hits = sentence.themeHits[themeId] || 0
-    return sentence.score + (hits >= sentence.topHits ? 1 : -1) + Math.min(hits - 1, 2) * 1.5
+    return sentence.score + (sentence.primaryTheme === themeId ? 2 : -1) + Math.min(hits - 1, 2) * 1.5
   }
 
-  function pickQuotes(sentences, limit, { filter, themeId = '' } = {}) {
+  function pickQuotes(sentences, limit, { filter, themeId = '', demote = null } = {}) {
+    const rank = (s) => rankInTheme(s, themeId) - (demote && demote(s) ? 4 : 0)
     const pool = (filter ? sentences.filter(filter) : sentences)
-      .filter((s) => s.words >= 4 && s.words <= 40)
+      .filter((s) => !s.damaged && s.words >= 4 && s.words <= 40)
       .slice()
-      .sort((a, b) => rankInTheme(b, themeId) - rankInTheme(a, themeId) || a.reviewId - b.reviewId)
+      .sort((a, b) => rank(b) - rank(a) || a.reviewId - b.reviewId)
       .slice(0, 40)
     const deduper = createDeduper()
     const usedReviews = new Set()
@@ -700,8 +853,9 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
     if (unassigned.length === 0) return []
     const docFreq = new Map()
     const bySentence = new Map()
+    const isTopic = (t) => t.length >= 5 && !/\d/.test(t) && !STOPWORDS.has(t) && !GENERIC_WORDS.has(t) && !NOT_A_TOPIC.has(stem(t))
     for (const { sentence, info } of unassigned) {
-      const content = info.rawTokens.filter((t) => t.length >= 4 && !STOPWORDS.has(t) && !GENERIC_WORDS.has(t) && !/^\d+$/.test(t)).map(stem)
+      const content = info.rawTokens.filter(isTopic).map(stem)
       const terms = new Set(content)
       for (let i = 0; i < content.length - 1; i++) terms.add(`${content[i]} ${content[i + 1]}`)
       bySentence.set(sentence, terms)
@@ -710,7 +864,7 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
         docFreq.get(term).add(sentence.reviewId)
       }
     }
-    const minReviews = Math.max(3, Math.ceil(reviews.length * 0.02))
+    const minReviews = Math.max(3, Math.ceil(reviews.length * 0.04))
     const ranked = [...docFreq.entries()]
       .filter(([, ids]) => ids.size >= minReviews)
       // Bigrams are more specific, so give them a small boost.
@@ -718,21 +872,36 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
     const themes = []
     const usedWords = new Set()
     for (const [term, ids] of ranked) {
-      if (themes.length >= 4) break
+      if (themes.length >= 3) break
       const parts = term.split(' ')
       if (parts.some((p) => usedWords.has(p))) continue
       parts.forEach((p) => usedWords.add(p))
       const sentences = unassigned.filter(({ sentence }) => bySentence.get(sentence).has(term)).map((u) => u.sentence)
+      const complaints = sentences.filter(isGripe).length
       themes.push({
-        def: { id: `other:${term}`, label: `Also mentioned: ${term}`, term, templates: {}, needsProof: false, angle: '', painPoint: '', catchAll: true },
+        def: { id: `other:${term}`, label: `Also mentioned: ${term}`, term, lines: [], needsProof: false, angle: '', painPoint: '', catchAll: true },
         sentences,
         reviewIds: ids,
         positive: sentences.filter((s) => s.polarity === 'positive').length,
         negative: sentences.filter((s) => s.polarity === 'negative').length,
-        complaints: sentences.filter((s) => s.complaint).length,
+        complaints,
+        primary: sentences.length,
       })
     }
     return themes
+  }
+
+  /** For each written line of a theme, the sentences that back that exact line, best first. */
+  function lineSupport(t) {
+    if (!t.def.lines || t.def.lines.length === 0) return []
+    const pool = t.sentences
+      .filter((s) => !s.damaged && s.words >= 5 && s.words <= 40)
+      .sort((a, b) => rankInTheme(b, t.def.id) - rankInTheme(a, t.def.id) || a.reviewId - b.reviewId)
+      .slice(0, 300)
+      .map((s) => ({ s, info: describeSentence(s.text) }))
+    return t.def.lines
+      .map((line) => ({ line, quotes: pool.filter(({ info }) => supportsLine(line, info)).map(({ s }) => s).slice(0, 8) }))
+      .filter((entry) => entry.quotes.length > 0)
   }
 
   function finish() {
@@ -740,6 +909,10 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
     const themes = allThemeData
       .map((t) => {
         for (const s of t.sentences) if (t.def.catchAll && !s.primaryTheme) s.primaryTheme = t.def.id
+        const themeId = t.def.catchAll ? '' : t.def.id
+        const own = (s) => s.primaryTheme === t.def.id
+        // Mostly grumbles about the product itself: worth reading, not worth turning into hooks.
+        const complaintLed = t.complaints > 0 && t.complaints >= t.sentences.length / 2
         return {
           id: t.def.id,
           label: t.def.label,
@@ -747,26 +920,28 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
           painPoint: t.def.painPoint,
           catchAll: t.def.catchAll,
           term: t.def.term || '',
-          templates: t.def.templates,
           needsProof: t.def.needsProof,
           reviewCount: t.reviewIds.size,
           mentions: t.sentences.length,
           positive: t.positive,
           negative: t.negative,
           complaints: t.complaints,
-          // Mostly complaints about the product itself: worth reading, not worth turning into hooks.
-          complaintLed: t.complaints > 0 && t.complaints >= t.sentences.length / 2,
-          quotes: pickQuotes(t.sentences, quotesPerTheme, { themeId: t.def.catchAll ? '' : t.def.id }),
-          painQuotes: pickQuotes(t.sentences, 3, { filter: (s) => s.pain, themeId: t.def.catchAll ? '' : t.def.id }),
-          struggleQuotes: pickQuotes(t.sentences, 3, { filter: (s) => s.oldWay, themeId: t.def.catchAll ? '' : t.def.id }),
+          complaintLed,
+          // A theme that is mostly praise leads with praise; the grumbles follow.
+          quotes: pickQuotes(t.sentences, quotesPerTheme, { themeId, demote: complaintLed ? null : isGripe }),
+          // A pain is listed under the one theme it belongs to most.
+          painQuotes: pickQuotes(t.sentences, 3, { filter: (s) => s.pain && own(s), themeId }),
+          painCount: t.sentences.filter((s) => s.pain && s.polarity === 'negative' && own(s)).length,
+          struggleQuotes: pickQuotes(t.sentences, 3, { filter: (s) => s.oldWay, themeId }),
+          support: lineSupport(t),
         }
       })
       .filter((t) => t.quotes.length > 0)
       .sort((a, b) => Number(a.catchAll) - Number(b.catchAll) || b.reviewCount - a.reviewCount || b.mentions - a.mentions)
 
     const painPoints = themes
-      .filter((t) => t.painQuotes.length > 0 && t.negative > 0)
-      .map((t) => ({ themeId: t.id, label: t.label, painPoint: t.painPoint, count: t.negative, quotes: t.painQuotes }))
+      .filter((t) => t.painQuotes.length > 0 && t.painCount > 0)
+      .map((t) => ({ themeId: t.id, label: t.label, painPoint: t.painPoint, count: t.painCount, quotes: t.painQuotes }))
       .sort((a, b) => b.count - a.count)
 
     const phrases = [...phraseCounts.entries()]
@@ -776,6 +951,7 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
 
     const quotes = pickQuotes(allSentences, 12)
     const products = [...productCounts.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count)
+    const candidates = candidatePool.sort((a, b) => b.score - a.score || a.reviewId - b.reviewId).slice(0, 3000)
 
     return {
       stats: {
@@ -787,11 +963,14 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
         negative: reviewPolarity.negative,
         neutral: reviewPolarity.neutral,
         products,
+        damagedSentences,
       },
       themes,
       painPoints,
       phrases,
       quotes,
+      // Every sentence that could become a hook. buildReviewHooks grades and gates them.
+      candidates,
       // Reviews are written by people about their own experience. If almost nothing reads that way,
       // the file is probably not review data and the UI says so.
       looksLikeReviews: reviews.length > 0 && voiceCount / reviews.length >= 0.2,
@@ -808,14 +987,25 @@ export function mineReviews(reviews, taxonomy, options) {
   return miner.finish()
 }
 
-/** Same as mineReviews, but yields to the event loop between chunks so the page stays responsive. */
-export async function mineReviewsAsync(reviews, taxonomy, { chunkSize = 400, onProgress, ...options } = {}) {
+/**
+ * Same as mineReviews, but yields to the event loop so the page stays responsive: after every
+ * `chunkSize` reviews or `chunkChars` characters, whichever comes first. Reviews are capped in
+ * length when they are extracted, so no single step can run long.
+ */
+export async function mineReviewsAsync(reviews, taxonomy, { chunkSize = 400, chunkChars = 120_000, onProgress, pause, ...options } = {}) {
   const miner = createMiner(taxonomy, options)
+  const rest = pause || (() => new Promise((resolve) => setTimeout(resolve, 0)))
+  let count = 0
+  let chars = 0
   for (let i = 0; i < reviews.length; i++) {
     miner.add(reviews[i])
-    if ((i + 1) % chunkSize === 0) {
+    count += 1
+    chars += reviews[i].text.length
+    if (count >= chunkSize || chars >= chunkChars) {
+      count = 0
+      chars = 0
       if (onProgress) onProgress((i + 1) / reviews.length)
-      await new Promise((resolve) => setTimeout(resolve, 0))
+      await rest()
     }
   }
   if (onProgress) onProgress(1)
@@ -833,178 +1023,408 @@ export function quotedSpans(text) {
   return spans
 }
 
+/**
+ * What a review hook is, worked out from the hook itself so it stays true in favorites and exports:
+ * 'customerWords' when the words in quotation marks are a slice of the review shown with it,
+ * 'themeLine' when the line was written from a theme and the review only backs it up.
+ */
+export function reviewHookKind(hook) {
+  if (!hook || hook.source !== 'review') return ''
+  // A hook read back from storage can hold anything: only a real string counts as a quote.
+  const quote = typeof hook.quote === 'string' ? hook.quote : ''
+  if (!quote) return 'customerWords'
+  return quotedSpans(typeof hook.text === 'string' ? hook.text : '').some((span) => span.trim() !== '' && quote.includes(span)) ? 'customerWords' : 'themeLine'
+}
+
 function trimSpan(text) {
   return text.replace(/^[\s,;:\-(]+/, '').replace(/[\s,;:\-(]+$/, '')
 }
 
+const OPENING_JOINER = /^(?:and|but|so|because|which|or|also|plus|though|although|then|yet|however|otherwise|still|especially|even|that said|either way|other than that|oh)\b/i
+// Words that point at something said earlier.
+const OPENING_POINTER = /^(?:it|its|it's|it’s|this|that|that's|that’s|these|those|they|they're|they’re|them|he|she|both|mine|ours|one)\b/i
+// "The new one is lighter": lighter than what? Nothing inside the span can answer that.
+const OPENING_COMPARES = /^(?:the|my|this|that) (?:new|newer|old|older|other|first|second|last|same|bigger|smaller|larger|latest|original) (?:one|ones|version|model)\b/i
+// "It" at the start of a sentence in a product review is the product, as long as the review has just named it.
+const OPENING_IS_PRODUCT = /^(?:it|it's|it’s|this|these|they|they're|they’re)\b/i
+const TRAILING_POINTER = /\b(?:it|them|that|those|one|ones|him|her|there|this|these)[.!?]*$/i
+// "bought this", "without it": the pointer is the product. "If a setup takes too long I skip it": the pointer is named in the span.
+const TRAILING_IS_PRODUCT = /\b(?:without|before|bought|buy|own|owned|use|used|using|love|loved|trust|recommend|grab|carry|pack|packed|have|had|got|tried|keep|bring|ordered|purchased|returning|returned)\s+(?:it|them|this|these|one)[.!?]*$/i
+const NAMED_EARLIER = /^(?:if|when|whenever|once|every time)\s+(?:a|an|the|my|your)\s+\p{L}+/iu
+const JOINED_CLAUSE = /;\s+|,\s+(?:and|but|so)\s+(?=(?:i|i'm|i’m|i've|i’ve|we|my|our|the|it|it's|it’s|this|now|that|they|there)\b)/gi
+
+function namesThing(text) {
+  return PRODUCT_PATTERN.test(text) || matchLexicon(THING_LEXICON, describeSentence(text)).has('thing')
+}
+
+/** Why a span cannot stand on its own in an ad, or '' when it can. `implied` is set when "it" leans on the product. */
+function standaloneProblem(span, { contextNamesThing = false } = {}) {
+  const words = wordCount(span)
+  if (words < 6) return { problem: 'too short' }
+  if (OPENING_JOINER.test(span)) return { problem: 'starts mid thought' }
+  if (OPENING_COMPARES.test(span)) return { problem: 'compares with something outside the quote' }
+  let implied = false
+  if (OPENING_POINTER.test(span)) {
+    const rest = span.replace(OPENING_POINTER, '')
+    if (!namesThing(rest)) {
+      if (!(OPENING_IS_PRODUCT.test(span) && contextNamesThing)) return { problem: 'opens with a pronoun that points at nothing' }
+      implied = true
+    }
+  }
+  if (TRAILING_POINTER.test(span) && !TRAILING_IS_PRODUCT.test(span) && !NAMED_EARLIER.test(span)) return { problem: 'ends on a pronoun that points at nothing' }
+  const last = normalizeText(span).split(' ').pop()
+  if (DANGLING_ENDS.has(last) && !TRAILING_POINTER.test(span)) return { problem: 'cut mid thought' }
+  return { problem: '', implied }
+}
+
 /**
- * The part of a sentence to put in quotation marks: the whole sentence when it is short,
- * otherwise the strongest clause. Always an exact slice of the sentence, never reworded.
- * Returns '' when nothing usable exists (for example the sentence itself contains quote marks).
+ * The words to put in quotation marks: the whole sentence when it is short enough to be a hook,
+ * otherwise one complete clause cut at a real boundary (a semicolon, or a comma before "and", "but"
+ * or "so" followed by a new subject). Always an exact slice of the sentence, never reworded.
+ * Returns null when no part of the sentence stands on its own: it is cut mid thought, opens or ends
+ * on a pronoun with nothing to point at, or is simply too long.
  */
-export function bestSpan(sentenceText, maxWords = 16) {
+export function standaloneSpan(sentenceText, { maxWords = 18, contextNamesThing = false } = {}) {
   const text = String(sentenceText ?? '').trim()
-  if (!text || /["“”]/.test(text) || hasDash(text)) return ''
+  if (!text || /["“”�]/.test(text) || hasDash(text) || /https?:\/\/|www\.|@\w+\.\w+/.test(text)) return null
+  const letters = text.replace(/[^\p{L}]/gu, '')
+  if (letters.length >= 8 && letters === letters.toUpperCase()) return null
+  // A line that ends on a colon or a comma only introduces what comes next.
+  if (/[:,]$/.test(text)) return null
+
   const whole = trimSpan(text)
-  if (wordCount(whole) <= maxWords && wordCount(whole) >= 3) return whole
+  if (wordCount(whole) <= maxWords) {
+    const check = standaloneProblem(whole, { contextNamesThing })
+    return check.problem ? null : { span: whole, whole: true, implied: Boolean(check.implied) }
+  }
 
-  // Clause boundaries: punctuation or a joining word.
-  const boundaries = [0]
-  const pattern = /[,;:]\s+|\s+(?=(?:but|because|which|while|although|though)\s)/gi
+  // Too long as it stands: look for one complete clause.
+  const cuts = []
   let match
-  while ((match = pattern.exec(text)) !== null) boundaries.push(match.index + match[0].length)
-  boundaries.push(text.length)
-
-  let best = ''
-  let bestScore = -Infinity
-  for (let a = 0; a < boundaries.length - 1; a++) {
-    for (let b = a + 1; b < Math.min(boundaries.length, a + 4); b++) {
-      const candidate = trimSpan(text.slice(boundaries[a], boundaries[b]))
-      const words = wordCount(candidate)
-      if (words < 4 || words > maxWords) continue
-      if (!text.includes(candidate)) continue
-      const startsWithJoiner = /^(?:but|because|so|and|which|when|while|although|though)\b/i.test(candidate)
-      const score = scoreSentence(candidate).score + (a === 0 ? 0.5 : 0) - (startsWithJoiner ? 1.5 : 0)
-      if (score > bestScore) {
-        bestScore = score
-        best = candidate
+  JOINED_CLAUSE.lastIndex = 0
+  while ((match = JOINED_CLAUSE.exec(text)) !== null) cuts.push({ at: match.index, next: match.index + match[0].length })
+  let best = null
+  let bestGrade = 0
+  for (const cut of cuts) {
+    const pieces = [
+      { span: trimSpan(text.slice(0, cut.at)), context: contextNamesThing },
+      { span: trimSpan(text.slice(cut.next)), context: false },
+    ]
+    for (const piece of pieces) {
+      const words = wordCount(piece.span)
+      if (words < 6 || words > maxWords || !text.includes(piece.span)) continue
+      // A second cut inside the piece means it is still two thoughts: keep it only if it is short.
+      const check = standaloneProblem(piece.span, { contextNamesThing: piece.context })
+      if (check.problem) continue
+      // Of the clauses that stand alone, keep the one that makes the better hook.
+      const option = { span: piece.span, whole: false, implied: Boolean(check.implied) }
+      const grade = quoteQuality(option.span, option).score
+      if (!best || grade > bestGrade || (grade === bestGrade && words < wordCount(best.span))) {
+        best = option
+        bestGrade = grade
       }
     }
   }
-  if (best) return best
-  if (wordCount(whole) <= 20) return whole
-  return ''
+  return best
 }
+
+/** Kept for callers that only need the words: the standalone span, or '' when there is none. */
+export function bestSpan(sentenceText, maxWords = 18) {
+  const found = standaloneSpan(sentenceText, { maxWords, contextNamesThing: true })
+  return found ? found.span : ''
+}
+
+const VIVID_PATTERN = /\b(?:like (?:a|an|carrying|having|shooting|using|my|the)|feels? like|look(?:s|ed)? like|as if|as though|style light|kind of light)\b/i
+// A small story: something happened, once, at a moment the reader can picture.
+const STORY_PATTERN = /\b(?:once|one time|the other day|last (?:week|weekend|month|year|season|saturday|night)|mid (?:shoot|ceremony|reception|session)|halfway through|in the middle of)\b/i
+const SHORT_TIME_PATTERN = /\b(?:a|an|one)\s+(?:second|minute|hour|month|season|year)\b/i
+const INTRODUCTION_PATTERN = /^(?:i shoot|i photograph|i teach|i am an?|i'm an?|i’m an?|i work|i run|i do|as an?)\b/i
+const DENIAL_WORDS = new Set(['nothing', 'nobody', 'none', 'nowhere', 'neither'])
+const STRONG_FEELING = /\b(?:finally|confident|calm|relief|relieved|saved|obsessed|thrilled|proud|fearless|trust|stopped worrying|no stress|stress free|never going back|blown away)\b/i
+const CONTRAST_PATTERN = /\b(?:used to|no longer|no more|not anymore|anymore|any more|since i|ever since|instead of|before this|before i|until i|would have|have not|haven't|haven’t|never again|now i|now my|now the|switched|replaced|for years)\b/i
+
+/**
+ * Grade a quote from 1 to 10 as hook material, from signals that can be computed: a readable length,
+ * a scene or a number, feeling, a turn from the old way, a comparison. Stock praise and flat
+ * statements with no tension score low. Returns the score and the signals behind it.
+ */
+export function quoteQuality(span, { whole = true, implied = false } = {}) {
+  const info = describeSentence(span)
+  const words = wordCount(span)
+  const signals = {}
+  let score = 5
+
+  if (words >= 6 && words <= 14) score += 1
+  else if (words >= 15 && words <= 18) score += 0.3
+  else if (words > 18) score -= 1.5
+  signals.words = words
+
+  const scene = matchLexicon(CONCRETE_LEXICON, info).get('concrete')
+  const things = matchLexicon(THING_LEXICON, info).get('thing')
+  signals.concrete = (scene ? scene.size : 0) + (things ? things.size : 0)
+  score += Math.min(signals.concrete, 2) * 0.6
+  // Nothing to picture: no place, no moment, no piece of gear.
+  if (signals.concrete === 0) score -= 0.8
+
+  signals.number = (NUMBER_WORD_PATTERN.test(span) && UNIT_PATTERN.test(span)) || SHORT_TIME_PATTERN.test(span)
+  if (signals.number) score += 0.6
+
+  signals.story = STORY_PATTERN.test(span)
+  if (signals.story) score += 0.9
+
+  signals.vivid = VIVID_PATTERN.test(span)
+  if (signals.vivid) score += 1
+
+  signals.contrast = CONTRAST_PATTERN.test(span) || matchLexicon(CHANGE_LEXICON, info).has('change')
+  if (signals.contrast) score += 0.9
+
+  const { neg } = sentiment(info)
+  signals.feeling = neg > 0 || STRONG_FEELING.test(span)
+  if (signals.feeling) score += 0.6
+
+  // A testimonial is a person talking. A line with nobody in it reads as a caption, not a customer,
+  // unless it paints a picture.
+  signals.firstPerson = info.rawTokens.some((t) => FIRST_PERSON.has(t))
+  if (signals.firstPerson) score += 0.4
+  else if (!signals.vivid && !PRODUCT_PATTERN.test(span)) score -= 2.2
+  if (PRODUCT_PATTERN.test(span)) score += 0.2
+
+  const negation = info.rawTokens.some((t) => NEGATIONS.has(t) || DENIAL_WORDS.has(t))
+  signals.tension = signals.vivid || signals.contrast || signals.feeling || signals.number || signals.story || negation
+  if (!signals.tension) score -= 1.5
+  // "No assistant" on its own is a fact, not a turn.
+  else if (negation && !(signals.vivid || signals.contrast || signals.feeling || signals.number || signals.story)) score -= 0.5
+
+  // Saying who you are is not a hook.
+  signals.introduction = INTRODUCTION_PATTERN.test(span)
+  if (signals.introduction) score -= 1
+
+  signals.cliche = CLICHE_PATTERN.test(span)
+  if (signals.cliche) score -= 2.5
+
+  if (whole) score += 0.3
+  else score -= 0.4
+  if (implied) score -= 0.4
+  if (/\?\s*$/.test(span)) score -= 1
+
+  return { score: Math.max(1, Math.min(10, Math.round(score * 10) / 10)), signals }
+}
+
+// "Sound familiar?" asks the reader to see themselves in a person, so the quote needs one.
+const SPEAKS_FOR_SELF = /\b(?:i|i'm|i’m|i've|i’ve|my|me|we|our)\b/i
+const TURNS_BETTER = /\b(?:now|since|finally|anymore|any more|no longer|no more|until)\b/i
+
+/** Nothing below this grade is shown as a review hook. */
+export const REVIEW_HOOK_BAR = 7
 
 const KIND_HINTS = {
   testimonial: { format: ['testimonial'], tone: [] },
   pain: { format: ['pain', 'callout'], tone: ['empathetic'] },
   question: { format: ['question'], tone: ['urgent'] },
-  beforeAfter: { format: ['versus', 'vs', 'them', 'us'], tone: ['bold'] },
   claim: { format: ['claim', 'bold'], tone: ['bold'] },
-  customerWords: { format: ['curiosity', 'gap'], tone: ['witty'] },
-  story: { format: ['story', 'opener'], tone: ['empathetic'] },
 }
 
 /**
- * Turn mined themes into hooks. Every hook carries the original quote it came from, word for word.
- * Anything placed inside quotation marks is an exact slice of that quote.
+ * Turn mined reviews into hooks. Quality beats count:
  *
- * Themes that are mostly complaints about the product are skipped unless includeComplaints is set
- * (useful when the file holds reviews of somebody else's product).
+ * 1. Customer words. Every sentence that can stand alone is graded (quoteQuality) and only those at
+ *    or above the bar are used, best first, in quotation marks and word for word. At most two per
+ *    review and three per theme. A struggle with the old way may open with "Sound familiar?",
+ *    at most twice per run.
+ * 2. Theme lines. A line written for a theme is added only when a review backs that exact line
+ *    (same subject, same polarity, every concrete noun present), at most one per theme and two per
+ *    shape. The backing review is shown as support, not as the source.
+ *
+ * A review sentence sits under one hook only, so there are never more hooks than distinct quotes.
+ * Quotes that assert something on the never claim list are not used as headlines. Complaints about
+ * the product are left out unless includeComplaints is set (useful for reviews of someone else's
+ * product).
  */
-export function buildReviewHooks(mined, taxonomy, { perTheme = 3, max = 40, maxThemes = 14, includeComplaints = false, against = [] } = {}) {
+export function buildReviewHooks(mined, taxonomy, { max = 24, perReview = 2, perTheme = 3, bar = REVIEW_HOOK_BAR, includeComplaints = false, against = [] } = {}) {
   const formatFor = {}
   const toneFor = {}
   for (const [kind, hints] of Object.entries(KIND_HINTS)) {
     formatFor[kind] = findEntryByHints(taxonomy.formats, hints.format)
     toneFor[kind] = hints.tone.length ? findEntryByHints(taxonomy.tones, hints.tone) : ''
   }
+  const themes = mined.themes || []
+  const themeById = new Map(themes.map((t) => [t.id, t]))
+  const skippedThemes = includeComplaints ? 0 : themes.filter((t) => t.complaintLed).length
 
-  const usedQuotes = new Set()
-  const draft = (theme, kind, text, quote) => {
-    if (!text || !quote || hasDash(text)) return null
-    return {
-      text,
-      source: 'review',
-      kind,
-      personas: quote.personas || [],
-      angle: theme.angle || '',
-      painPoint: theme.painPoint || '',
-      format: formatFor[kind] || '',
-      tone: toneFor[kind] || '',
-      product: quote.product || '',
-      needsProof: kind === 'testimonial' || kind === 'customerWords' || kind === 'story' || Boolean(theme.needsProof) || /\d/.test(text),
-      score: null,
-      quote: quote.text,
-      theme: theme.label,
-      themeId: theme.id,
-      reviewId: quote.reviewId,
-      rating: quote.rating,
-    }
-  }
+  const isPraise = (s) => !s.complaint && (s.polarity === 'positive' || (s.polarity === 'neutral' && !s.pain))
+  const isStruggle = (s) => s.oldWay || (includeComplaints && s.pain && s.polarity === 'negative')
+  const libraryDeduper = createDeduper()
+  for (const hook of against) libraryDeduper.add(typeof hook === 'string' ? hook : hook.text)
 
-  const allThemes = mined.themes || []
-  const usable = allThemes.filter((t) => includeComplaints || !t.complaintLed)
-  const skippedThemes = allThemes.length - usable.length
-  const themes = usable.slice(0, maxThemes)
-  const groups = []
-
-  themes.forEach((theme, themeIndex) => {
-    const allowed = (q) => includeComplaints || !q.complaint
-    const positives = theme.quotes.filter((q) => q.polarity !== 'negative' && allowed(q))
-    const struggles = (includeComplaints ? theme.painQuotes : theme.struggleQuotes || []).filter(allowed)
-    const fresh = (list) => list.find((q) => !usedQuotes.has(q)) || list[0]
-    const made = []
-    const tryMake = (kind, text, quote) => {
-      if (made.length >= perTheme) return
-      const hook = draft(theme, kind, text, quote)
-      if (!hook) return
-      made.push(hook)
-      usedQuotes.add(quote)
-    }
-
-    // 1. The customer's own words.
-    const praise = positives.find((q) => !usedQuotes.has(q) && bestSpan(q.text)) || positives.find((q) => bestSpan(q.text))
-    if (praise) tryMake('testimonial', `"${bestSpan(praise.text)}"`, praise)
-
-    // 2. Pain call out: a written line for the theme, or the struggle exactly as a customer told it.
-    const struggle = fresh(struggles)
-    const painTemplate = theme.templates.pain?.[0]
-    const struggleSpan = struggle ? bestSpan(struggle.text) : ''
-    if (struggleSpan && (!painTemplate || themeIndex % 2 === 1)) tryMake('pain', `Sound familiar? "${struggleSpan}"`, struggle)
-    else if (painTemplate) tryMake('pain', painTemplate, struggle || fresh(positives))
-
-    // 3. One more shape, rotated per theme so the set is varied.
-    const rotation = ['question', 'beforeAfter', 'claim']
-    for (let step = 0; step < rotation.length && made.length < perTheme; step++) {
-      const kind = rotation[(themeIndex + step) % rotation.length]
-      const template = theme.templates[kind]?.[0]
-      if (!template) continue
-      tryMake(kind, template, kind === 'question' && struggles.length ? fresh(struggles) : fresh(positives))
-    }
-
-    // 4. Themes with no written lines lean on the quotes themselves.
-    const second = positives.find((q) => q !== praise && bestSpan(q.text, 12))
-    if (second) tryMake('story', `One photographer put it this way: "${bestSpan(second.text, 12)}"`, second)
-
-    // Start each theme on a different shape so the first screen is a mix.
-    const shift = made.length ? themeIndex % made.length : 0
-    groups.push([...made.slice(shift), ...made.slice(0, shift)])
+  const draft = (kind, shape, text, sentence, theme, quality) => ({
+    text,
+    source: 'review',
+    kind,
+    shape,
+    quality,
+    personas: sentence.personas || [],
+    angle: theme?.angle || '',
+    painPoint: theme?.painPoint || '',
+    format: formatFor[shape === 'quote' ? 'testimonial' : shape === 'soundFamiliar' ? 'pain' : shape] || '',
+    tone: toneFor[shape === 'quote' ? 'testimonial' : shape === 'soundFamiliar' ? 'pain' : shape] || '',
+    product: sentence.product || '',
+    // Customer words always need the real review behind them before they run.
+    needsProof: kind === 'customerWords' || Boolean(theme?.needsProof) || /\d/.test(text),
+    score: null,
+    quote: sentence.text,
+    theme: theme?.label || '',
+    themeId: theme?.id || '',
+    reviewId: sentence.reviewId,
+    rating: sentence.rating,
   })
 
-  // Emotional phrases that keep coming up, quoted exactly as a customer wrote them.
-  const phraseHooks = []
-  for (const phrase of (mined.phrases || []).filter((p) => p.count >= 2 && p.polarity === 'positive' && p.phrase.includes(' '))) {
-    if (phraseHooks.length >= 3) break
-    for (const theme of themes) {
-      const quote = theme.quotes.find((q) => !q.complaint && q.text.toLowerCase().includes(phrase.phrase))
-      if (!quote) continue
-      const at = quote.text.toLowerCase().indexOf(phrase.phrase)
-      const exact = quote.text.slice(at, at + phrase.phrase.length)
-      if (!exact || hasDash(exact) || /["“”]/.test(exact)) continue
-      const hook = draft(theme, 'customerWords', `Why photographers say "${exact}" about ${quote.product || 'their flash modifier'}`, quote)
-      if (hook) phraseHooks.push(hook)
-      break
+  // 1. Grade every sentence that could be quoted.
+  let belowBar = 0
+  let neverClaimSkipped = 0
+  let duplicatesRemoved = 0
+  const graded = []
+  for (const sentence of mined.candidates || []) {
+    if (sentence.damaged) continue
+    const struggle = isStruggle(sentence)
+    if (!struggle && !isPraise(sentence)) continue
+    const theme = themeById.get(sentence.primaryTheme)
+    if (theme && theme.complaintLed && !includeComplaints && !struggle) continue
+    const found = standaloneSpan(sentence.text, { contextNamesThing: sentence.contextNamesThing })
+    if (!found) continue
+    // "They fell apart in a season" is about the old gear, but with nothing named an ad reader would
+    // take "they" for the product. A leaning "it" is only safe on praise.
+    if (found.implied && (struggle || sentence.polarity === 'negative')) continue
+    if (assertsNeverClaim(found.span)) {
+      neverClaimSkipped += 1
+      continue
+    }
+    const quality = quoteQuality(found.span, found).score
+    if (quality < bar) {
+      belowBar += 1
+      continue
+    }
+    graded.push({ sentence, span: found.span, whole: found.whole, struggle, theme, quality })
+  }
+  graded.sort((a, b) => b.quality - a.quality || a.sentence.reviewId - b.sentence.reviewId)
+
+  // 2. Take the best, with limits per review and per theme so one voice or topic cannot fill the list.
+  // A few places are kept for written lines when the reviews can back any.
+  const backable = themes.filter((t) => !t.catchAll && (includeComplaints || !t.complaintLed) && (t.support || []).length > 0).length
+  const reserved = Math.min(4, backable, Math.floor(max / 4))
+  const usedSentences = new Set()
+  const perReviewCount = new Map()
+  const perThemeCount = new Map()
+  const spanDeduper = createDeduper()
+  const customer = []
+  let familiar = 0
+  for (const item of graded) {
+    if (customer.length >= max - reserved) break
+    const { sentence } = item
+    const themeKey = sentence.primaryTheme
+    if ((perReviewCount.get(sentence.reviewId) || 0) >= perReview) continue
+    if (themeKey && (perThemeCount.get(themeKey) || 0) >= perTheme) continue
+    // The closing period is only added when the span is the end of the sentence, so the words inside
+    // the quotation marks are still an exact slice of the review.
+    const closed = /[.!]$/.test(item.span) ? item.span : `${item.span}.`
+    const quoted = sentence.text.includes(closed) ? `"${closed}"` : `"${item.span}"`
+    // "Sound familiar?" only fits a pure struggle: no turn for the better inside the quote.
+    const asFamiliar = item.struggle && item.whole && familiar < 2 && !TURNS_BETTER.test(item.span) && SPEAKS_FOR_SELF.test(item.span)
+    const exact = asFamiliar ? `Sound familiar? ${quoted}` : quoted
+    if (spanDeduper.find(item.span) || libraryDeduper.find(item.span) || libraryDeduper.find(exact)) {
+      duplicatesRemoved += 1
+      continue
+    }
+    spanDeduper.add(item.span)
+    if (asFamiliar) familiar += 1
+    customer.push(draft('customerWords', asFamiliar ? 'soundFamiliar' : 'quote', exact, sentence, item.theme, item.quality))
+    usedSentences.add(sentence)
+    perReviewCount.set(sentence.reviewId, (perReviewCount.get(sentence.reviewId) || 0) + 1)
+    if (themeKey) perThemeCount.set(themeKey, (perThemeCount.get(themeKey) || 0) + 1)
+  }
+
+  // 3. Written lines, each above a review that backs it.
+  const lineOptions = []
+  for (const theme of themes) {
+    if (theme.catchAll || (theme.complaintLed && !includeComplaints)) continue
+    for (const entry of theme.support || []) {
+      if (assertsNeverClaim(entry.line.text)) continue
+      if (libraryDeduper.find(entry.line.text)) {
+        duplicatesRemoved += 1
+        continue
+      }
+      const fits = (s) => {
+        if (s.damaged) return false
+        if (entry.line.needs === 'struggle') return isStruggle(s)
+        if (entry.line.needs === 'praise') return isPraise(s) && !s.oldWay
+        return !s.complaint || includeComplaints
+      }
+      const backers = entry.quotes.filter(fits)
+      if (backers.length === 0) continue
+      lineOptions.push({ theme, line: entry.line, backers, reviews: new Set(backers.map((s) => s.reviewId)).size })
     }
   }
-  if (phraseHooks.length) groups.splice(Math.min(groups.length, 2), 0, phraseHooks)
-
-  // Interleave themes so the first screen is not all one theme, then dedupe and cap.
-  const interleaved = []
-  for (let round = 0; groups.some((g) => g.length > round); round++) {
-    for (const group of groups) if (group.length > round) interleaved.push(group[round])
+  lineOptions.sort((a, b) => b.reviews - a.reviews || b.backers.length - a.backers.length)
+  const lines = []
+  const perShape = new Map()
+  const themesWithLine = new Set()
+  const maxLines = Math.min(4, Math.max(2, Math.ceil(customer.length / 3)), Math.max(0, max - customer.length))
+  for (const option of lineOptions) {
+    if (lines.length >= maxLines) break
+    if (themesWithLine.has(option.theme.id) || (perShape.get(option.line.kind) || 0) >= 2) continue
+    const sentence = option.backers.find((s) => !usedSentences.has(s) && (perReviewCount.get(s.reviewId) || 0) < perReview)
+    if (!sentence) continue
+    lines.push(draft('themeLine', option.line.kind, option.line.text, sentence, option.theme, null))
+    usedSentences.add(sentence)
+    themesWithLine.add(option.theme.id)
+    perShape.set(option.line.kind, (perShape.get(option.line.kind) || 0) + 1)
+    perReviewCount.set(sentence.reviewId, (perReviewCount.get(sentence.reviewId) || 0) + 1)
   }
-  const { hooks, removed } = dedupeHooks(interleaved, { against })
+
+  // 4. Customer words lead; a written line follows every third quote.
+  const ordered = []
+  let nextLine = 0
+  customer.forEach((hook, i) => {
+    ordered.push(hook)
+    if ((i + 1) % 3 === 0 && nextLine < lines.length) ordered.push(lines[nextLine++])
+  })
+  while (nextLine < lines.length) ordered.push(lines[nextLine++])
+  // Places kept for written lines that found no backing go back to the next best customer words.
+  if (ordered.length < max) {
+    for (const item of graded) {
+      if (ordered.length >= max) break
+      const { sentence } = item
+      if (usedSentences.has(sentence)) continue
+      if ((perReviewCount.get(sentence.reviewId) || 0) >= perReview) continue
+      if (sentence.primaryTheme && (perThemeCount.get(sentence.primaryTheme) || 0) >= perTheme) continue
+      if (spanDeduper.find(item.span) || libraryDeduper.find(item.span)) continue
+      spanDeduper.add(item.span)
+      const closed = /[.!]$/.test(item.span) ? item.span : `${item.span}.`
+      ordered.push(draft('customerWords', 'quote', sentence.text.includes(closed) ? `"${closed}"` : `"${item.span}"`, sentence, item.theme, item.quality))
+      usedSentences.add(sentence)
+      perReviewCount.set(sentence.reviewId, (perReviewCount.get(sentence.reviewId) || 0) + 1)
+      if (sentence.primaryTheme) perThemeCount.set(sentence.primaryTheme, (perThemeCount.get(sentence.primaryTheme) || 0) + 1)
+    }
+  }
+
+  const { hooks, removed } = dedupeHooks(ordered, { against })
+  duplicatesRemoved += removed.filter((r) => r.kind !== 'empty').length
   const capped = hooks.slice(0, max).map((hook, i) => ({ ...hook, id: `review-${i + 1}`, text: capitalize(hook.text) }))
-  return { hooks: capped, duplicatesRemoved: removed.filter((r) => r.kind !== 'empty').length, skippedThemes }
+  return {
+    hooks: capped,
+    duplicatesRemoved,
+    skippedThemes,
+    belowBar,
+    neverClaimSkipped,
+    customerWords: capped.filter((h) => h.kind === 'customerWords').length,
+    themeLines: capped.filter((h) => h.kind === 'themeLine').length,
+  }
 }
 
 /** The quotes sent to Claude for sharpening: the strongest few per theme, numbered. */
 export function quotesForSharpening(mined, { themes = 8, perTheme = 2 } = {}) {
   const out = []
   for (const theme of (mined.themes || []).filter((t) => !t.complaintLed).slice(0, themes)) {
-    for (const quote of theme.quotes.filter((q) => !q.complaint).slice(0, perTheme)) {
+    for (const quote of theme.quotes.filter((q) => !q.complaint && !q.damaged && !assertsNeverClaim(q.text)).slice(0, perTheme)) {
       out.push({ index: out.length, text: quote.text, theme, quote })
     }
   }

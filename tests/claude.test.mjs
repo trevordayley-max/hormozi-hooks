@@ -7,13 +7,20 @@ import {
   buildHookSchema,
   buildSharpenRequest,
   buildSystemPrompt,
+  checkQuotations,
+  claimsCustomerSpeech,
+  describeSharpened,
   extractJson,
   generateHooks,
+  isFallbackRejection,
   pickAnchors,
   requestClaude,
+  serverMessage,
   sharpenWithClaude,
   validateAiHooks,
   validateSharpened,
+  verbatimSlice,
+  waitLimitMs,
 } from '../src/lib/claude.js'
 import { emptyFilters } from '../src/lib/taxonomy.js'
 import { hasDash } from '../src/lib/text.js'
@@ -67,6 +74,21 @@ function mockFetch(...handlers) {
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
 const ok = (payload, extra) => () => json(200, messageBody(payload, extra))
 const apiError = (status, type) => () => json(status, { type: 'error', error: { type, message: `${type} from test` } })
+const apiMessage = (status, type, message) => () => json(status, { type: 'error', error: { type, message } })
+/** A fetch that never answers until its request is aborted, like a hung connection. */
+function hangingFetch() {
+  const calls = []
+  const impl = (url, init = {}) => {
+    calls.push({ url: String(url) })
+    return new Promise((_, reject) => {
+      const abort = () => reject(new DOMException('The operation was aborted.', 'AbortError'))
+      if (init.signal?.aborted) abort()
+      else init.signal?.addEventListener('abort', abort, { once: true })
+    })
+  }
+  impl.calls = calls
+  return impl
+}
 
 /* ───────────── prompts and schema ───────────── */
 
@@ -243,15 +265,141 @@ test('requestClaude sends the right model, headers and body to api.anthropic.com
   assert.equal(call.body.messages.at(-1).role, 'user', 'no assistant prefill')
 })
 
-test('requestClaude retries once without the optional beta when the API answers 400', async () => {
-  const fetchImpl = mockFetch(apiError(400, 'invalid_request_error'), ok({ hooks: [{ a: 1 }] }))
-  const result = await requestClaude({ apiKey: KEY, system: 's', user: 'u', schema: {}, fetchImpl, maxRetries: 0 })
-  assert.deepEqual(result, { hooks: [{ a: 1 }] })
-  assert.equal(fetchImpl.calls.length, 2)
-  assert.ok(fetchImpl.calls[0].headers.get('anthropic-beta'))
-  assert.equal(fetchImpl.calls[1].headers.get('anthropic-beta'), null)
-  assert.ok(!('fallbacks' in fetchImpl.calls[1].body))
-  assert.equal(fetchImpl.calls[1].body.model, 'claude-sonnet-5-5')
+test('requestClaude retries once without the optional beta only when the 400 is about the beta', async () => {
+  const refusals = [
+    'Unexpected value(s) `server-side-fallback-2026-07-01` for the `anthropic-beta` header.',
+    'fallbacks: Extra inputs are not permitted',
+  ]
+  for (const message of refusals) {
+    const fetchImpl = mockFetch(apiMessage(400, 'invalid_request_error', message), ok({ hooks: [{ a: 1 }] }))
+    const result = await requestClaude({ apiKey: KEY, system: 's', user: 'u', schema: {}, fetchImpl, maxRetries: 0 })
+    assert.deepEqual(result, { hooks: [{ a: 1 }] })
+    assert.equal(fetchImpl.calls.length, 2, message)
+    assert.ok(fetchImpl.calls[0].headers.get('anthropic-beta'))
+    assert.equal(fetchImpl.calls[1].headers.get('anthropic-beta'), null)
+    assert.ok(!('fallbacks' in fetchImpl.calls[1].body))
+    assert.equal(fetchImpl.calls[1].body.model, 'claude-sonnet-5-5')
+  }
+})
+
+test('any other 400 is sent once and shows what Anthropic said, in plain words', async () => {
+  const cases = [
+    ['Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.', 'credit', /credit balance on this account is too low \(400\)/],
+    ['prompt is too long: 250000 tokens > 200000 maximum', 'too-large', /too large for Claude \(400\)/],
+    ['The model claude-sonnet-5-5 does not exist or you do not have access to it.', 'model-access', /cannot use the model claude-sonnet-5-5 \(400\)/],
+    ['messages: at least one message is required', 'bad-request', /did not accept the request \(400\)/],
+  ]
+  for (const [message, kind, pattern] of cases) {
+    const fetchImpl = mockFetch(apiMessage(400, 'invalid_request_error', message), ok({ hooks: [] }))
+    await assert.rejects(
+      requestClaude({ apiKey: KEY, system: 's', user: 'u', schema: {}, fetchImpl }),
+      (e) => {
+        assert.equal(e.kind, kind, message)
+        assert.match(e.message, pattern)
+        assert.ok(e.message.includes(`Anthropic said: "${message.replace(/"/g, "'")}"`), `the server's own sentence is shown: ${e.message}`)
+        assert.equal(hasDash(e.message), false)
+        return true
+      },
+    )
+    assert.equal(fetchImpl.calls.length, 1, `${kind}: exactly one request`)
+  }
+})
+
+test('isFallbackRejection and serverMessage read the error body, hide keys and keep it to one line', () => {
+  const body = (message) => ({ error: { type: 'error', error: { type: 'invalid_request_error', message } } })
+  assert.equal(isFallbackRejection(body('Unexpected value for the anthropic-beta header')), true)
+  assert.equal(isFallbackRejection(body('fallbacks is not supported on this account')), true)
+  assert.equal(isFallbackRejection(body('Your credit balance is too low')), false)
+  assert.equal(isFallbackRejection(body('prompt is too long')), false)
+  assert.equal(isFallbackRejection(null), false)
+  const said = serverMessage(body(`Bad\n  key ${KEY} and sk-ant-api03-OTHERKEY000000000000 with an em dash \u2014 here "quoted"`), KEY)
+  assert.ok(!said.includes(KEY) && !said.includes('sk-ant-'), said)
+  assert.ok(!said.includes('\n'))
+  assert.equal(hasDash(said), false)
+  assert.ok(!said.includes('"'))
+  assert.ok(serverMessage(body('x'.repeat(900))).length <= 243)
+  assert.equal(serverMessage({ error: { error: { message: 42 } } }), '')
+  assert.equal(serverMessage(undefined), '')
+})
+
+test('requestClaude makes one attempt: a 429 with a long retry-after is not slept on', async () => {
+  const fetchImpl = mockFetch(
+    () => new Response(JSON.stringify({ type: 'error', error: { type: 'rate_limit_error', message: 'slow down' } }), { status: 429, headers: { 'content-type': 'application/json', 'retry-after': '20' } }),
+    ok({ hooks: [] }),
+  )
+  const started = Date.now()
+  await assert.rejects(requestClaude({ apiKey: KEY, system: 's', user: 'u', schema: {}, fetchImpl }), (e) => e.kind === 'rate-limit')
+  assert.equal(fetchImpl.calls.length, 1)
+  assert.ok(Date.now() - started < 2000, 'no retry sleep')
+})
+
+test('a cancel signal stops a hung request at once and reads as cancelled, not as an error', async () => {
+  const fetchImpl = hangingFetch()
+  const controller = new AbortController()
+  const started = Date.now()
+  const pending = requestClaude({ apiKey: KEY, system: 's', user: 'u', schema: {}, fetchImpl, signal: controller.signal })
+  setTimeout(() => controller.abort(), 40)
+  await assert.rejects(pending, (e) => e instanceof ClaudeError && e.kind === 'cancelled' && /You cancelled/.test(e.message))
+  assert.ok(Date.now() - started < 2000)
+  assert.equal(fetchImpl.calls.length, 1)
+
+  // A signal that is already aborted sends nothing at all.
+  const second = hangingFetch()
+  await assert.rejects(requestClaude({ apiKey: KEY, system: 's', user: 'u', schema: {}, fetchImpl: second, signal: AbortSignal.abort() }), (e) => e.kind === 'cancelled')
+  assert.equal(second.calls.length, 0)
+
+  // Through generateHooks the library fills in and the notice is a plain note.
+  const third = hangingFetch()
+  const again = new AbortController()
+  const run = generateHooks({ ...base(), source: 'ai', apiKey: KEY, fetchImpl: third, signal: again.signal })
+  setTimeout(() => again.abort(), 40)
+  const result = await run
+  assert.equal(result.fellBack, true)
+  assert.equal(result.errorKind, 'cancelled')
+  assert.equal(result.notice.kind, 'info')
+  assert.match(result.notice.text, /^You cancelled the request to Claude\. Showing hooks from the seed library instead\.$/)
+  assert.equal(result.hooks.length, 5)
+})
+
+test('the total wait is capped: a hung request times out once, with no second attempt', async () => {
+  const fetchImpl = hangingFetch()
+  const started = Date.now()
+  await assert.rejects(
+    requestClaude({ apiKey: KEY, system: 's', user: 'u', schema: {}, fetchImpl, timeoutMs: 80 }),
+    (e) => e.kind === 'timeout' && /took too long/.test(e.message),
+  )
+  assert.ok(Date.now() - started < 2000)
+  assert.equal(fetchImpl.calls.length, 1, 'one attempt only')
+  const result = await generateHooks({ ...base(), source: 'ai', apiKey: KEY, fetchImpl: hangingFetch(), timeoutMs: 60 })
+  assert.equal(result.errorKind, 'timeout')
+  assert.match(result.notice.text, /took too long[\s\S]*seed library/)
+  // About a minute by default, a little longer for long lists, never several minutes.
+  assert.equal(waitLimitMs(1), 46_000)
+  assert.equal(waitLimitMs(10), 51_000)
+  assert.equal(waitLimitMs(50), 75_000)
+  assert.equal(waitLimitMs(5000), 75_000)
+})
+
+test('a key that cannot be a key is refused before anything is sent, with a message about the key', async () => {
+  const nbsp = String.fromCodePoint(0x00a0)
+  const bad = [`sk-ant-api03-caf${String.fromCodePoint(0x00e9)}-000000000000000000`, `sk-ant-${String.fromCodePoint(0x2022).repeat(8)}abcd`, `sk-ant-api03-${String.fromCodePoint(0x1f511)}-0000000000000000`]
+  for (const apiKey of bad) {
+    const fetchImpl = mockFetch(ok({ hooks: [] }))
+    await assert.rejects(requestClaude({ apiKey, system: 's', user: 'u', schema: {}, fetchImpl }), (e) => {
+      assert.equal(e.kind, 'bad-key')
+      assert.match(e.message, /API key has characters/)
+      assert.doesNotMatch(e.message, /internet|api\.anthropic\.com/)
+      return true
+    })
+    assert.equal(fetchImpl.calls.length, 0)
+    const result = await generateHooks({ ...base(), source: 'ai', apiKey, fetchImpl })
+    assert.equal(result.errorKind, 'bad-key')
+    assert.doesNotMatch(result.notice.text, /internet connection/)
+  }
+  // Paste damage that can be cleaned is cleaned: smart quotes, a non breaking space, a line break.
+  const fetchImpl = mockFetch(ok({ hooks: [] }))
+  await requestClaude({ apiKey: `${String.fromCodePoint(0x201c)}${KEY}${String.fromCodePoint(0x201d)}${nbsp}\n`, system: 's', user: 'u', schema: {}, fetchImpl })
+  assert.equal(fetchImpl.calls[0].headers.get('authorization')?.replace(/^Bearer /, '') ?? fetchImpl.calls[0].headers.get('x-api-key'), KEY)
 })
 
 test('requestClaude turns every failure into a ClaudeError with a readable message', async () => {
@@ -371,7 +519,7 @@ test('generateHooks falls back to the library with a clear message on every fail
   }
 })
 
-test('generateHooks retries a 429 through the SDK before giving up', async () => {
+test('generateHooks retries a 429 through the SDK only when a caller opts in', async () => {
   const fetchImpl = mockFetch(
     () => new Response(JSON.stringify({ type: 'error', error: { type: 'rate_limit_error', message: 'slow down' } }), { status: 429, headers: { 'content-type': 'application/json', 'retry-after-ms': '1' } }),
     ok({ hooks: IDEAS.slice(0, 5).map((t) => aiHook(t)) }),
@@ -399,7 +547,7 @@ test('the sharpen prompt lists every quote with its index and the verbatim rule'
   assert.deepEqual(schema.properties.hooks.items.required, ['text', 'quoteIndex', 'format', 'tone', 'needsProof'])
 })
 
-test('validateSharpened ties each hook to its quote and never lets a made up quotation through', () => {
+test('validateSharpened ties each hook to its quote and drops a made up quotation', () => {
   const quotes = sharpenQuotes()
   const payload = {
     hooks: [
@@ -410,23 +558,187 @@ test('validateSharpened ties each hook to its quote and never lets a made up quo
       { text: '', quoteIndex: 0, format: 'f-claim', tone: 't-bold', needsProof: false },
     ],
   }
-  const { hooks, dropped, repaired } = validateSharpened(payload, { quotes, taxonomy: fixtureTaxonomy() })
-  assert.equal(hooks.length, 3)
+  const { hooks, dropped, repaired, fabricated } = validateSharpened(payload, { quotes, taxonomy: fixtureTaxonomy() })
+  assert.equal(hooks.length, 2)
   assert.equal(dropped, 2)
-  assert.equal(repaired, 1)
+  assert.equal(fabricated, 1, 'words the customer never wrote are dropped, not kept with the marks removed')
+  assert.equal(repaired, 0)
+  assert.ok(hooks.every((h) => !/changed my whole career/.test(h.text)))
   assert.equal(hooks[0].text, 'Black ceilings? "I used to dread receptions"')
   assert.equal(hooks[0].quote, quotes[0].text)
   assert.equal(hooks[0].needsProof, true, 'a quoted customer line needs the review behind it')
-  assert.equal(hooks[1].text, 'Customers say this changed my whole career', 'quote marks come off words the customer never wrote')
-  assert.equal(hooks[1].quote, quotes[1].text)
-  assert.equal(hooks[2].format, '', 'an unknown format id is blanked, not invented')
-  assert.equal(hooks[2].tone, 't-witty')
+  assert.equal(hooks[1].format, '', 'an unknown format id is blanked, not invented')
+  assert.equal(hooks[1].tone, 't-witty')
   for (const h of hooks) {
     assert.equal(h.source, 'review')
     assert.equal(h.ai, true)
     assert.equal(h.theme, 'Speed on set')
     assert.equal(h.angle, 'a-speed')
   }
+})
+
+const Q = { lsq: String.fromCodePoint(0x2018), rsq: String.fromCodePoint(0x2019), ldq: String.fromCodePoint(0x201c), rdq: String.fromCodePoint(0x201d), lg: String.fromCodePoint(0x00ab), rg: String.fromCodePoint(0x00bb) }
+
+test('made up quotations are caught in every quotation style', () => {
+  const quotes = [
+    { index: 0, text: "I lost one in a dark reception hall and it's still the best light I own.", theme: { id: 't', label: 'Theme', angle: 'a-speed', painPoint: 'pp-setup' }, quote: { reviewId: 7, rating: 5, personas: [], product: '' } },
+  ]
+  const item = (text) => ({ text, quoteIndex: 0, format: 'f-claim', tone: 't-bold', needsProof: false })
+  const fabricated = [
+    "One buyer called it 'the best money I ever spent on light' and meant it.",
+    `A customer told us ${Q.lg}it replaced my softbox forever${Q.rg} last week.`,
+    `One owner wrote ${Q.ldq}it replaced my softbox${Q.rdq} and we believe it.`,
+    `One owner wrote ${Q.lsq}it replaced my softbox${Q.rsq} and we believe it.`,
+    'They said "LOST ONE IN A DARK" room and kept shooting.',
+    'It starts "I lost one and never closes the quote.',
+  ]
+  const result = validateSharpened({ hooks: fabricated.map(item) }, { quotes, taxonomy: fixtureTaxonomy() })
+  assert.deepEqual(result.hooks.map((h) => h.text), [])
+  assert.equal(result.fabricated, fabricated.length)
+
+  // Customer speech with no quotation at all: nothing verbatim backs it, so it goes too.
+  const claimed = validateSharpened({ hooks: [item('Photographers say this thing saved my entire wedding season about it.')] }, { quotes, taxonomy: fixtureTaxonomy() })
+  assert.equal(claimed.hooks.length, 0)
+  assert.equal(claimed.unquoted, 1)
+
+  // Real slices pass in every style, and an apostrophe inside a word is not a quotation mark.
+  const real = [
+    'Lost in the dark? "I lost one in a dark reception hall"',
+    `One owner wrote ${Q.lsq}still the best light I own${Q.rsq} after losing one.`,
+    `A buyer said ${Q.lg}it${Q.rsq}s still the best light I own${Q.rg} in a review.`,
+    "Don't fear the dark hall. It's still your best light.",
+  ]
+  const kept = validateSharpened({ hooks: real.map(item) }, { quotes, taxonomy: fixtureTaxonomy() })
+  assert.equal(kept.hooks.length, 4, JSON.stringify(kept))
+  assert.equal(kept.fabricated, 0)
+  assert.ok(kept.hooks[2].text.includes("it's still the best light I own"), 'the quotation is put back to the review\'s own characters')
+  assert.equal(kept.repaired, 1)
+  assert.equal(kept.hooks[3].needsProof, false)
+  assert.equal(kept.hooks[0].needsProof, true)
+})
+
+test('checkQuotations, verbatimSlice and claimsCustomerSpeech hold the line on their own', () => {
+  const review = 'It snaps on in a second and never falls off. Best $50 I spent.'
+  assert.equal(verbatimSlice(review, 'snaps on in a second'), 'snaps on in a second')
+  assert.equal(verbatimSlice(review, 'snaps  on in\ta second'), 'snaps on in a second')
+  assert.equal(verbatimSlice(review, 'Snaps on in a second'), '', 'case must match')
+  assert.equal(verbatimSlice(review, 'snaps on in a sec'), '', 'whole words only')
+  assert.equal(verbatimSlice(review, 'snaps on in two seconds'), '')
+  assert.equal(verbatimSlice(review, ''), '')
+  assert.equal(verbatimSlice(review, '$50 I spent'), '$50 I spent', 'regex characters in the span are literal')
+  const moved = checkQuotations('"It snaps on in a second." Enough said.', [review])
+  assert.equal(moved.ok, true)
+  assert.equal(moved.quoted, 1)
+  assert.equal(moved.text, '"It snaps on in a second". Enough said.')
+  assert.equal(moved.repaired, true)
+  assert.equal(checkQuotations('"It snaps on" and "it flies off"', [review]).ok, false, 'one bad quotation spoils the hook')
+  assert.equal(checkQuotations('No quotation here', [review]).quoted, 0)
+  for (const line of ['Customers say it changed everything', 'One buyer called it magic', 'In their own words, pure relief', 'A real customer review in six words', 'According to our customers, yes']) {
+    assert.equal(claimsCustomerSpeech(line), true, line)
+  }
+  for (const line of ['Say goodbye to velcro', 'Call time is in ten minutes', 'They will never see the flash', 'Stop taping gels to your flash']) {
+    assert.equal(claimsCustomerSpeech(line), false, line)
+  }
+})
+
+test('the sharpen summary counts what was added, left out and corrected, and why', async () => {
+  const quotes = sharpenQuotes()
+  const payload = {
+    hooks: [
+      { text: 'Black ceilings used to mean dread', quoteIndex: 0, format: 'f-claim', tone: 't-bold', needsProof: false },
+      { text: 'Customers say "these words were never written by anyone"', quoteIndex: 1, format: 'f-claim', tone: 't-bold', needsProof: false },
+      { text: 'Buyers say it is magic on a flash', quoteIndex: 1, format: 'f-claim', tone: 't-bold', needsProof: false },
+      { text: 'Guaranteed unbreakable in any reception hall', quoteIndex: 0, format: 'f-claim', tone: 't-bold', needsProof: false },
+      { text: 'Reception dread? "I used to dread receptions."', quoteIndex: 0, format: 'f-question', tone: 't-bold', needsProof: false },
+      { text: 'Points at nothing', quoteIndex: 9, format: 'f-claim', tone: 't-bold', needsProof: false },
+    ],
+  }
+  const fetchImpl = mockFetch(ok(payload))
+  const result = await sharpenWithClaude({ apiKey: KEY, taxonomy: fixtureTaxonomy(), quotes, fetchImpl })
+  assert.equal(result.hooks.length, 2)
+  assert.equal(result.fabricated, 1)
+  assert.equal(result.unquoted, 1)
+  assert.equal(result.banned, 1)
+  assert.equal(result.dropped, 1)
+  assert.equal(result.repaired, 1)
+  assert.match(result.summary, /^Claude added 2 sharpened hooks\. 4 more were left out: 1 put words in quotation marks that are not in the review, 1 said what customers say without quoting their exact words, 1 made a claim MagMod cannot support \(indestructible or unbreakable\), 1 had no matching quote or the wrong length\. 1 had a quotation corrected to match the review word for word\./)
+  assert.equal(hasDash(result.summary), false)
+  assert.equal(describeSharpened({ hooks: [{}], fabricated: 0, unquoted: 0, banned: 0, dropped: 0, repaired: 0, duplicatesRemoved: 0 }), 'Claude added 1 sharpened hook. Each one still shows the quote it came from.')
+
+  // Nothing survives: the error says why.
+  const none = mockFetch(ok({ hooks: [payload.hooks[1]] }))
+  await assert.rejects(sharpenWithClaude({ apiKey: KEY, taxonomy: fixtureTaxonomy(), quotes, fetchImpl: none }), (e) => e.kind === 'empty' && /1 was left out: 1 put words in quotation marks that are not in the review/.test(e.message))
+
+  // Cancel works for Sharpen too.
+  const controller = new AbortController()
+  const pending = sharpenWithClaude({ apiKey: KEY, taxonomy: fixtureTaxonomy(), quotes, fetchImpl: hangingFetch(), signal: controller.signal })
+  setTimeout(() => controller.abort(), 30)
+  await assert.rejects(pending, (e) => e.kind === 'cancelled')
+})
+
+/* ───────────── never claims, near matches and repeats in generated hooks ───────────── */
+
+test('AI hooks that make a never claim are removed, counted and explained', async () => {
+  const taxonomy = fixtureTaxonomy()
+  const payload = { hooks: [aiHook('Fits every flash ever made, guaranteed unbreakable'), aiHook('Lifetime warranty on every magnet we sell'), aiHook(IDEAS[0]), aiHook('Fits most speedlights without a single strap')] }
+  const checked = validateAiHooks(payload, { taxonomy, filters: emptyFilters() })
+  assert.deepEqual(checked.hooks.map((h) => h.text), [IDEAS[0], 'Fits most speedlights without a single strap'])
+  assert.equal(checked.banned, 2)
+  assert.equal(checked.dropped, 0)
+  assert.match(checked.bannedClaims, /fits every flash/)
+  assert.match(checked.bannedClaims, /unbreakable/)
+  assert.match(checked.bannedClaims, /lifetime warranty/)
+
+  const result = await generateHooks({ ...base(), count: 4, source: 'ai', apiKey: KEY, fetchImpl: mockFetch(ok(payload)) })
+  assert.equal(result.usedSource, 'ai')
+  assert.equal(result.banned, 2)
+  assert.ok(result.hooks.every((h) => !/unbreakable|warranty/i.test(h.text)))
+  assert.match(result.notice.text, /2 ideas were removed for making a claim MagMod cannot support \(fits every flash, indestructible or unbreakable and lifetime warranty\)\./)
+
+  // Only never claims came back: the fallback says so.
+  const only = await generateHooks({ ...base(), source: 'ai', apiKey: KEY, fetchImpl: mockFetch(ok({ hooks: [payload.hooks[0]] })) })
+  assert.equal(only.fellBack, true)
+  assert.match(only.notice.text, /1 idea made a claim MagMod cannot support \(fits every flash and indestructible or unbreakable\)\. Showing hooks from the seed library instead\.$/)
+})
+
+test('AI hooks tagged outside the selected filters are marked as near matches, like library hooks', async () => {
+  const taxonomy = fixtureTaxonomy()
+  const filters = { ...emptyFilters(), personas: ['p-wedding'], tones: ['t-bold'] }
+  const payload = {
+    hooks: [
+      aiHook(IDEAS[0], { personas: ['p-sports'], tone: 't-witty' }),
+      aiHook(IDEAS[1]),
+      aiHook(IDEAS[2], { tone: 't-empathetic' }),
+      aiHook(IDEAS[3], { personas: ['p-sports', 'p-wedding'] }),
+    ],
+  }
+  const checked = validateAiHooks(payload, { taxonomy, filters })
+  assert.equal(checked.offFilter, 2)
+  assert.deepEqual(checked.hooks.map((h) => h.text), [IDEAS[1], IDEAS[3], IDEAS[0], IDEAS[2]], 'exact matches come first')
+  assert.equal(checked.hooks[0].nearMatch, undefined)
+  assert.equal(checked.hooks[1].nearMatch, undefined, 'one matching persona is enough')
+  assert.deepEqual(checked.hooks[2].nearMatch, { relaxed: ['personas', 'tones'] })
+  assert.deepEqual(checked.hooks[3].nearMatch, { relaxed: ['tones'] })
+
+  const result = await generateHooks({ ...base(), filters, count: 4, source: 'ai', apiKey: KEY, fetchImpl: mockFetch(ok(payload)) })
+  assert.equal(result.aiNear, 2)
+  assert.equal(result.exactUsed, 2)
+  assert.equal(result.hooks.filter((h) => h.nearMatch).length, 2)
+  assert.match(result.notice.text, /2 hooks are tagged outside your filters and marked as near matches\./)
+  // A filter id that is not in the taxonomy is ignored, exactly as it is for library hooks.
+  const stale = validateAiHooks({ hooks: [aiHook(IDEAS[0])] }, { taxonomy, filters: { ...emptyFilters(), tones: ['gone'] } })
+  assert.equal(stale.offFilter, 0)
+})
+
+test('when every AI hook is a repeat, the notice says so', async () => {
+  const library = fixtureHooks()
+  const payload = { hooks: [aiHook(library[0].text), aiHook(`${library[1].text}!`), aiHook(IDEAS[0])] }
+  const result = await generateHooks({ ...base(), hooks: library, source: 'ai', apiKey: KEY, fetchImpl: mockFetch(ok(payload)), existing: [{ text: IDEAS[0] }] })
+  assert.equal(result.fellBack, true)
+  assert.equal(result.errorKind, 'repeats')
+  assert.match(result.notice.text, /only sent back hooks that are already on screen or in the seed library/)
+  assert.doesNotMatch(result.notice.text, /did not return any usable hooks/)
+  assert.equal(result.hooks.length, 5)
 })
 
 test('sharpenWithClaude returns AI review hooks and throws readable errors', async () => {

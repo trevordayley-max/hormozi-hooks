@@ -3,7 +3,7 @@ import { useApp } from '../context.js'
 import HookList from './HookList.jsx'
 
 export default function FavoritesTab() {
-  const { favorites, clearFavorites, goTo } = useApp()
+  const { favorites, favoritesSkipped, storagePersistent, clearFavorites, goTo } = useApp()
   const [confirming, setConfirming] = useState(false)
 
   return (
@@ -11,8 +11,17 @@ export default function FavoritesTab() {
       <header className="page-head">
         <p className="eyebrow">Your shortlist</p>
         <h1 className="page-title">Favorites</h1>
-        <p className="page-lede">Saved on this device only. Library, AI and review sourced hooks all land here.</p>
+        <p className="page-lede" data-testid="favorites-lede">
+          {storagePersistent
+            ? 'Saved on this device only. Library, AI and review sourced hooks all land here.'
+            : "This browser's storage is blocked or full, so changes to favorites will not be saved. Anything you add or remove now is gone when you reload or close the tab. Export to CSV to keep it."}
+        </p>
       </header>
+      {favoritesSkipped > 0 && (
+        <p className="notice notice-info" data-testid="favorites-skipped" role="status">
+          {favoritesSkipped} saved {favoritesSkipped === 1 ? 'entry was' : 'entries were'} damaged and could not be shown. The rest of your favorites are below.
+        </p>
+      )}
 
       <HookList
         hooks={favorites}
