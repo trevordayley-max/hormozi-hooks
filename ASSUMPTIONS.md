@@ -48,3 +48,16 @@ Every call made without sign off during the autonomous build of MagMod Hook Lab.
 27. Proof flags are stricter than the Strategist's rule. Because the research is search sourced, every Stat hook, every Testimonial hook and every hook that states a price carries `needsProof`, even when the number matches a product fact in the research.
 28. Hook ids (`h0001` style) follow the candidate slot they were written for, so ids have gaps where a line was killed and never replaced.
 29. A usage limit interrupted the Engineer and Critic B mid run. Both were resumed from their saved state. No work was redone from scratch.
+30. Round two used the strict minimum of all critics. Any line a critic scored under 7 went back, including control lines the first critic had already passed. Round three was the last attempt at those slots. A slot that failed three times was dropped for good instead of being waved through.
+31. "Under 12 words where possible" was first read as 12 or fewer, and the writers wrote to the limit: 229 of 384 lines landed on exactly 12. That misses the point of the brief, so two editors ran a tightening pass with a never worse rule. Each tightened line was graded blind against its original by a critic, and it replaced the original only if it scored at least as well. Lines that only work at 12 or more words stayed as they were.
+32. A hook's stored score is the lowest score any critic gave the final text, so the numbers lean harsh on purpose.
+
+## Engineering choices
+
+33. Vite was upgraded from 5 to 8 to clear advisories in the old dev server. `npm audit` reported 0 vulnerabilities at build time.
+34. The Claude call goes through the official `@anthropic-ai/sdk`, loaded on demand, with browser use switched on and the base URL pinned to `api.anthropic.com`. SDK 1.x sends the key as an `Authorization: Bearer` header. That is expected.
+35. Server side refusal fallback is on for AI generation (`fallbacks: "default"`). If the model declines a request, the API can route it to a fallback model, and if anything still fails the app drops to the offline library. Remove that one option in `src/lib/claude.js` if you do not want it.
+36. Favorites are keyed by normalized hook text, not id, so a favorite survives a library rebuild and a seed line and an identical AI line count as one favorite.
+37. Review uploads are capped at 25 MB and accept CSV, TSV, TXT and XLSX. Legacy `.xls` is rejected with a message telling you to resave.
+38. Review mining returns at most 40 hooks per run. Complaint themes are mined and shown, but they only become hooks when you tick the box, because a complaint quoted in an ad needs a human decision.
+39. End to end tests use the Playwright that ships with the build environment. It is not a project dependency, so `npm run test:e2e` needs Playwright and Chromium available on the machine. Unit tests and the library validator need nothing extra.
