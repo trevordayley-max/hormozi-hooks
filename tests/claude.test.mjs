@@ -208,7 +208,10 @@ test('requestClaude sends the right model, headers and body to api.anthropic.com
   assert.equal(url.origin, 'https://api.anthropic.com')
   assert.equal(url.pathname, '/v1/messages')
   assert.equal(call.method.toUpperCase(), 'POST')
-  assert.equal(call.headers.get('x-api-key'), KEY)
+  // SDK 1.x sends the key as "Authorization: Bearer"; older versions used "x-api-key". Either way
+  // the trimmed key must be sent exactly once, in an auth header.
+  const sentKeys = [call.headers.get('x-api-key'), call.headers.get('authorization')?.replace(/^Bearer /, '')].filter(Boolean)
+  assert.deepEqual(sentKeys, [KEY])
   assert.ok(call.headers.get('anthropic-version'))
   assert.equal(call.headers.get('anthropic-dangerous-direct-browser-access'), 'true')
   assert.match(call.headers.get('content-type'), /application\/json/)
