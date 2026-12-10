@@ -34,3 +34,10 @@ Every call made without sign off during the autonomous build of MagMod Hook Lab.
 19. The team ran as subagents: Researcher, Strategist, Copywriters (split by persona group to keep quality up), Engineer, and a QA Critic that had no part in writing the hooks or the code it graded.
 20. QA bar: every seed hook must score 7 or higher on scroll stopping power from the Critic. Anything lower was killed or sent back for a rewrite.
 21. Writing style across docs, UI and hooks follows the owner's preference: no em dashes, no en dashes, hyphens only where a compound really needs one.
+
+## Research limits
+
+22. The build environment's network policy blocked every direct page fetch (magnetmod.com, slrlounge.com and others), and the owner was not available to approve wider access. The Researcher worked from web search results and excerpts only. Nothing in `research/customers.md` is a page verified verbatim quote. Phrases are tagged as search excerpts or paraphrases and are used as language inspiration, never printed as customer quotes.
+23. Product facts and prices in the research are search sourced as of 2026-12-10. Confirm on the live product page before any of them appears in an ad.
+24. Claims the team was told never to make: lifetime warranty, indestructible, fits every flash, safe for newborns, affordable. The research shows a 1 year limited warranty with a 30 day guarantee, real fit complaints on some round head flashes, and price as the top objection.
+25. Reddit and YouTube did not surface in search, so those communities are under represented. Rerunning the research with those hosts allowed would sharpen the language bank.
