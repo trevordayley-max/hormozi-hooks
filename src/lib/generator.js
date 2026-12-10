@@ -118,6 +118,22 @@ export function generateOffline({ hooks, filters, count, rng = Math.random, avoi
 }
 
 /** Human label for a near match, for example "tone" or "format and tone". */
+/** One string per filter selection, the same whatever order the chips were pressed in. */
+export function filtersKey(filters) {
+  return DIMENSIONS.map((dim) => [...(filters?.[dim.key] || [])].map(String).sort().join(',')).join('|')
+}
+
+/** True when the hooks on screen were drawn with other filters than the ones selected now. */
+export function resultsAreStale(drawnWith, filters) {
+  return typeof drawnWith === 'string' && drawnWith !== filtersKey(filters)
+}
+
+/** What a screen reader says for the quantity slider: "1 hook", "12 hooks". */
+export function quantityText(count) {
+  const n = clampCount(count)
+  return `${n} ${n === 1 ? 'hook' : 'hooks'}`
+}
+
 export function describeRelaxed(relaxedKeys) {
   const names = DIMENSIONS.filter((d) => relaxedKeys.includes(d.key)).map((d) => d.label.toLowerCase())
   if (names.length <= 1) return names[0] || ''

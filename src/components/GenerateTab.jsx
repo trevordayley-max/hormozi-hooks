@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../context.js'
-import { DIMENSIONS, countActive, emptyFilters } from '../lib/taxonomy.js'
-import { clampCount, countMatches, sortHooks } from '../lib/generator.js'
+import { countActive, emptyFilters } from '../lib/taxonomy.js'
+import { clampCount, countMatches, filtersKey, quantityText, resultsAreStale, sortHooks } from '../lib/generator.js'
 import { generateHooks, waitLimitMs, CLAUDE_MODEL } from '../lib/claude.js'
 import { hookKey } from '../lib/dedupe.js'
 import FilterPanel from './FilterPanel.jsx'
@@ -10,9 +10,6 @@ import AiWait, { useElapsed } from './AiWait.jsx'
 import { IconRefresh, IconSpark } from './icons.jsx'
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
-
-/** One string per filter selection, the same whatever order the chips were pressed in. */
-const filtersKey = (filters) => DIMENSIONS.map((dim) => [...(filters?.[dim.key] || [])].sort().join(',')).join('|')
 
 export default function GenerateTab() {
   const { taxonomy, library, apiKey, announce, goTo } = useApp()
@@ -45,7 +42,7 @@ export default function GenerateTab() {
   const shown = useMemo(() => sortHooks(results, sort), [results, sort])
   const waitingOnClaude = loading && pending?.source === 'ai'
   const elapsed = useElapsed(waitingOnClaude)
-  const stale = !loading && results.length > 0 && drawnWith !== null && drawnWith !== filtersKey(filters)
+  const stale = !loading && results.length > 0 && resultsAreStale(drawnWith, filters)
 
   const run = async () => {
     if (loading || library.length === 0) return
@@ -136,7 +133,7 @@ export default function GenerateTab() {
                 max="50"
                 step="1"
                 value={count}
-                aria-valuetext={plural(count, 'hook')}
+                aria-valuetext={quantityText(count)}
                 style={{ '--fill': `${((count - 1) / 49) * 100}%` }}
                 onChange={(event) => setCount(clampCount(event.target.value))}
               />

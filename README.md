@@ -12,13 +12,13 @@ Everything runs in the browser. There is no backend and no account.
 
 ## One command setup
 
-You need Node 20 or newer.
+You need Node 20.19 or newer in the 20 line, or Node 22.12 or newer (`^20.19.0 || >=22.12.0`, the range Vite 8 supports). `npm start` checks this first and stops with a plain message if your Node is older.
 
 ```bash
 npm start
 ```
 
-On a fresh clone this installs dependencies, starts the dev server and prints the address (http://localhost:5173 by default). To use another port: `npm start -- --port 4000`.
+On a fresh clone this installs dependencies with `npm ci`, so you get exactly the versions in `package-lock.json` (plain `npm install` is used only when there is no lockfile). It then starts the dev server and prints the address (http://localhost:5173 by default). To use another port: `npm start -- --port 4000`.
 
 Other scripts:
 
@@ -31,7 +31,7 @@ Other scripts:
 | `npm run test:unit` | Unit tests only |
 | `npm run validate` | Seed library check only (add `-- --strict` to fail on warnings) |
 | `npm run test:e2e` | Build, serve and drive the whole app in a real browser |
-| `npm run samples` | Rebuild the sample and fixture XLSX files from their CSV twins |
+| `npm run samples` | Rebuild the sample and fixture XLSX files from their CSV twins. The output is the same bytes on every run, and a file that did not change is not rewritten |
 
 ## Features tour
 
@@ -43,6 +43,7 @@ Other scripts:
 - If fewer hooks match than you asked for, the rest are filled with **near matches**: hooks that miss one filter (tone is given up first, persona last), then two, and so on. Each one carries a Near match badge that names the filter it misses.
 - **Regenerate** draws again and puts whatever is on screen at the back of the queue, so you get fresh lines while the pool lasts.
 - Results can be sorted as drawn, by score or A to Z.
+- If you change a filter after a draw, a note above the results says they were drawn with the old filters and offers a **Regenerate** button.
 - A small **Needs proof** badge marks lines with a claim, a number or a customer quote that must be checked against a real source. Hover or focus it for the explanation.
 
 ### AI mode
@@ -60,6 +61,9 @@ Upload reviews, check the detected columns, read the themes and get review sourc
 ### Favorites, copy and export
 
 - The star on any hook saves it to **Favorites** (localStorage on this device). The tab shows a count.
+- If the browser cannot save (storage is full, or blocked as in some private windows), a notice stays at the top of the page, each new favorite says it is kept for this tab only, and Settings stops saying the key is stored on this device.
+- Favorites are shared between open tabs: a change in one tab shows up in the others, and two tabs never overwrite each other.
+- Saved favorites are checked field by field when they are read. A damaged entry is skipped and counted on the Favorites tab instead of breaking the page.
 - Every hook has a copy button. Every list has **Copy all**.
 - **Export CSV** works on the current results, the library view, favorites and review hooks. Columns: hook, source, persona, angle, pain point, format, tone, product, score, needs proof, original quote, theme.
 - The CSV is written with proper quoting, CRLF line ends and a UTF-8 byte order mark so Excel opens it cleanly. Cells that start with `=`, `+`, `-` or `@` are prefixed with a single quote so a spreadsheet never runs them as formulas.
@@ -68,13 +72,17 @@ Upload reviews, check the detected columns, read the themes and get review sourc
 ## AI mode and your API key
 
 - Paste an Anthropic API key in **Settings**. The key is stored only in localStorage on this device, masked in the UI, and is only ever sent to api.anthropic.com. **Remove key** deletes it.
+- The key is checked when you paste it, when you save it and again before every request. Spaces, line breaks, invisible characters and quotation marks around it are removed. A key with any character outside printable ASCII is refused with a message about the key, and is never sent.
 - The app uses the official `@anthropic-ai/sdk` package straight from the browser, with the model `claude-sonnet-5-5`. Requests are billed to your key.
 - The prompt contains: a short brand digest (`src/lib/brandContext.js`), the writing rules (hooks not ads, under 12 words where possible, no generic fluff, no invented statistics or fake named testimonials, no em dashes), a never claim list taken from the research (no lifetime warranty, no "fits every flash", no newborn safety claims, no "cheap", no "no light loss" and so on), the filters you selected with their labels and descriptions, the full tag vocabulary, and 8 to 12 seed hooks as style anchors.
-- Claude must answer in strict JSON (structured outputs with a JSON schema). Every hook is then checked: unknown taxonomy ids are repaired from your selected filters when possible, otherwise the hook is dropped. Dashes are stripped. Anything with a number is marked Needs proof. AI hooks are deduped against the library and the current results and carry an **AI** badge.
-- If Claude returns fewer usable hooks than you asked for, library hooks top up the set and the app says so.
-- **If anything goes wrong the app says what happened and falls back to the seed library**: no key, a rejected key (401), no permission (403), rate limit (429), no network, a timeout, an unreadable answer, a truncated answer or a refusal.
-- Requests opt in to Anthropic's server side refusal fallback beta (`server-side-fallback-2026-07-01`), which lets Anthropic answer a declined request with a fallback model. If the API rejects that beta with a 400, the same request is sent once more without it.
-- **Sharpen with Claude** on the Reviews tab sends the top quotes per theme (not the whole file) and asks for hooks tied to a quote by index. Anything Claude puts inside quotation marks that is not word for word in the review loses its quotation marks.
+- Claude must answer in strict JSON (structured outputs with a JSON schema). Every hook is then checked: unknown taxonomy ids are repaired from your selected filters when possible, otherwise the hook is dropped. Em dashes, en dashes and double hyphens are replaced: a comma for a break in a sentence, "to" for a number range and a plain hyphen inside a compound. Two words are never glued together. Anything with a number is marked Needs proof. AI hooks are deduped against the library and the current results and carry an **AI** badge.
+- The never claim list is also enforced in code (`src/lib/claims.js`). A hook that makes one of those claims, such as "Fits every flash ever made, guaranteed unbreakable", is dropped, and the notice says how many were removed and which claims they made.
+- An AI hook whose tags fall outside the filters you selected is kept only as a near match, with the same Near match badge library hooks get. It is never shown as an exact match.
+- If Claude returns fewer usable hooks than you asked for, library hooks top up the set and the app says so. If every hook Claude sent was a repeat of something on screen or in the library, the app says that too.
+- Each request is sent once. There are no automatic retries. While it runs the app shows the seconds waited, the point where it will give up, and a **Cancel** button. The wait limit grows with the number of hooks, from 46 seconds for one hook to 75 seconds for fifty, and is 60 seconds for Sharpen. Cancelling or timing out leaves you with library hooks (or, for Sharpen, the hooks you already had).
+- **If anything goes wrong the app says what happened and falls back to the seed library**: no key, a damaged key, a rejected key (401), no permission (403), a request Anthropic did not accept (400, shown with the message Anthropic sent), rate limit (429), no network, a timeout, an unreadable answer, a truncated answer or a refusal.
+- Requests opt in to Anthropic's server side refusal fallback beta (`server-side-fallback-2026-07-01`), which lets Anthropic answer a declined request with a fallback model. If the API answers 400 and its message is about that beta or about fallbacks, the same request is sent once more without it. Any other 400 is not retried.
+- **Sharpen with Claude** on the Reviews tab sends the top quotes per theme (not the whole file) and asks for hooks tied to a quote by index. A sharpened hook that puts words in quotation marks (straight, curly, single or guillemets) that are not word for word in its review is dropped, and so is one that says a customer said something without quoting the review. The notice gives the counts: how many hooks were added and how many were left out, and why.
 
 The app is fully usable with no key and no network. The automated tests never call the real API. They use a mocked `fetch` (unit tests) and intercepted requests (browser tests).
 
@@ -175,7 +183,7 @@ It checks the schema and every taxonomy id, unique ids, duplicate and near dupli
 npm test
 ```
 
-Runs the unit tests with the Node test runner (`tests/*.test.mjs`) and then the seed library check. Covered: CSV parsing and writing, column detection including an odd header fixture, sentence scoring, theme linking, mining, review hook building with the word for word assertion, the 7 out of 10 bar, grounding of written lines, the never claim guard, complaint handling, messy uploads (header rows, encodings, binary files, damaged quotes, title rows, multi sheet workbooks; fixtures in `tests/fixtures/qa/`), dedupe, filtering and near match relaxation, prompt and schema building, validation and repair of Claude responses, every fallback path with a mocked `fetch`, CSV export escaping, storage and the library validator itself.
+Runs the unit tests with the Node test runner (`tests/*.test.mjs`) and then the seed library check. Covered: CSV parsing and writing, column detection including an odd header fixture, sentence scoring, theme linking, mining, review hook building with the word for word assertion, the 7 out of 10 bar, grounding of written lines, the never claim guard, complaint handling, messy uploads (header rows, encodings, binary files, damaged quotes, title rows, multi sheet workbooks; fixtures in `tests/fixtures/qa/`), dedupe, filtering and near match relaxation, prompt and schema building, validation and repair of Claude responses, every fallback path with a mocked `fetch`, cancel and the wait limit, the single attempt rule, API key checks, the never claim check on AI hooks, AI near matches, quotation checks for Sharpen, dash cleanup, CSV export escaping, storage that is full or blocked, favorites (unique ids, strict reading, merging between tabs), the clipboard fallback, keyboard helpers, the Node version check, the lockfile, the pinned dates in the XLSX files and the library validator itself.
 
 ```bash
 npm run test:e2e
@@ -183,11 +191,7 @@ npm run test:e2e
 
 Builds the app, serves it with `vite preview` on a free port and drives every feature in Chromium at 1280 px and at 375 px: generate with filters, the slider, near matches, regenerate, sorting, favorites across a reload, copy (read back from the clipboard), CSV downloads (parsed and compared with the screen), the library, the sample CSV and XLSX, the odd header fixtures through the file picker and through drag and drop, bad files, a 6,000 row file, the API key life cycle, the AI path with a canned response (asserting the model, headers and prompt), a 401 and a network failure with fallback, Sharpen with Claude, keyboard use, tap target sizes, horizontal overflow and console errors. Screenshots are saved to `e2e-artifacts/` (or `E2E_SCREENSHOT_DIR`).
 
-The browser test needs Playwright with Chromium. It is not a dependency of this project. If it is not already available to Node on your machine:
-
-```bash
-npm i -D playwright && npx playwright install chromium
-```
+The browser test needs Playwright with Chromium, available to Node on your machine. Playwright is not a dependency of this project and `npm start` does not install it. Install it the way the Playwright documentation describes for your system. If Node cannot find it, the test stops at once with a message that says so.
 
 ## Project structure
 
@@ -197,14 +201,16 @@ public/assets/             MagMod design system: colors_and_type.css, Gotham Pro
 public/samples/            Synthetic sample reviews (CSV and XLSX)
 research/                  Customer research notes (not used at runtime)
 scripts/start.mjs          One command start
+scripts/node-version.mjs   The supported Node range and the install command, used by start
 scripts/validate-hooks.mjs Seed library check
 scripts/e2e.cjs            Browser test
 scripts/make-sample-xlsx.mjs  Rebuilds the XLSX samples from the CSV files
-src/main.jsx, src/App.jsx  App shell: tabs, favorites, API key, announcements
+scripts/zip-dates.mjs      Pins the dates inside an XLSX so rebuilds give the same bytes
+src/main.jsx, src/App.jsx  App shell: tabs, favorites, API key, announcements, error recovery screen
 src/styles.css             Layout and components on top of the design tokens
 src/context.js             Shared app context
 src/components/            GenerateTab, LibraryTab, ReviewsTab, FavoritesTab, SettingsTab,
-                           FilterPanel, HookList, HookCard, icons
+                           FilterPanel, HookList, HookCard, AiWait, icons
 src/data/                  taxonomy.json, hooks.json and index.js (the only loader)
 src/lib/text.js            Normalising, tokenising, dash checks
 src/lib/taxonomy.js        Filter dimensions and matching
@@ -219,7 +225,9 @@ src/lib/reviews.js         Column detection, mining, themes, grading, review hoo
 src/lib/claims.js          The never claim patterns, shared by review mining and AI checks
 src/lib/reviewLexicon.js   Word lists and written lines for review mining
 src/lib/exportHooks.js     CSV export
-src/lib/storage.js         localStorage wrapper, key masking
+src/lib/storage.js         localStorage wrapper, storage status, key checks and masking
+src/lib/favorites.js       Favorite ids, strict reading of saved favorites, merging between tabs
+src/lib/roving.js          Arrow key and focus helpers
 src/lib/clipboard.js       Copy helper
 tests/                     Unit tests and fixtures
 ```
@@ -227,6 +235,9 @@ tests/                     Unit tests and fixtures
 ## Notes and limits
 
 - Favorites and the API key live in this browser's localStorage. Clearing site data removes them. Anyone who can use this browser profile can use a saved key.
+- If a tab hits an error it cannot recover from, that tab shows a recovery screen in place of a blank page, with **Reload the app**, **Try again without reloading** and **Clear saved favorites**. The other tabs keep working.
+- Keyboard: **Skip to content** is the first stop on the page. Each filter group is one Tab stop, and the arrow keys, Home and End move between its chips. Source is a radio group, so the arrow keys switch it. After you remove a favorite, focus moves to the next hook.
+- Tap targets are at least 44 px on screens up to 880 px wide and on any touch screen. On a wide screen with a mouse, filter chips are 34 px tall.
 - XLSX files are read with `read-excel-file`, loaded only when a workbook is opened. The Anthropic SDK is loaded only on the first AI request.
 - Review mining is rule based and English only. The grade behind the 7 out of 10 bar is computed from word lists and patterns, not from judgement, so a flat line can slip through and a good one can be left out. A written line is matched to its review by the words they share, which is a strong hint and not proof. Read the review under a hook before you use it.
 - The seed library is the quality bar for AI generation. A thin library gives Claude fewer style anchors.
