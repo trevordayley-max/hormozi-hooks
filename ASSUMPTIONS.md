@@ -41,3 +41,10 @@ Every call made without sign off during the autonomous build of MagMod Hook Lab.
 23. Product facts and prices in the research are search sourced as of 2026-12-10. Confirm on the live product page before any of them appears in an ad.
 24. Claims the team was told never to make: lifetime warranty, indestructible, fits every flash, safe for newborns, affordable. The research shows a 1 year limited warranty with a 30 day guarantee, real fit complaints on some round head flashes, and price as the top objection.
 25. Reddit and YouTube did not surface in search, so those communities are under represented. Rerunning the research with those hosts allowed would sharpen the language bank.
+
+## QA rounds
+
+26. Hook QA used two independent reviewers who wrote none of the lines: Critic A graded scroll stopping power 1 to 10, Critic B audited claims, proof flags and tag accuracy. Round one: 412 candidates, 300 scored 7 or higher, 112 were killed and sent to a rewrite round graded by a third reviewer who had not seen the earlier grades.
+27. Proof flags are stricter than the Strategist's rule. Because the research is search sourced, every Stat hook, every Testimonial hook and every hook that states a price carries `needsProof`, even when the number matches a product fact in the research.
+28. Hook ids (`h0001` style) follow the candidate slot they were written for, so ids have gaps where a line was killed and never replaced.
+29. A usage limit interrupted the Engineer and Critic B mid run. Both were resumed from their saved state. No work was redone from scratch.

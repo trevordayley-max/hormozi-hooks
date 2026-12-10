@@ -13,6 +13,7 @@ const SAMPLES = {
   xlsx: { path: 'samples/sample-reviews.xlsx', name: 'sample-reviews.xlsx' },
 }
 const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`
+const THEMES_SHOWN = 10
 const clip = (text, max = 160) => (text.length > max ? `${text.slice(0, max).trimEnd()}...` : text)
 
 export default function ReviewsTab() {
@@ -30,6 +31,7 @@ export default function ReviewsTab() {
   const [sharpening, setSharpening] = useState(false)
   const [sharpenNotice, setSharpenNotice] = useState(null)
   const [dragging, setDragging] = useState(false)
+  const [allThemes, setAllThemes] = useState(false)
   const inputRef = useRef(null)
   const loadId = useRef(0)
 
@@ -322,7 +324,7 @@ export default function ReviewsTab() {
                 </div>
               ) : (
                 <ul className="theme-list" data-testid="themes-list">
-                  {mined.themes.map((theme) => (
+                  {(allThemes ? mined.themes : mined.themes.slice(0, THEMES_SHOWN)).map((theme) => (
                     <li className="theme-card" key={theme.id} data-testid="theme-card" data-theme-id={theme.id}>
                       <div className="theme-head">
                         <h3 className="theme-name">{theme.label}</h3>
@@ -350,6 +352,13 @@ export default function ReviewsTab() {
                     </li>
                   ))}
                 </ul>
+              )}
+              {mined.themes.length > THEMES_SHOWN && (
+                <div className="list-footer">
+                  <button type="button" className="btn btn-hollow btn-small" data-testid="themes-toggle" aria-expanded={allThemes} onClick={() => setAllThemes((v) => !v)}>
+                    {allThemes ? 'Show fewer themes' : `Show all ${mined.themes.length} themes`}
+                  </button>
+                </div>
               )}
             </div>
 

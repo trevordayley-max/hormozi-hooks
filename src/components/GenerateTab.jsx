@@ -20,6 +20,7 @@ export default function GenerateTab() {
   const [loading, setLoading] = useState(false)
   const [sort, setSort] = useState('default')
   const runId = useRef(0)
+  const resultsRef = useRef(null)
 
   const hasKey = Boolean(apiKey)
   // Without a key there is nothing to send, so the choice quietly returns to the library.
@@ -45,13 +46,17 @@ export default function GenerateTab() {
     setLoading(false)
     const summary = result.fellBack ? `${result.notice.text} ` : ''
     announce(`${summary}${plural(result.hooks.length, 'hook')} ready.`)
+    // On a phone the results sit below the controls, so bring them into view.
+    if (window.matchMedia('(max-width: 880px)').matches) {
+      window.requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+    }
   }
 
   const nearNote =
     meta && meta.nearUsed > 0
       ? meta.usedSource === 'ai'
         ? `${plural(meta.nearUsed, 'near match', 'near matches')} from the library ${meta.nearUsed === 1 ? 'was' : 'were'} added.`
-        : `Only ${plural(meta.exactUsed, 'hook')} matched every filter, so ${plural(meta.nearUsed, 'near match', 'near matches')} ${meta.nearUsed === 1 ? 'was' : 'were'} added. Each one is marked.`
+        : `${meta.exactUsed === 0 ? 'No hooks' : `Only ${plural(meta.exactUsed, 'hook')}`} matched every filter, so ${plural(meta.nearUsed, 'near match', 'near matches')} ${meta.nearUsed === 1 ? 'was' : 'were'} added. Each one is marked.`
       : ''
 
   return (
@@ -135,11 +140,12 @@ export default function GenerateTab() {
               <p className="match-count" data-testid="match-count" aria-live="polite">
                 <strong data-testid="match-count-number">{matches}</strong> of {library.length} library {library.length === 1 ? 'hook matches' : 'hooks match'}
                 {activeCount === 0 ? ' (no filters)' : ''}
-                {matches < count && library.length > 0 && activeCount > 0 ? '. Near matches will fill the rest.' : '.'}
+                {source === 'ai' ? '. Claude writes new lines in that style.' : matches < count && library.length > 0 && activeCount > 0 ? '. Near matches will fill the rest.' : '.'}
               </p>
             </div>
           </form>
 
+          <div ref={resultsRef} className="results-anchor" />
           {meta?.notice && (
             <p className={`notice notice-${meta.notice.kind}`} data-testid="generate-notice" role={meta.notice.kind === 'error' ? 'alert' : 'status'}>
               {meta.notice.text}

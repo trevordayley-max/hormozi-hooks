@@ -42,7 +42,7 @@ export default function LibraryTab() {
         <p className="eyebrow">The seed library</p>
         <h1 className="page-title">Browse every hook</h1>
         <p className="page-lede">
-          {library.length} hand written {library.length === 1 ? 'hook' : 'hooks'}, tagged by persona, angle, pain point, format and tone.
+          {library.length} seed {library.length === 1 ? 'hook' : 'hooks'}, tagged by persona, angle, pain point, format and tone.
           {libraryDuplicatesRemoved > 0 && (
             <span data-testid="library-dedupe-note">
               {' '}

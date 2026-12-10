@@ -203,7 +203,7 @@ export default function App() {
             <img src={`${import.meta.env.BASE_URL}assets/logos/magmod-primary.svg`} alt="MagMod" className="brand-logo" width="113" height="28" />
             <span className="brand-name">Hook Lab</span>
           </a>
-          <nav className="tabs" aria-label="Sections">
+          <div className="tabs">
             <div role="tablist" aria-label="Sections" className="tablist" onKeyDown={onTabKey}>
               {TABS.map(({ id, label, Icon }) => (
                 <button
@@ -233,7 +233,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-          </nav>
+          </div>
         </div>
       </header>
 

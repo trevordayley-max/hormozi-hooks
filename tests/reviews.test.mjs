@@ -445,3 +445,43 @@ test('quotesForSharpening numbers the top quotes per theme', () => {
     assert.ok(q.text && q.theme.label)
   })
 })
+
+test('complaints about the product are kept out of the hooks unless asked for', () => {
+  const taxonomy = realTaxonomy()
+  const rows = [
+    ['It keeps falling off my flash and I lost it at a wedding. Disappointed.', 1],
+    ['Fell off twice during the reception, the fit is loose and it slips.', 2],
+    ['The grip is loose on my flash and it slips when I tilt the head.', 2],
+    ['I used to dread dark receptions with my old dome. Now the light is soft and I love it.', 5],
+    ['Soft, flattering light every time. I love how fast it snaps on at a wedding.', 5],
+    ['The light is so soft that my clients think I use a softbox. Amazing at receptions.', 5],
+  ]
+  const reviews = rows.map(([text, rating], i) => ({ id: i + 1, row: i + 1, text, rating, product: '' }))
+  const mined = mineReviews(reviews, taxonomy)
+  const complaintThemes = mined.themes.filter((t) => t.complaintLed)
+  assert.ok(complaintThemes.length >= 1, 'a theme made of one and two star reviews is complaint led')
+  const quiet = buildReviewHooks(mined, taxonomy)
+  const complaintIds = new Set(complaintThemes.map((t) => t.id))
+  assert.ok(quiet.hooks.length > 0)
+  assert.ok(quiet.hooks.every((h) => !complaintIds.has(h.themeId)), 'no hook is built on a complaint led theme')
+  assert.ok(quiet.hooks.every((h) => (reviews.find((r) => r.id === h.reviewId).rating ?? 5) >= 4), 'no hook quotes an unhappy review')
+  assert.equal(quiet.skippedThemes, complaintThemes.length)
+  assert.ok(quiet.hooks.some((h) => h.text.includes('"I used to dread dark receptions with my old dome."')), 'old way pain from a happy review becomes a hook')
+
+  const loud = buildReviewHooks(mined, taxonomy, { includeComplaints: true })
+  assert.equal(loud.skippedThemes, 0)
+  assert.ok(loud.hooks.some((h) => complaintIds.has(h.themeId)), 'with the option on, complaints are used as pains')
+  for (const h of loud.hooks) for (const span of quotedSpans(h.text)) assert.ok(h.quote.includes(span))
+})
+
+test('pain without ratings still becomes hooks when it describes the old way', () => {
+  const taxonomy = realTaxonomy()
+  const texts = [
+    'I used to hate taping gels to my old flash. This is so much easier and I love it.',
+    'Before this I dreaded setting up a softbox alone. Now setup is fast and easy.',
+    'My old softbox was a nightmare to set up. This one is fast and I love it.',
+  ]
+  const mined = mineReviews(texts.map((text, i) => ({ id: i + 1, row: i + 1, text, rating: null, product: '' })), taxonomy)
+  const { hooks } = buildReviewHooks(mined, taxonomy)
+  assert.ok(hooks.some((h) => /^Sound familiar\? "/.test(h.text)), 'a struggle is quoted back as a pain hook')
+})
