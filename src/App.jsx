@@ -1,250 +1,262 @@
-import { useMemo, useState } from 'react'
-import { CATEGORIES, HOOKS, fillHook } from './hooks.js'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AppContext } from './context.js'
+import { taxonomy, taxonomyIndex, library, libraryDuplicatesRemoved } from './data/index.js'
+import { createStore, STORAGE_KEYS } from './lib/storage.js'
+import { hookKey } from './lib/dedupe.js'
+import { copyText } from './lib/clipboard.js'
+import GenerateTab from './components/GenerateTab.jsx'
+import LibraryTab from './components/LibraryTab.jsx'
+import ReviewsTab from './components/ReviewsTab.jsx'
+import FavoritesTab from './components/FavoritesTab.jsx'
+import SettingsTab from './components/SettingsTab.jsx'
+import { IconBooks, IconGear, IconQuote, IconSpark, IconStar } from './components/icons.jsx'
 
-function shuffle(arr) {
-  const a = arr.slice()
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
+const TABS = [
+  { id: 'generate', label: 'Generate', Icon: IconSpark, Panel: GenerateTab },
+  { id: 'library', label: 'Library', Icon: IconBooks, Panel: LibraryTab },
+  { id: 'reviews', label: 'Reviews', Icon: IconQuote, Panel: ReviewsTab },
+  { id: 'favorites', label: 'Favorites', Icon: IconStar, Panel: FavoritesTab },
+  { id: 'settings', label: 'Settings', Icon: IconGear, Panel: SettingsTab },
+]
+
+const store = createStore()
+const tabFromHash = () => {
+  const id = window.location.hash.replace(/^#\/?/, '')
+  return TABS.some((t) => t.id === id) ? id : TABS[0].id
+}
+
+/** Favorites are stored as full copies, because AI and review hooks exist nowhere else. */
+function loadFavorites() {
+  const saved = store.getJson(STORAGE_KEYS.favorites, [])
+  if (!Array.isArray(saved)) return []
+  const seen = new Set()
+  return saved.filter((hook) => {
+    if (!hook || typeof hook.text !== 'string' || !hook.text.trim()) return false
+    const key = hookKey(hook)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
+function snapshot(hook) {
+  return {
+    id: `fav-${hookKey(hook).replace(/\s+/g, '-').slice(0, 60)}`,
+    text: hook.text,
+    source: hook.source || 'library',
+    ai: hook.ai === true,
+    personas: Array.isArray(hook.personas) ? hook.personas : [],
+    angle: hook.angle || '',
+    painPoint: hook.painPoint || '',
+    format: hook.format || '',
+    tone: hook.tone || '',
+    product: hook.product || '',
+    needsProof: hook.needsProof === true,
+    score: typeof hook.score === 'number' ? hook.score : null,
+    quote: hook.quote || '',
+    theme: hook.theme || '',
+    savedAt: Date.now(),
   }
-  return a
 }
 
 export default function App() {
-  const [topic, setTopic] = useState('')
-  const [audience, setAudience] = useState('')
-  const [result, setResult] = useState('')
-  const [timeframe, setTimeframe] = useState('')
-  const [amount, setAmount] = useState('')
+  const [tab, setTab] = useState(tabFromHash)
+  const [favorites, setFavorites] = useState(loadFavorites)
+  const [apiKey, setApiKey] = useState(() => store.getString(STORAGE_KEYS.apiKey).trim())
+  const [storagePersistent, setStoragePersistent] = useState(true)
+  const [live, setLive] = useState('')
+  const [toast, setToast] = useState(null)
+  const toastTimer = useRef(null)
+  const tabRefs = useRef({})
 
-  const allCatIds = CATEGORIES.map(c => c.id)
-  const [activeCats, setActiveCats] = useState(allCatIds)
-  const [seed, setSeed] = useState(0)
-  const [count, setCount] = useState(12)
-  const [submitted, setSubmitted] = useState(false)
-  const [copiedIdx, setCopiedIdx] = useState(null)
+  useEffect(() => {
+    const onHash = () => setTab(tabFromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
-  const toggleCat = (id) => {
-    setActiveCats(prev =>
-      prev.includes(id) ? prev.filter(c => c !== id) : [...prev, id]
-    )
-  }
+  const goTo = useCallback((id) => {
+    setTab(id)
+    if (window.location.hash !== `#/${id}`) window.history.replaceState(null, '', `#/${id}`)
+    window.scrollTo(0, 0)
+  }, [])
 
-  const generated = useMemo(() => {
-    if (!submitted) return []
-    const vars = { topic, audience, result, timeframe, amount }
-    const pool = HOOKS.filter(h => activeCats.includes(h.c))
-    const shuffled = shuffle(pool)
-    return shuffled.slice(0, count).map((h, i) => ({
-      idx: i,
-      cat: h.c,
-      catLabel: CATEGORIES.find(c => c.id === h.c)?.label ?? h.c,
-      text: fillHook(h.t, vars),
-    }))
-    // seed dependency forces re-shuffle on regenerate
-    // eslint-disable-next-line
-  }, [submitted, seed, activeCats, count, topic, audience, result, timeframe, amount])
+  useEffect(() => {
+    document.title = `${TABS.find((t) => t.id === tab).label} | MagMod Hook Lab`
+  }, [tab])
 
-  const handleGenerate = (e) => {
-    e?.preventDefault()
-    if (!topic.trim()) return
-    setSubmitted(true)
-    setSeed(s => s + 1)
-    setCopiedIdx(null)
-  }
+  useEffect(() => {
+    setStoragePersistent(store.setJson(STORAGE_KEYS.favorites, favorites))
+  }, [favorites])
 
-  const copy = async (idx, text) => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopiedIdx(idx)
-      setTimeout(() => setCopiedIdx(null), 1400)
-    } catch {
-      // noop
-    }
+  /** Screen reader announcement only. */
+  const announce = useCallback((message) => {
+    // Clearing first makes sure the same message twice in a row is still read out.
+    setLive('')
+    window.setTimeout(() => setLive(message), 30)
+  }, [])
+
+  /** Announcement plus a short visible confirmation. */
+  const flash = useCallback(
+    (message) => {
+      announce(message)
+      setToast({ id: Date.now(), message })
+      clearTimeout(toastTimer.current)
+      toastTimer.current = setTimeout(() => setToast(null), 2200)
+    },
+    [announce],
+  )
+
+  const favoriteKeys = useMemo(() => new Set(favorites.map((h) => hookKey(h))), [favorites])
+  const isFavorite = useCallback((hook) => favoriteKeys.has(hookKey(hook)), [favoriteKeys])
+  const toggleFavorite = useCallback(
+    (hook) => {
+      const key = hookKey(hook)
+      const exists = favoriteKeys.has(key)
+      setFavorites((current) => (exists ? current.filter((h) => hookKey(h) !== key) : [snapshot(hook), ...current]))
+      flash(exists ? 'Removed from favorites.' : 'Added to favorites.')
+    },
+    [favoriteKeys, flash],
+  )
+  const clearFavorites = useCallback(() => {
+    setFavorites([])
+    flash('Favorites cleared.')
+  }, [flash])
+
+  const copyHook = useCallback(
+    async (hook) => {
+      const ok = await copyText(hook.text)
+      flash(ok ? 'Copied to clipboard.' : 'Copy failed. Select the text and copy it by hand.')
+      return ok
+    },
+    [flash],
+  )
+  const copyAll = useCallback(
+    async (hooks) => {
+      if (hooks.length === 0) return false
+      const ok = await copyText(hooks.map((h) => h.text).join('\n'))
+      flash(ok ? `Copied ${hooks.length} ${hooks.length === 1 ? 'hook' : 'hooks'} to clipboard.` : 'Copy failed. Use Export CSV instead.')
+      return ok
+    },
+    [flash],
+  )
+
+  const saveApiKey = useCallback(
+    (value) => {
+      const key = String(value || '').trim()
+      if (!key) return
+      setStoragePersistent(store.setString(STORAGE_KEYS.apiKey, key))
+      setApiKey(key)
+      flash('API key saved on this device.')
+    },
+    [flash],
+  )
+  const removeApiKey = useCallback(() => {
+    store.remove(STORAGE_KEYS.apiKey)
+    setApiKey('')
+    flash('API key removed.')
+  }, [flash])
+
+  const context = useMemo(
+    () => ({
+      taxonomy,
+      taxonomyIndex,
+      library,
+      libraryDuplicatesRemoved,
+      favorites,
+      isFavorite,
+      toggleFavorite,
+      clearFavorites,
+      copyHook,
+      copyAll,
+      apiKey,
+      saveApiKey,
+      removeApiKey,
+      storagePersistent,
+      announce,
+      goTo,
+    }),
+    [favorites, isFavorite, toggleFavorite, clearFavorites, copyHook, copyAll, apiKey, saveApiKey, removeApiKey, storagePersistent, announce, goTo],
+  )
+
+  const onTabKey = (event) => {
+    const index = TABS.findIndex((t) => t.id === tab)
+    let next = -1
+    if (event.key === 'ArrowRight') next = (index + 1) % TABS.length
+    else if (event.key === 'ArrowLeft') next = (index - 1 + TABS.length) % TABS.length
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = TABS.length - 1
+    if (next === -1) return
+    event.preventDefault()
+    goTo(TABS[next].id)
+    tabRefs.current[TABS[next].id]?.focus()
   }
 
   return (
-    <div className="app">
-      <nav className="nav">
-        <div className="nav-brand">
-          <img src="/assets/logos/magmod-primary.svg" alt="MagMod" />
-          <span className="divider" />
-          <span className="product-name">Hook Forge</span>
-        </div>
-        <span className="nav-tag">Fast. Easy. Awesome.</span>
-      </nav>
-
-      <header className="hero">
-        <div className="hero-inner">
-          <span className="eyebrow on-dark">Hooks for Photographers</span>
-          <h1>Stop the scroll. <em>Book the shoot.</em></h1>
-          <p className="lede">
-            Drop in what you shoot, who you shoot it for, and the result they want.
-            Walk out with a stack of hooks built on Hormozi's frameworks, written
-            for photographers who want to fill their calendar.
-          </p>
+    <AppContext.Provider value={context}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <a className="brand" href="#/generate" onClick={() => goTo('generate')} aria-label="MagMod Hook Lab home">
+            <img src={`${import.meta.env.BASE_URL}assets/logos/magmod-primary.svg`} alt="MagMod" className="brand-logo" width="113" height="28" />
+            <span className="brand-name">Hook Lab</span>
+          </a>
+          <nav className="tabs" aria-label="Sections">
+            <div role="tablist" aria-label="Sections" className="tablist" onKeyDown={onTabKey}>
+              {TABS.map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  ref={(node) => {
+                    tabRefs.current[id] = node
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`tab-${id}`}
+                  aria-selected={tab === id}
+                  aria-controls={`panel-${id}`}
+                  tabIndex={tab === id ? 0 : -1}
+                  className={`tab${tab === id ? ' is-active' : ''}`}
+                  data-testid={`tab-${id}`}
+                  onClick={() => goTo(id)}
+                >
+                  <span className="tab-icon">
+                    <Icon filled={false} />
+                  </span>
+                  <span className="tab-label">{label}</span>
+                  {id === 'favorites' && (
+                    <span className={`tab-badge${favorites.length ? '' : ' is-empty'}`} data-testid="favorites-count" aria-label={`${favorites.length} saved`}>
+                      {favorites.length}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </nav>
         </div>
       </header>
 
-      <main className="workbench">
-        <div className="workbench-inner">
-          <form className="panel" onSubmit={handleGenerate}>
-            <h2 className="section-title">Inputs</h2>
-
-            <div className="field">
-              <label htmlFor="topic">Topic <span style={{color:'var(--mm-error)'}}>*</span></label>
-              <p className="desc">The thing you teach, shoot, or sell. The only required field. Drop in a skill, a niche, or a service.</p>
-              <input
-                id="topic"
-                type="text"
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                placeholder="e.g., off-camera flash, wedding marketing, posing couples"
-                required
-              />
-            </div>
-
-            <div className="field">
-              <label htmlFor="audience">Audience</label>
-              <p className="desc">Who you're talking to. Naming the exact reader makes hooks hit harder.</p>
-              <input
-                id="audience"
-                type="text"
-                value={audience}
-                onChange={(e) => setAudience(e.target.value)}
-                placeholder="e.g., wedding photographers, portrait shooters, creators"
-              />
-            </div>
-
-            <div className="field">
-              <label htmlFor="result">Result</label>
-              <p className="desc">The outcome they actually want. The dream after they apply your advice.</p>
-              <input
-                id="result"
-                type="text"
-                value={result}
-                onChange={(e) => setResult(e.target.value)}
-                placeholder="e.g., a fully booked season, $5k weddings, sold-out workshop"
-              />
-            </div>
-
-            <div className="field">
-              <label htmlFor="timeframe">Timeframe</label>
-              <p className="desc">How fast they can get there. Specificity creates urgency.</p>
-              <input
-                id="timeframe"
-                type="text"
-                value={timeframe}
-                onChange={(e) => setTimeframe(e.target.value)}
-                placeholder="e.g., one wedding season, 30 days, your next shoot"
-              />
-            </div>
-
-            <div className="field">
-              <label htmlFor="amount">Amount / Stake</label>
-              <p className="desc">A dollar figure or thing at risk. The number that makes the reader flinch.</p>
-              <input
-                id="amount"
-                type="text"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                placeholder="e.g., $5k clients, your first $10k month, gear you'll regret"
-              />
-            </div>
-
-            <div className="field">
-              <label>Categories</label>
-              <div className="chips" role="group" aria-label="Hook categories">
-                {CATEGORIES.map(cat => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    className="chip"
-                    data-active={activeCats.includes(cat.id)}
-                    onClick={() => toggleCat(cat.id)}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-              <div className="hint">Click to toggle. At least one must be on.</div>
-            </div>
-
-            <div className="field">
-              <label htmlFor="count">How many hooks?</label>
-              <select
-                id="count"
-                value={count}
-                onChange={(e) => setCount(Number(e.target.value))}
-              >
-                <option value={6}>6</option>
-                <option value={12}>12</option>
-                <option value={20}>20</option>
-                <option value={40}>40</option>
-              </select>
-            </div>
-
-            <div className="btn-row">
-              <button
-                type="submit"
-                className="btn btn-primary btn-block"
-                disabled={!topic.trim() || activeCats.length === 0}
-              >
-                {submitted ? 'Regenerate' : 'Forge Hooks'}
-              </button>
-            </div>
-          </form>
-
-          <section>
-            <div className="results-header">
-              <div>
-                <span className="eyebrow">Output</span>
-                <h2 className="section-title" style={{marginTop: 'var(--sp-3)'}}>
-                  {submitted ? 'Your Hooks' : 'Awaiting input'}
-                </h2>
-              </div>
-              <span className="results-meta">
-                {submitted ? `${generated.length} of ${HOOKS.length}` : `${HOOKS.length} templates loaded`}
-              </span>
-            </div>
-
-            {!submitted && (
-              <div className="empty">
-                <p style={{margin: 0, fontSize: 'var(--fs-3)'}}>
-                  Enter a topic on the left and hit <strong>Forge Hooks</strong>.
-                </p>
-              </div>
-            )}
-
-            {submitted && (
-              <div className="hook-list">
-                {generated.map((h) => (
-                  <article key={`${seed}-${h.idx}`} className="hook">
-                    <div>
-                      <div className="hook-text">{h.text}</div>
-                      <div className="hook-meta">
-                        <span className="hook-cat">{h.catLabel}</span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="copy-btn"
-                      data-copied={copiedIdx === h.idx}
-                      onClick={() => copy(h.idx, h.text)}
-                    >
-                      {copiedIdx === h.idx ? 'Copied' : 'Copy'}
-                    </button>
-                  </article>
-                ))}
-              </div>
-            )}
+      <main id="main" className="site-main">
+        {TABS.map(({ id, Panel }) => (
+          <section key={id} role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden={tab !== id} data-testid={`panel-${id}`} tabIndex={-1}>
+            <Panel />
           </section>
-        </div>
+        ))}
       </main>
 
-      <footer className="footer">
-        <strong>Hook Forge</strong> &middot; Built for photographers &middot; Skinned with the MagMod Design System
+      <footer className="site-footer">
+        <p>MagMod Hook Lab. Hook and headline ideas for marketers to pick from. Check every claim before it runs.</p>
       </footer>
-    </div>
+
+      <div className="sr-only" aria-live="polite" aria-atomic="true" data-testid="status-live">
+        {live}
+      </div>
+      {toast && (
+        <div className="toast" data-testid="toast" key={toast.id} aria-hidden="true">
+          {toast.message}
+        </div>
+      )}
+    </AppContext.Provider>
   )
 }
