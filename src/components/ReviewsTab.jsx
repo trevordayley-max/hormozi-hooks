@@ -37,6 +37,7 @@ export default function ReviewsTab() {
   const [sharpened, setSharpened] = useState([])
   const [sharpening, setSharpening] = useState(false)
   const sharpenAbort = useRef(null)
+  const sharpenButton = useRef(null)
   const sharpenElapsed = useElapsed(sharpening)
   const [sharpenNotice, setSharpenNotice] = useState(null)
   const [dragging, setDragging] = useState(false)
@@ -517,11 +518,11 @@ export default function ReviewsTab() {
           <div className="review-hooks">
             <div className="sharpen-bar">
               <div>
-                <button type="button" className="btn btn-primary btn-small" data-testid="sharpen-button" disabled={!apiKey || sharpening || hooks.length === 0} aria-busy={sharpening} onClick={sharpen}>
+                <button type="button" className="btn btn-primary btn-small" data-testid="sharpen-button" ref={sharpenButton} disabled={!apiKey || sharpening || hooks.length === 0} aria-busy={sharpening} onClick={sharpen}>
                   <IconSpark />
                   {sharpening ? 'Sharpening...' : 'Sharpen with Claude'}
                 </button>
-                {sharpening && <AiWait testId="sharpen-wait" elapsed={sharpenElapsed} limitMs={WAIT_LIMIT_MS} onCancel={() => sharpenAbort.current?.abort()} giveUpNote="and keeps your current hooks." />}
+                {sharpening && <AiWait testId="sharpen-wait" elapsed={sharpenElapsed} limitMs={WAIT_LIMIT_MS} onCancel={() => sharpenAbort.current?.abort()} giveUpNote="and keeps your current hooks." returnFocus={sharpenButton} />}
                 {!apiKey && (
                   <p className="control-hint">
                     Optional. Needs an Anthropic API key.{' '}

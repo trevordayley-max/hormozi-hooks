@@ -336,6 +336,9 @@ export async function requestClaude({ apiKey, system, user, schema, fetchImpl, m
 
   // Loaded on demand so the SDK is not part of the first page load.
   const { default: Anthropic } = await import('@anthropic-ai/sdk')
+  // Cancel pressed while the SDK was still loading: the abort event has already fired, so a
+  // listener added below would never hear it.
+  if (signal?.aborted) throw new ClaudeError('cancelled', ERROR_MESSAGES.cancelled)
   const client = new Anthropic({
     apiKey: key,
     baseURL: ANTHROPIC_BASE_URL,

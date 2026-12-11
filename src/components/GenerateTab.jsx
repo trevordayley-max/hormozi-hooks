@@ -26,6 +26,7 @@ export default function GenerateTab() {
   const [sort, setSort] = useState('default')
   const runId = useRef(0)
   const abortRef = useRef(null)
+  const generateButton = useRef(null)
   const resultsRef = useRef(null)
 
   const hasKey = Boolean(apiKey)
@@ -176,11 +177,11 @@ export default function GenerateTab() {
             </fieldset>
 
             <div className="control control-go">
-              <button type="submit" className="btn btn-primary go-button" data-testid="generate-button" disabled={loading || library.length === 0} aria-busy={loading}>
+              <button type="submit" className="btn btn-primary go-button" data-testid="generate-button" ref={generateButton} disabled={loading || library.length === 0} aria-busy={loading}>
                 <IconSpark />
                 {loading ? 'Generating...' : source === 'ai' ? 'Generate with AI' : 'Generate'}
               </button>
-              {waitingOnClaude && <AiWait elapsed={elapsed} limitMs={pending.limitMs} onCancel={cancel} giveUpNote="and uses the seed library." />}
+              {waitingOnClaude && <AiWait elapsed={elapsed} limitMs={pending.limitMs} onCancel={cancel} giveUpNote="and uses the seed library." returnFocus={generateButton} />}
               <p className="match-count" data-testid="match-count" aria-live="polite">
                 <strong data-testid="match-count-number">{matches}</strong> of {library.length} library {library.length === 1 ? 'hook matches' : 'hooks match'}
                 {activeCount === 0 ? ' (no filters)' : ''}

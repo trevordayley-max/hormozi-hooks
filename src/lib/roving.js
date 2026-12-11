@@ -33,3 +33,16 @@ export function focusIndexAfterRemoval(removedIndex, remaining) {
   if (!Number.isInteger(removedIndex) || removedIndex < 0) return 0
   return Math.min(removedIndex, remaining - 1)
 }
+
+/**
+ * A control that is about to leave the page (the Cancel button of a finished request) had the
+ * keyboard focus or was just pressed. Once it is gone, should focus be put somewhere on purpose?
+ * Only when focus really was lost: nothing is focused, or the body is. If the person has moved
+ * to another control in the meantime, they are left where they are.
+ */
+export function shouldReturnFocus({ wasOnControl, active, body, target }) {
+  if (!wasOnControl || !target) return false
+  if (target.disabled) return false
+  if (active === target) return false
+  return !active || active === body
+}

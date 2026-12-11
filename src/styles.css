@@ -361,11 +361,16 @@ input::placeholder {
 }
 
 .notice {
+  /* A notice can carry text from a server or a file, such as a 300 character path with no
+     spaces. It must wrap inside the screen whatever it holds. */
+  min-width: 0;
+  max-width: 100%;
   margin: var(--sp-3) 0 0;
   padding: 10px 14px;
   background: var(--mm-white);
   border-left: var(--accent-bar) solid var(--mm-black);
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
 .notice-error {
   background: #fdeeea;
@@ -866,6 +871,7 @@ input::placeholder {
   align-items: baseline;
   gap: 6px;
   min-width: 0;
+  max-width: 100%;
 }
 .hook-tag dt {
   color: var(--mm-neutral-500);
@@ -876,10 +882,13 @@ input::placeholder {
   white-space: nowrap;
 }
 .hook-tag dd {
+  /* Tag values can come from Claude or from an uploaded file (a product name), so they wrap. */
+  min-width: 0;
   margin: 0;
   color: var(--mm-neutral-600);
   font-weight: var(--fw-medium);
   font-size: 12.5px;
+  overflow-wrap: anywhere;
 }
 
 .hook-actions {
@@ -1476,6 +1485,7 @@ input::placeholder {
   color: var(--mm-white);
   font-weight: var(--fw-bold);
   font-size: 14px;
+  overflow-wrap: anywhere;
   translate: -50% 0;
 }
 
