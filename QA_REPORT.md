@@ -5,18 +5,19 @@ Status: SIGNED OFF
 Date: 2026-12-11
 Round: 3 (final verification of the fifteen findings left open after round two, a regression pass on what those fixes touched, a full check of the culled seed library, and grades for four candidate lines).
 
-Open after round three: 0 Blocker, 0 Major, 2 Minor, 5 Nit. Sign off needs zero open Blockers and Majors. That is the case, and nothing new at that level appeared.
+Open after round three and the closing check on the final commit: 0 Blocker, 0 Major, 1 Minor, 5 Nit. Sign off needs zero open Blockers and Majors. That is the case, and nothing new at that level appeared.
 
-All 37 findings to date: 30 Verified, 7 Partly fixed, 0 Open. No new finding ids were needed this round. What I found new sits inside existing findings.
+Closing check, same day: three things changed on HEAD after my round three pass, and I retested each on a new clean copy (`npm test` 286 of 286, `npm run test:e2e` 68 of 68). QA-32 is now Verified. The two lines I named under QA-15 are now caught; the finding stays a Nit because other wordings still pass. The seed library is 369 hooks: candidate lines 2 and 4 were added as h0413 and h0414. Where the text below says 2 Minor or 367 hooks, it describes the round three pass, and the closing check notes give the final state.
+
+All 37 findings to date: 31 Verified, 6 Partly fixed, 0 Open. No new finding ids were needed this round. What I found new sits inside existing findings.
 
 History: round one was 0 Blocker, 3 Major, 19 Minor, 8 Nit, status CHANGES REQUIRED. Round two was signed off with 0 Blocker, 0 Major, 7 Minor, 8 Nit open.
 
 Still worth fixing, in order:
 
-1. QA-32: a CSV whose first two characters are `PK` (an order id such as `PK-1001`, or a header named `PKG`) is refused as a zip archive.
-2. QA-36: review hook grading still follows familiar wording. My second fresh file gave 6 hooks from 16 reviews, two of them under 7 by my reading, while stronger lines were left out.
-3. QA-15: "The cheapest way to get soft light." and "A cheap way to stop fearing flash." pass the never claim guard, although "affordable" is caught.
-4. One live request to the real Claude API. Nobody has seen that yet.
+1. QA-36: review hook grading still follows familiar wording. My second fresh file gave 6 hooks from 16 reviews, two of them under 7 by my reading, while stronger lines were left out.
+2. QA-15: "Soft light on the cheap." and "The cheapest softbox you will ever love." still pass the never claim guard. "The cheapest way" and "A cheap way" are caught as of the closing check.
+3. One live request to the real Claude API. Nobody has seen that yet.
 
 This file has two parts. Part one is round three and is the current state. Part two is the round two report, kept as it was delivered so the history stays readable.
 
@@ -36,6 +37,8 @@ I did not build this app. Engineering reported fifteen findings fixed (QA-02 as 
 
 Evidence for this round is in `/tmp/claude-0/s/835222689546/scratchpad/qa/r3/`. Paths in part one are relative to that folder unless they start with `src/` or `README`. Scripts: `rf.cjs` (review file runner), `s3.py` (summary), `s3x.cjs` (Sharpen patterns and cancel), `a2.cjs` (AI flow), `lay3.cjs` (375 and 320 layout), `claims3.mjs` and `c4.mjs` (never claim guard), `seed3.py` (library checks), `cand.mjs` (candidate lines). New variation files are in `files/`, `pk/` and `nr/`. Source line numbers refer to HEAD.
 
+Closing check: a third clean copy of the final commit is in `/tmp/claude-0/s/835222689546/scratchpad/qa/r4/head`, with its logs beside it (`test.log`, `e2e.log`, `claims4.log`, `rf-pk.json`, `seed4.py`). Compared with the round three copy, only `src/data/hooks.json`, `src/lib/claims.js`, `src/lib/xlsx.js`, two test files, `ASSUMPTIONS.md` and this report differ.
+
 Some checks in my round one scripts still report "FAIL" for reasons that are faults in the scripts, not in the app: `C06` in `02`, `R12` and `R15` in `04`, `A71` (three times) and `H02` in `06`. They are the same seven lines as in the round two logs and each was read by hand again.
 
 ## R3.2 Test matrix
@@ -51,7 +54,7 @@ Some checks in my round one scripts still report "FAIL" for reasons that are fau
 | AI generate and cancel | `06` and `a2.cjs`: request shape, hostile answers, HTTP errors, wait row, Cancel by keyboard, late answer, cancel then generate, filters, dashes, repeats, key cleaning | Pass. 85 of 89 in `06` (the 4 misses are the script faults named above), 25 of 25 in `a2.cjs`. One request per attempt, no retries |
 | Sharpen | `07` rerun, plus 32 answer patterns and cancel in `s3x.cjs` | Pass, 22 of 22 and 4 of 4. One new pattern still gets through, see QA-14 |
 | Layout at 375 and 320 | `lay3.cjs`: filters open, stale note, wait row, the old and a new long server message in Generate and the new one in Sharpen, storage banner, Favorites, Settings, eleven review files with every kind of note | Pass, 44 of 44. Page width equals screen width in every state |
-| Seed library | 367 hooks checked by code against my 402 grades | Pass. Section R3.5 |
+| Seed library | 367 hooks checked by code against my 402 grades, then 369 on the final commit | Pass. Section R3.5 |
 
 ## R3.3 Findings
 
@@ -83,7 +86,7 @@ The table lists every finding. Detail for the fifteen that were retested this ro
 | QA-22 | Minor | README statements that do not hold | Partly fixed | Partly fixed | Nit |
 | QA-23 to QA-30 | Nit | Eight small items | Verified | QA-24 and QA-30 regression checked | none |
 | QA-31 | new in round two | A long unbroken server message makes the page wider than the screen | Open, Minor | Verified | none |
-| QA-32 | new in round two | A real CSV is refused as a media file because of its first letters | Open, Minor | Partly fixed | Minor |
+| QA-32 | new in round two | A real CSV is refused as a media file because of its first letters | Open, Minor | Verified at the closing check | none |
 | QA-33 | new in round two | Garbled text is quoted when the encoding guess is wrong | Open, Minor | Verified | none |
 | QA-34 | new in round two | Unterminated quote edge cases | Open, Nit | Verified | none |
 | QA-35 | new in round two | Keyboard focus drops to the page body after Cancel | Open, Nit | Verified | none |
@@ -149,13 +152,14 @@ The table lists every finding. Detail for the fifteen that were retested this ro
 - New harmless lines: 11 of 12 pass. "Unbreakable habit: I snap the sphere on first." is dropped, which nobody will miss.
 - Why only a Nit: the guard is the second net behind the prompt, and the seed library is clean.
 - Evidence: `claims3.log`, `a2.log` (never claims group).
+- Closing check on the final commit: `src/lib/claims.js` line 95 now catches "the cheapest" or "a cheap" or "a cheaper" in front of way, option, route, fix, answer, solution or alternative. "The cheapest way to get soft light.", "A cheap way to stop fearing flash." and a new one, "A cheaper way to light a reception.", are caught. Lines about cheap rival gear still pass, as they should ("Cheap diffusers cost me three weddings.", "Stop buying cheap domes that crack.", "It is not cheap. It is worth it."). Still passing: "Soft light on the cheap.", "The cheapest softbox you will ever love.", "Cheap light that looks expensive.", "Soft light, cheaply.", and the other six rewordings listed above. 0 of 369 seed hooks trip the guard. Status unchanged: Partly fixed, Nit. Evidence: `../r4/claims4.log`.
 
 ### QA-22 README statements that do not hold
 
 - Status: Partly fixed. What remains is a Nit.
 - Fixed: line 97 on title lines in CSV files now holds (QA-08). Line 95 on damaged sentences now holds in every file I tried (QA-33). Line 126 now says "about one second" and "closer to two seconds".
 - Still not true, both on line 124:
-  1. "a CSV whose first cell happens to be one of those is read". Not when the first two characters are `PK` (QA-32).
+  1. "a CSV whose first cell happens to be one of those is read". Not when the first two characters are `PK` (QA-32). Closing check: this now holds, so only item 2 is left.
   2. "A file whose text does not read like reviews still loads, with a warning." Not for a small source code file (QA-04, item 3).
 - Everything else I reread matched: the Sharpen rules on line 85, the header rules on line 97, the 24 sample hooks on line 107.
 
@@ -168,7 +172,8 @@ The table lists every finding. Detail for the fifteen that were retested this ro
 
 ### QA-32 A real CSV is refused because of its first letters
 
-- Status: Partly fixed. What remains is Minor.
+- Status: Verified at the closing check. At the round three pass it was Partly fixed with a Minor left, described below.
+- Closing check on the final commit: `looksLikeXlsx`, `src/lib/xlsx.js` line 22, now tests all four signature bytes. `pk/v32-PKdash.csv` reads as "2 rows, 3 columns. 2 reviews used." and the `PKG` header file reads too. New variations: a header named `PK` in a comma file and in a tab file are both read. Real workbooks are still read (the sample XLSX gives 24 hooks, and a workbook named `.csv` is read with its note). A zip that is not a workbook is still refused, with a `.xlsx` or a `.csv` name, and so is an empty zip. Evidence: `../r4/rf-pk.json`, `../r4/rf-pk.log`. My closing rerun wrote over `rf-pk.json` from the round three pass; `rf-pk.log` still holds the round three result.
 - Original files: the CSV files that begin with `ID3` and `OTTO` (`v04j`, `v04k`) are read now, 9 hooks each.
 - New variations that pass: files whose first cell begins with `GIF8`, `RIFF`, `%PDF`, `BZh9`, `Rar!`, `wOFF`, `8BPS`, `MZ`, `BM`, `II*`, and a header named `ID3` are all read. Real files of those types (an MP3 with an ID3 tag, a GIF, a PDF and an OpenType font, the last two named `.csv`) are still refused by name.
 - What remains. Steps: save these two lines as `PKdash.csv` and upload (`pk/v32-PKdash.csv`).
@@ -319,7 +324,7 @@ I graded all 402 hooks that were in the library after round two, not a sample. T
 
 ### What was removed, checked by code on HEAD
 
-`src/data/hooks.json` now holds 367 hooks. 35 were removed. I compared ids against my grades file (`seed3.py` and the check after it):
+`src/data/hooks.json` held 367 hooks at the round three pass (369 on the final commit, see the closing check at the end of this section). 35 were removed. I compared ids against my grades file (`seed3.py` and the check after it):
 
 | Claim from engineering | Checked | Result |
 | --- | --- | --- |
@@ -364,6 +369,23 @@ Graded on the same scale and checked for compliance (never claim list, the guard
 
 None needs `needsProof`: the numbers are scene setting, not claims. None is close to an existing line (best word overlap 0.21). All four clear the bar of 7.
 
+### Closing check: the library on the final commit
+
+Checked by code on a new clean copy of HEAD (`../r4/seed4.py` and the check after it).
+
+| Check | Result |
+| --- | --- |
+| Count | 369, all ids unique. The only change from the 367 is two added lines. No line was removed or edited |
+| h0413 | "Headshot at noon, family at four. Same kit. Nothing repacked." Candidate 2, stored score 8, my grade 8, portrait by ecosystem |
+| h0414 | "Four modifiers, four mounts, four brands. That's a collection, not a kit." Candidate 4, stored score 8, my grade 8, portrait by ecosystem |
+| No stored score above my grade | True for all 369 |
+| None I scored under 7 | True |
+| Scores | Stored: 7: 181, 8: 169, 9: 19, mean 7.56. By my grades: 9: 25, 8: 198, 7: 146 |
+| Dashes, near duplicates, length | None, none, 6 to 16 words |
+| `needsProof` | Stat 21 of 21, Testimonial 24 of 24, price figures 7 of 7. Neither new line needs it |
+| Never claim guard | 0 of 369 trip it |
+| Project's own validator | 0 errors, 1 warning. One persona by angle cell is empty now, pro switching gear by fear of flash, on purpose. Portrait by ecosystem holds two hooks |
+
 ## R3.6 What could not be tested
 
 Unchanged from round two, and still the largest gap:
@@ -383,7 +405,9 @@ The fixes brought no regression that I could find. Ordinary CSV and XLSX uploads
 
 The seed library cull matches what was reported, line for line: 367 hooks, none that I scored under 7, the never claim line gone, one line of each shared idea pair gone apart from the two stated exceptions, and no stored score above my own grade. Review hooks: 54 of 56 graded at 7 or higher this round, against 32 of 33 in round two on a much smaller yield, and the sample no longer shows anything under 7.
 
-There are zero open Blockers and zero open Majors, so this build is signed off. Open: 2 Minor (QA-32, QA-36) and 5 Nit (QA-04, QA-07, QA-14, QA-15, QA-22). Before real ad copy is drawn from real exports I would fix the `PK` check, which is a one line change, look again at how a sentence is judged to stand alone, add "cheap" before a noun to the guard, and run one live request of 50 hooks with a real key.
+There are zero open Blockers and zero open Majors, so this build is signed off. At the round three pass the open list was 2 Minor (QA-32, QA-36) and 5 Nit (QA-04, QA-07, QA-14, QA-15, QA-22), and I asked for the `PK` check and for "cheap" before a noun.
+
+Closing check on the final commit: the `PK` check is fixed and QA-32 is Verified, the two cheap lines I named are caught, the library is 369 with the two added lines at my grade, and the unit and end to end suites pass on a clean copy. Final open list: 1 Minor (QA-36) and 5 Nit (QA-04, QA-07, QA-14, QA-15, QA-22). Before real ad copy is drawn from real exports I would look again at how a review sentence is judged to stand alone, and run one live request of 50 hooks with a real key.
 
 # Part two: round two report (history)
 
