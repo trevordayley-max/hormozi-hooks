@@ -809,6 +809,34 @@
     "score": 8
   },
   {
+    "id": "h0413",
+    "text": "Headshot at noon, family at four. Same kit. Nothing repacked.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0414",
+    "text": "Four modifiers, four mounts, four brands. That's a collection, not a kit.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "modifier-graveyard",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
     "id": "h0125",
     "text": "She's finally settled. Two minutes, maybe. Now the light's wrong.",
     "personas": [
