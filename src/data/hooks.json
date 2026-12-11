@@ -140,7 +140,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0011",
@@ -154,7 +154,7 @@
     "tone": "urgent",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0012",
@@ -182,7 +182,7 @@
     "tone": "witty",
     "product": "MagSnoot",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0014",
@@ -226,7 +226,7 @@
     "tone": "expert",
     "product": "Pro Gels",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0017",
@@ -254,7 +254,7 @@
     "format": "question",
     "tone": "empathetic",
     "product": "",
-    "needsProof": false,
+    "needsProof": true,
     "score": 7
   },
   {
@@ -311,7 +311,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": true,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0023",
@@ -339,7 +339,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0025",
@@ -353,20 +353,6 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 7
-  },
-  {
-    "id": "h0026",
-    "text": "Every guest, deer in headlights. My flash stayed bagged for a year.",
-    "personas": [
-      "wedding"
-    ],
-    "angle": "fear-of-flash",
-    "painPoint": "fear-of-flash",
-    "format": "story-opener",
-    "tone": "empathetic",
-    "product": "",
-    "needsProof": true,
     "score": 7
   },
   {
@@ -499,34 +485,6 @@
     "score": 9
   },
   {
-    "id": "h0100",
-    "text": "About 5 pounds, about 9 feet: a stand lighter than its sandbag.",
-    "personas": [
-      "portrait"
-    ],
-    "angle": "setup-time",
-    "painPoint": "no-assistant",
-    "format": "stat",
-    "tone": "bold",
-    "product": "MagStand",
-    "needsProof": true,
-    "score": 7
-  },
-  {
-    "id": "h0101",
-    "text": "Umbrellas win on price and size. MagBox wins when the stand tips.",
-    "personas": [
-      "portrait"
-    ],
-    "angle": "durability",
-    "painPoint": "fragile-gear",
-    "format": "us-vs-them",
-    "tone": "expert",
-    "product": "MagBox",
-    "needsProof": true,
-    "score": 8
-  },
-  {
     "id": "h0102",
     "text": "Snapped rod. Headshot client in ten. Gaffer tape, do your thing.",
     "personas": [
@@ -583,35 +541,6 @@
     "score": 8
   },
   {
-    "id": "h0106",
-    "text": "POV: half a mile to the overlook. The softbox stays behind.",
-    "personas": [
-      "portrait",
-      "travel"
-    ],
-    "angle": "portability",
-    "painPoint": "bulky-kit",
-    "format": "pov",
-    "tone": "empathetic",
-    "product": "",
-    "needsProof": false,
-    "score": 7
-  },
-  {
-    "id": "h0107",
-    "text": "Minis end at five. December's empty. The sun runs your calendar.",
-    "personas": [
-      "portrait"
-    ],
-    "angle": "missed-shots",
-    "painPoint": "turning-down-work",
-    "format": "pain-callout",
-    "tone": "empathetic",
-    "product": "",
-    "needsProof": false,
-    "score": 7
-  },
-  {
     "id": "h0108",
     "text": "Golden hour is a business plan with one opening a day.",
     "personas": [
@@ -637,7 +566,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0110",
@@ -665,7 +594,7 @@
     "tone": "expert",
     "product": "Pro Gels",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0112",
@@ -682,20 +611,6 @@
     "score": 7
   },
   {
-    "id": "h0114",
-    "text": "\"Park session at 10, studio at 2. Didn't dig for one adapter.\"",
-    "personas": [
-      "portrait"
-    ],
-    "angle": "ecosystem",
-    "painPoint": "mismatched-mounts",
-    "format": "testimonial",
-    "tone": "bold",
-    "product": "",
-    "needsProof": true,
-    "score": 7
-  },
-  {
     "id": "h0115",
     "text": "The umbrella costs less. The person holding it in the wind doesn't.",
     "personas": [
@@ -707,7 +622,7 @@
     "tone": "empathetic",
     "product": "MagBox",
     "needsProof": true,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0116",
@@ -835,7 +750,7 @@
     "tone": "urgent",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0181",
@@ -877,7 +792,7 @@
     "tone": "urgent",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0184",
@@ -905,7 +820,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0126",
@@ -933,7 +848,7 @@
     "tone": "empathetic",
     "product": "MagBox",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0128",
@@ -1087,7 +1002,7 @@
     "tone": "empathetic",
     "product": "MagBox",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0139",
@@ -1101,7 +1016,7 @@
     "tone": "expert",
     "product": "Pro Gels",
     "needsProof": false,
-    "score": 9
+    "score": 7
   },
   {
     "id": "h0140",
@@ -1129,7 +1044,7 @@
     "tone": "expert",
     "product": "MagBounce",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0142",
@@ -1144,20 +1059,6 @@
     "product": "",
     "needsProof": true,
     "score": 7
-  },
-  {
-    "id": "h0143",
-    "text": "Windows are free and take winters off. Lights aren't and don't.",
-    "personas": [
-      "newborn"
-    ],
-    "angle": "value-vs-cost",
-    "painPoint": "turning-down-work",
-    "format": "us-vs-them",
-    "tone": "bold",
-    "product": "",
-    "needsProof": false,
-    "score": 9
   },
   {
     "id": "h0144",
@@ -1185,7 +1086,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": true,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0147",
@@ -1242,20 +1143,6 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 9
-  },
-  {
-    "id": "h0151",
-    "text": "January, 3:30. The window died halfway through the sibling shots.",
-    "personas": [
-      "newborn"
-    ],
-    "angle": "before-after",
-    "painPoint": "light-runs-out",
-    "format": "story-opener",
-    "tone": "urgent",
-    "product": "",
-    "needsProof": false,
     "score": 8
   },
   {
@@ -1284,7 +1171,7 @@
     "tone": "witty",
     "product": "MagBounce",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0186",
@@ -1298,7 +1185,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0187",
@@ -1399,34 +1286,6 @@
     "score": 7
   },
   {
-    "id": "h0034",
-    "text": "Built for doorframes and six hours on the hot shoe.",
-    "personas": [
-      "event"
-    ],
-    "angle": "durability",
-    "painPoint": "fragile-gear",
-    "format": "bold-claim",
-    "tone": "expert",
-    "product": "",
-    "needsProof": false,
-    "score": 7
-  },
-  {
-    "id": "h0035",
-    "text": "Forty foot ceiling. Painted black. Your bounce flash just lit nothing.",
-    "personas": [
-      "event"
-    ],
-    "angle": "consistency",
-    "painPoint": "nowhere-to-bounce",
-    "format": "pain-callout",
-    "tone": "bold",
-    "product": "MagBounce",
-    "needsProof": false,
-    "score": 8
-  },
-  {
     "id": "h0036",
     "text": "Ceilings change every room. The bounce on your flash doesn't.",
     "personas": [
@@ -1439,20 +1298,6 @@
     "format": "us-vs-them",
     "tone": "expert",
     "product": "MagBounce",
-    "needsProof": false,
-    "score": 7
-  },
-  {
-    "id": "h0037",
-    "text": "Bounce flash packs light. Ballroom ceilings eat batteries by the bag.",
-    "personas": [
-      "event"
-    ],
-    "angle": "portability",
-    "painPoint": "bulky-kit",
-    "format": "contrarian",
-    "tone": "witty",
-    "product": "",
     "needsProof": false,
     "score": 7
   },
@@ -1524,7 +1369,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0043",
@@ -1551,21 +1396,6 @@
     "painPoint": "color-mismatch",
     "format": "curiosity-gap",
     "tone": "expert",
-    "product": "",
-    "needsProof": false,
-    "score": 8
-  },
-  {
-    "id": "h0045",
-    "text": "Loose modifiers hide in ballroom carpet. Magnetic ones find each other.",
-    "personas": [
-      "event",
-      "wedding"
-    ],
-    "angle": "ecosystem",
-    "painPoint": "lost-pieces",
-    "format": "us-vs-them",
-    "tone": "bold",
     "product": "",
     "needsProof": false,
     "score": 7
@@ -1638,7 +1468,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 10
+    "score": 9
   },
   {
     "id": "h0052",
@@ -1695,7 +1525,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0056",
@@ -1709,7 +1539,7 @@
     "tone": "urgent",
     "product": "",
     "needsProof": true,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0089",
@@ -1737,21 +1567,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 8
-  },
-  {
-    "id": "h0091",
-    "text": "The uplights are brand purple. Your job is skin that isn't.",
-    "personas": [
-      "event"
-    ],
-    "angle": "gels-color",
-    "painPoint": "color-mismatch",
-    "format": "bold-claim",
-    "tone": "witty",
-    "product": "Pro Gels",
-    "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0092",
@@ -1765,20 +1581,6 @@
     "format": "contrarian",
     "tone": "witty",
     "product": "MagBounce",
-    "needsProof": false,
-    "score": 8
-  },
-  {
-    "id": "h0193",
-    "text": "200 kids. Two hours. Coach wants a new look for seniors.",
-    "personas": [
-      "sports"
-    ],
-    "angle": "speed-on-set",
-    "painPoint": "clock-pressure",
-    "format": "pain-callout",
-    "tone": "urgent",
-    "product": "",
     "needsProof": false,
     "score": 7
   },
@@ -1878,7 +1680,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0201",
@@ -1906,7 +1708,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0203",
@@ -1934,7 +1736,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0205",
@@ -1948,21 +1750,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 9
-  },
-  {
-    "id": "h0206",
-    "text": "Heron across the pond at dusk. My flash gave up halfway.",
-    "personas": [
-      "sports"
-    ],
-    "angle": "creative-looks",
-    "painPoint": "no-reach",
-    "format": "story-opener",
-    "tone": "expert",
-    "product": "MagBeam",
-    "needsProof": true,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0207",
@@ -2077,20 +1865,6 @@
     "score": 7
   },
   {
-    "id": "h0216",
-    "text": "You delivered them. They look like every school photo since 1998.",
-    "personas": [
-      "sports"
-    ],
-    "angle": "identity-status",
-    "painPoint": "flat-boring-light",
-    "format": "pain-callout",
-    "tone": "empathetic",
-    "product": "",
-    "needsProof": false,
-    "score": 8
-  },
-  {
     "id": "h0217",
     "text": "POV: you own a nice camera, so you're the team photographer.",
     "personas": [
@@ -2118,7 +1892,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0219",
@@ -2161,20 +1935,6 @@
     "product": "",
     "needsProof": false,
     "score": 8
-  },
-  {
-    "id": "h0278",
-    "text": "Three teams, three sets of colors, zero gel sheets taped to anything.",
-    "personas": [
-      "sports"
-    ],
-    "angle": "gels-color",
-    "painPoint": "fiddly-attachments",
-    "format": "bold-claim",
-    "tone": "bold",
-    "product": "Pro Gels",
-    "needsProof": true,
-    "score": 7
   },
   {
     "id": "h0279",
@@ -2258,7 +2018,7 @@
     "tone": "expert",
     "product": "MagGrid",
     "needsProof": true,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0226",
@@ -2286,7 +2046,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0228",
@@ -2300,7 +2060,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0229",
@@ -2370,7 +2130,7 @@
     "tone": "expert",
     "product": "MagSnoot",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0234",
@@ -2706,7 +2466,7 @@
     "tone": "expert",
     "product": "MagSphere",
     "needsProof": true,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0255",
@@ -2762,7 +2522,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0259",
@@ -2849,20 +2609,6 @@
     "score": 7
   },
   {
-    "id": "h0265",
-    "text": "Powder room speedlight, great room strobe. Your hands can't tell.",
-    "personas": [
-      "real-estate"
-    ],
-    "angle": "ecosystem",
-    "painPoint": "mismatched-mounts",
-    "format": "bold-claim",
-    "tone": "expert",
-    "product": "",
-    "needsProof": false,
-    "score": 7
-  },
-  {
     "id": "h0266",
     "text": "\"Figured it wouldn't fit. I shoot houses, not brides. Wrong twice.\"",
     "personas": [
@@ -2874,7 +2620,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": true,
-    "score": 9
+    "score": 7
   },
   {
     "id": "h0267",
@@ -2944,7 +2690,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0272",
@@ -2958,7 +2704,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0273",
@@ -3000,7 +2746,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0276",
@@ -3031,20 +2777,6 @@
     "score": 7
   },
   {
-    "id": "h0286",
-    "text": "You nailed the window pull. Then you looked up. Walnut ceiling.",
-    "personas": [
-      "real-estate"
-    ],
-    "angle": "consistency",
-    "painPoint": "nowhere-to-bounce",
-    "format": "story-opener",
-    "tone": "expert",
-    "product": "",
-    "needsProof": false,
-    "score": 8
-  },
-  {
     "id": "h0287",
     "text": "POV: the listing says \"rustic charm.\" You already know the ceiling.",
     "personas": [
@@ -3056,7 +2788,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0288",
@@ -3141,7 +2873,7 @@
     "tone": "witty",
     "product": "MagSphere",
     "needsProof": true,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0294",
@@ -3300,21 +3032,6 @@
     "score": 7
   },
   {
-    "id": "h0305",
-    "text": "Worried about lock in? Your drawer of junk is the alternative.",
-    "personas": [
-      "hobbyist",
-      "pro-switcher"
-    ],
-    "angle": "ecosystem",
-    "painPoint": "modifier-graveyard",
-    "format": "contrarian",
-    "tone": "expert",
-    "product": "",
-    "needsProof": false,
-    "score": 7
-  },
-  {
     "id": "h0306",
     "text": "My wife emptied the drawer. \"Do these go together?\" Not one.",
     "personas": [
@@ -3339,20 +3056,6 @@
     "painPoint": "price-doubt",
     "format": "pain-callout",
     "tone": "witty",
-    "product": "Starter Kit",
-    "needsProof": true,
-    "score": 8
-  },
-  {
-    "id": "h0308",
-    "text": "Three pieces, about $110. Now total the bargain diffusers that did nothing.",
-    "personas": [
-      "hobbyist"
-    ],
-    "angle": "value-vs-cost",
-    "painPoint": "modifier-graveyard",
-    "format": "stat",
-    "tone": "bold",
     "product": "Starter Kit",
     "needsProof": true,
     "score": 7
@@ -3398,7 +3101,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0313",
@@ -3484,7 +3187,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0403",
@@ -3499,7 +3202,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 10
+    "score": 9
   },
   {
     "id": "h0317",
@@ -3560,21 +3263,6 @@
     "score": 7
   },
   {
-    "id": "h0321",
-    "text": "Bargain gear while you learn teaches one lesson: flash doesn't work.",
-    "personas": [
-      "beginner",
-      "hobbyist"
-    ],
-    "angle": "value-vs-cost",
-    "painPoint": "price-doubt",
-    "format": "contrarian",
-    "tone": "expert",
-    "product": "",
-    "needsProof": false,
-    "score": 7
-  },
-  {
     "id": "h0322",
     "text": "POV: you bubble wrapped the only gear you own that bounces.",
     "personas": [
@@ -3586,21 +3274,6 @@
     "format": "pov",
     "tone": "witty",
     "product": "",
-    "needsProof": false,
-    "score": 7
-  },
-  {
-    "id": "h0323",
-    "text": "The two step flash recipe for almost any ordinary room.",
-    "personas": [
-      "beginner",
-      "hobbyist"
-    ],
-    "angle": "consistency",
-    "painPoint": "inconsistent-results",
-    "format": "curiosity-gap",
-    "tone": "expert",
-    "product": "MagSphere",
     "needsProof": false,
     "score": 7
   },
@@ -3674,7 +3347,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": true,
-    "score": 10
+    "score": 8
   },
   {
     "id": "h0329",
@@ -3747,20 +3420,6 @@
     "tone": "expert",
     "product": "Starter Kit",
     "needsProof": false,
-    "score": 7
-  },
-  {
-    "id": "h0334",
-    "text": "\"No name flash off Amazon. Measured it twice. Fits fine.\"",
-    "personas": [
-      "beginner"
-    ],
-    "angle": "ecosystem",
-    "painPoint": "fit-doubt",
-    "format": "testimonial",
-    "tone": "empathetic",
-    "product": "MagGrip",
-    "needsProof": true,
     "score": 7
   },
   {
@@ -3846,7 +3505,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": true,
-    "score": 10
+    "score": 9
   },
   {
     "id": "h0341",
@@ -3936,7 +3595,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0406",
@@ -3951,20 +3610,6 @@
     "product": "",
     "needsProof": false,
     "score": 8
-  },
-  {
-    "id": "h0345",
-    "text": "One flash twists, one clips, one straps. Magnets: snap, snap, snap.",
-    "personas": [
-      "pro-switcher"
-    ],
-    "angle": "speed-on-set",
-    "painPoint": "fiddly-attachments",
-    "format": "us-vs-them",
-    "tone": "expert",
-    "product": "",
-    "needsProof": false,
-    "score": 7
   },
   {
     "id": "h0346",
@@ -4008,22 +3653,8 @@
     "format": "bold-claim",
     "tone": "bold",
     "product": "",
-    "needsProof": false,
-    "score": 8
-  },
-  {
-    "id": "h0349",
-    "text": "My flash's free barn doors lost a hinge mid cocktail hour.",
-    "personas": [
-      "pro-switcher"
-    ],
-    "angle": "durability",
-    "painPoint": "fragile-gear",
-    "format": "story-opener",
-    "tone": "expert",
-    "product": "",
     "needsProof": true,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0350",
@@ -4051,7 +3682,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0352",
@@ -4083,20 +3714,6 @@
     "score": 8
   },
   {
-    "id": "h0354",
-    "text": "Two flash brands means two of every modifier. Still one shoulder.",
-    "personas": [
-      "pro-switcher"
-    ],
-    "angle": "portability",
-    "painPoint": "bulky-kit",
-    "format": "stat",
-    "tone": "expert",
-    "product": "",
-    "needsProof": true,
-    "score": 7
-  },
-  {
     "id": "h0355",
     "text": "Night before the wedding. New round head flash. Modifier won't fit.",
     "personas": [
@@ -4126,20 +3743,6 @@
     "score": 8
   },
   {
-    "id": "h0357",
-    "text": "AK-R1: great value, Godox only. MagMod: pricier, grows into softboxes and strobes.",
-    "personas": [
-      "pro-switcher"
-    ],
-    "angle": "ecosystem",
-    "painPoint": "mismatched-mounts",
-    "format": "us-vs-them",
-    "tone": "expert",
-    "product": "",
-    "needsProof": true,
-    "score": 7
-  },
-  {
     "id": "h0358",
     "text": "The kit bundled with my flash made every shot but this one.",
     "personas": [
@@ -4151,7 +3754,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": true,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0359",
@@ -4168,21 +3771,6 @@
     "score": 7
   },
   {
-    "id": "h0360",
-    "text": "POV: tungsten reception, new flash. You're the gel holder now.",
-    "personas": [
-      "pro-switcher",
-      "wedding"
-    ],
-    "angle": "gels-color",
-    "painPoint": "color-mismatch",
-    "format": "pov",
-    "tone": "witty",
-    "product": "Pro Gels",
-    "needsProof": false,
-    "score": 7
-  },
-  {
     "id": "h0361",
     "text": "You can peel the flash brand labels off your modifier pouches now.",
     "personas": [
@@ -4194,7 +3782,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0362",
@@ -4208,7 +3796,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0363",
@@ -4222,7 +3810,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0364",
@@ -4236,21 +3824,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 9
-  },
-  {
-    "id": "h0365",
-    "text": "\"Read about grips tearing on round heads. Looked mine up. No drama.\"",
-    "personas": [
-      "pro-switcher"
-    ],
-    "angle": "social-proof",
-    "painPoint": "fit-doubt",
-    "format": "testimonial",
-    "tone": "empathetic",
-    "product": "MagGrip",
-    "needsProof": true,
-    "score": 7
+    "score": 8
   },
   {
     "id": "h0366",
@@ -4309,20 +3883,6 @@
     "product": "MagGrip",
     "needsProof": false,
     "score": 7
-  },
-  {
-    "id": "h0370",
-    "text": "Flash brands will never settle. Buy modifiers that don't care who wins.",
-    "personas": [
-      "pro-switcher"
-    ],
-    "angle": "ecosystem",
-    "painPoint": "mismatched-mounts",
-    "format": "contrarian",
-    "tone": "bold",
-    "product": "",
-    "needsProof": false,
-    "score": 8
   },
   {
     "id": "h0371",
@@ -4404,21 +3964,6 @@
     "painPoint": "clock-pressure",
     "format": "pov",
     "tone": "urgent",
-    "product": "",
-    "needsProof": false,
-    "score": 8
-  },
-  {
-    "id": "h0154",
-    "text": "No assistant. How many hands does your modifier need?",
-    "personas": [
-      "travel",
-      "run-and-gun"
-    ],
-    "angle": "speed-on-set",
-    "painPoint": "no-assistant",
-    "format": "question",
-    "tone": "bold",
     "product": "",
     "needsProof": false,
     "score": 8
@@ -4507,7 +4052,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": true,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0161",
@@ -4648,7 +4193,7 @@
     "tone": "empathetic",
     "product": "MagGrip",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0171",
@@ -4662,7 +4207,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0172",
@@ -4746,7 +4291,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0179",
@@ -4845,7 +4390,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0058",
@@ -4904,20 +4449,6 @@
     "product": "",
     "needsProof": true,
     "score": 9
-  },
-  {
-    "id": "h0062",
-    "text": "Two rare earth magnets between your grid and the lawn you're sprinting across.",
-    "personas": [
-      "run-and-gun"
-    ],
-    "angle": "durability",
-    "painPoint": "fragile-gear",
-    "format": "stat",
-    "tone": "expert",
-    "product": "MagGrip",
-    "needsProof": true,
-    "score": 7
   },
   {
     "id": "h0063",
@@ -5046,7 +4577,7 @@
     "tone": "witty",
     "product": "Pro Gels",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0072",
@@ -5232,7 +4763,7 @@
     "tone": "witty",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 7
   },
   {
     "id": "h0094",
@@ -5333,20 +4864,6 @@
     "score": 7
   },
   {
-    "id": "h0377",
-    "text": "What does demo gear look like after forty workshops of nervous beginners?",
-    "personas": [
-      "educator"
-    ],
-    "angle": "durability",
-    "painPoint": "fragile-gear",
-    "format": "question",
-    "tone": "witty",
-    "product": "",
-    "needsProof": false,
-    "score": 7
-  },
-  {
     "id": "h0378",
     "text": "\"Students drop, stretch and overstuff my loaner kits. Same kits, third season.\"",
     "personas": [
@@ -5428,7 +4945,7 @@
     "tone": "empathetic",
     "product": "",
     "needsProof": false,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0384",
@@ -5471,20 +4988,6 @@
     "product": "",
     "needsProof": true,
     "score": 8
-  },
-  {
-    "id": "h0387",
-    "text": "POV: you skip the Kelvin slide and snap on a CTO.",
-    "personas": [
-      "educator"
-    ],
-    "angle": "gels-color",
-    "painPoint": "color-mismatch",
-    "format": "pov",
-    "tone": "expert",
-    "product": "Pro Gels",
-    "needsProof": false,
-    "score": 7
   },
   {
     "id": "h0388",
@@ -5667,7 +5170,7 @@
     "tone": "bold",
     "product": "",
     "needsProof": true,
-    "score": 9
+    "score": 8
   },
   {
     "id": "h0411",
@@ -5681,7 +5184,7 @@
     "tone": "expert",
     "product": "",
     "needsProof": false,
-    "score": 8
+    "score": 7
   },
   {
     "id": "h0412",
