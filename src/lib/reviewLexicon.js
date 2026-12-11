@@ -15,7 +15,8 @@ export const POSITIVE_WORDS = [
 
 export const NEGATIVE_WORDS = [
   'hate', 'hated', 'disappoint*', 'frustrat*', 'annoy*', 'terrible', 'awful', 'horrible', 'useless', 'waste', 'wasted', 'wasting', 'broke',
-  'broken', 'flimsy', 'overpriced', 'expensive', 'pricey', 'heavy', 'bulky', 'lost', 'lose', 'losing', 'fell', 'falls',
+  'broken', 'flimsy', 'overpriced', 'expensive', 'pricey', 'heavy', 'bulky', 'lost', 'lose', 'losing', 'fell off', 'falls off',
+  'fell apart', 'falls apart', 'fall apart', 'falling apart', 'falling off', 'fell over', 'falls over', 'fell out', 'falls out',
   'fall off', 'slip*', 'loose', 'struggl*', 'fumbl*', 'fiddl*', 'wrestl*', 'pain', 'nightmare', 'stress*', 'panic*',
   'dread*', 'scared', 'afraid', 'intimidat*', 'nervous', 'harsh', 'ugly', 'washed out', 'missed', 'problem', 'issue',
   'complain*', 'return', 'returned', 'returning', 'refund', 'regret', 'unfortunately', 'difficult', 'awkward', 'worse',
@@ -23,6 +24,24 @@ export const NEGATIVE_WORDS = [
   'top heavy', 'too much', 'not worth', 'hard to', 'weak', 'weaker', 'missing', 'costs extra', 'cost extra',
   'think hard', 'not cheap', 'wish', 'complaint',
 ]
+
+/**
+ * Phrases that hold a negative word and say nothing negative: the words inside them are not counted
+ * as a pain. "The toddler loses interest" is not a lost piece.
+ */
+export const NOT_NEGATIVE_PHRASES = [
+  'loses interest', 'lose interest', 'lost interest', 'losing interest', 'lost count', 'lose count', 'lost track of time',
+  'no problem', 'no problems', 'not a problem', 'no issue', 'no issues', 'not an issue', 'no complaint', 'no complaints',
+  'no stress', 'stress free', 'no regrets', 'no regret', 'missed a shot since', 'broke the bank', 'break the bank',
+  'heavy use', 'heavy duty', 'pain free', 'too much fun', 'fell in love', 'weak spot', 'lost for words',
+]
+
+/**
+ * The reviewer's own fear or dread, told in the first person: "I panicked", "I dreaded recital
+ * season". In a happy review that is the story of how things were before, not a complaint.
+ */
+export const OWN_FEAR_PATTERN =
+  /\bi (?:was |felt |got |always |just |really |honestly |used to |would |had |still )*(?:so |too |really |completely |totally )?(?:panick\w*|dread\w*|scared|terrified|afraid|nervous|stress\w*|worried|intimidated|froze|avoided|gave up|struggled)\b/i
 
 /** Signs that a pain is about the old way of working, not about this product. */
 export const OLD_WAY_PATTERN =
@@ -43,7 +62,38 @@ export const CONCRETE_WORDS = [
   'apartment', 'hallway', 'tent', 'barn', 'beach', 'field', 'banquet', 'dance floor', 'altar', 'aisle', 'cake', 'rings',
   'couple', 'guests', 'planner', 'wind', 'rain', 'winter', 'summer', 'december', 'january', 'golden hour', 'living room',
   'basement', 'hotel', 'restaurant', 'office', 'stage', 'locker room', 'car', 'trunk', 'airport', 'flight',
+  // Work beyond weddings: food, pets, schools, shops, shows, homes, the street.
+  'conference room', 'lobby', 'hall', 'bar', 'cafe', 'bakery', 'market', 'shop', 'store', 'counter', 'warehouse', 'garage',
+  'backyard', 'park', 'parking lot', 'street', 'pier', 'school', 'classroom', 'class', 'bleachers', 'recital', 'auditorium',
+  'theater', 'theatre', 'concert', 'festival', 'party', 'birthday', 'graduation', 'prom', 'quinceanera', 'house', 'lawn',
+  'porch', 'dusk', 'dawn', 'twilight', 'noon', 'midnight', 'sunrise', 'morning', 'evening', 'weekend', 'friday', 'saturday',
+  'sunday', 'dessert', 'dinner', 'lunch', 'breakfast', 'coffee', 'plate', 'candle', 'video',
 ]
+
+/** Somebody other than the reviewer. A quote with a second person in it is a scene, not a caption. */
+export const PEOPLE_WORDS = [
+  'guests', 'guest', 'bride', 'groom', 'client', 'couple', 'sister', 'brother', 'mom', 'mother', 'dad', 'father', 'husband',
+  'wife', 'daughter', 'son', 'kid', 'kids', 'child', 'children', 'baby', 'toddler', 'grandma', 'grandmother', 'grandpa',
+  'parents', 'boss', 'owner', 'manager', 'planner', 'coordinator', 'lady', 'guy', 'second shooter', 'assistant', 'realtor',
+  'agent', 'teacher', 'coach', 'students', 'student', 'team', 'friend', 'friends', 'neighbor', 'everybody', 'everyone',
+  'nobody', 'no one', 'people', 'crowd', 'audience', 'model', 'chef', 'dj', 'officiant', 'guitarist', 'band', 'dancer',
+  'dancers', 'players', 'dog', 'cat', 'puppy', 'terrier', 'horse',
+]
+
+/** What other people did because of the pictures or the gear. */
+export const REACTION_PATTERN =
+  /\b(?:asked (?:if|me|whether|who|what|how|where|for)|wanted to know|made (?:my|the|a|her|his|our|their) \w+(?: \w+)? (?:cry|smile|laugh|gasp)|cried|teared up|gasped|stopped (?:squinting|blinking|flinching|complaining|asking|noticing)|(?:nobody|no one) (?:notic\w+|blink\w+|squint\w+|flinch\w+|complain\w+)|did not even notice|didn't even notice|didn’t even notice|thought i (?:had|was|used|hired|brought)|could not believe|couldn't believe|couldn’t believe|borrowed (?:it|mine|them)|did not get it back|didn't get it back|didn’t get it back|never got it back|stole (?:it|mine)|complimented|printed (?:it|that|one|them)|ordered one|bought one)\b/i
+
+/** A result the reviewer can count: the work paid off. */
+export const PAYOFF_PATTERN =
+  /\b(?:paid for (?:itself|themselves|the|my|our)|booked (?:me|us|three|two|four|five|another|again|solid|out)|rebooked|hired me|went pending|listed the house|sold (?:the|out|in)|got the job|kept going|kept shooting|never (?:\w+ ){1,4}again)\b/i
+
+/** A comparison with something from everyday life: "quicker than my coffee order". */
+export const EVERYDAY_COMPARISON_PATTERN = /\b(?:\w{3,}er|less|more|fewer) than (?:my|a|an|the|our|any)\b(?! old\b| other\b| previous\b| last\b| competition\b| rest\b)/i
+
+/** What the light did, in words a reader can see. */
+export const PICTURE_PATTERN =
+  /\b(?:glow(?:ed|s|ing)?|lit up|fell to black|went black|circle of light|pool of light|shiny (?:nose|forehead|foreheads|skin|faces?)|demon eyes|red eyes|raccoon eyes|silhouettes?|catchlights?|sparkl\w+|stayed blue|you want to touch|looked like they had|squinting)\b/i
 
 /** Gear a photographer can picture. Naming one makes a quote concrete and gives pronouns something to point at. */
 export const THING_WORDS = [
@@ -58,11 +108,11 @@ export const CLICHE_PATTERN =
 
 /** Number words that carry a fact when a unit follows them. */
 export const NUMBER_WORD_PATTERN = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand|half|dozen|twice|\d+(?:[.,]\d+)?)\b/i
-export const UNIT_PATTERN = /\b(?:\d+\s?(?:am|pm)|seconds?|minutes?|hours?|days?|weeks?|months?|years?|seasons?|weddings?|shoots?|sessions?|times|stops?|feet|foot|bucks|dollars)\b/i
+export const UNIT_PATTERN = /\b(?:\d+\s?(?:am|pm)|seconds?|minutes?|hours?|days?|nights?|weekends?|weeks?|months?|years?|seasons?|weddings?|shoots?|sessions?|gigs?|jobs?|times|stops?|feet|foot|bucks|dollars|kids|guests|people|frames|headshots|portraits)\b/i
 
 /** Words a quote cannot end on: the thought is still open. */
 export const DANGLING_ENDS = new Set(
-  'a an the and or but so because that than then to of with for from in on at by my your our their his her its is are was were be been am do does did have has had will would can could should i we you they he she when while if as tried got made used bought needed wanted like about into over why how what where who since until though although'.split(' '),
+  'a an the and or but so because that than then to of with for from in on at by my your our their his her its is are was were be been am have has had will would can could should i we you they he she when while if as tried got made used bought needed wanted like about into over why how what where who since until though although'.split(' '),
 )
 
 
@@ -112,6 +162,8 @@ export const GENERIC_WORDS = new Set(
  * that exact line:
  *   needs   'struggle' = a pain told about the old way of working (or, when complaints are switched
  *           on, any pain); 'praise' = a happy sentence; 'any' = either, but never a complaint.
+ *   (a concept may also carry `not`: phrases that use one of its words in another sense. A sentence
+ *   that holds one is not filed under the concept. "Fast shipping" is not speed on set.)
  *   all     groups of words. The review sentence must contain at least one entry from every group.
  *           Every concrete noun in the line appears in a group, so a line about a softbox is never
  *           shown above a review that does not mention one.
@@ -123,6 +175,7 @@ export const CONCEPTS = [
     label: 'Speed on set',
     hints: ['speed', 'fast', 'quick', 'slow'],
     words: ['fast', 'faster', 'quick', 'quickly', 'quicker', 'speed', 'in seconds', 'few seconds', 'two seconds', 'five seconds', 'takes seconds', 'instant', 'instantly', 'snap*', 'swap*', 'on the fly', 'in a snap', 'rapid', 'in no time'],
+    not: ['fast shipping', 'quick shipping', 'shipping was fast', 'shipping was quick', 'shipped fast', 'shipped quickly', 'fast delivery', 'quick delivery', 'delivery was fast', 'delivery was quick', 'arrived fast', 'arrived quickly', 'came fast', 'came quickly', 'quick response', 'fast response', 'quick reply', 'fast reply', 'quick refund', 'fast refund'],
     lines: [
       { kind: 'pain', needs: 'struggle', text: 'Every second spent fiddling with a modifier is a shot you never get back.', all: [['fiddl*', 'fumbl*', 'wrestl*', 'struggl*', 'fighting'], ['miss*', 'late', 'skip*', 'slow', 'minutes', 'forever', 'too long']] },
     ],
@@ -142,6 +195,7 @@ export const CONCEPTS = [
     label: 'Straps, velcro and tape',
     hints: ['velcro', 'strap', 'tape', 'fiddly', 'attachment'],
     words: ['velcro', 'strap', 'tape', 'taped', 'gaffer', 'rubber band', 'bungee', 'fiddl*', 'fumbl*', 'wrestl*', 'attach*', 'clumsy'],
+    not: ['carrying case', 'carry case', 'case had a strap', 'bag had a strap', 'shoulder strap', 'camera strap', 'wrist strap', 'neck strap', 'bag strap', 'tape measure'],
     lines: [
       { kind: 'pain', needs: 'any', text: 'Velcro and gaffer tape are not a lighting system.', all: [['velcro'], ['gaffer', 'tape', 'taped']] },
     ],
@@ -179,7 +233,7 @@ export const CONCEPTS = [
     key: 'missed',
     label: 'Missed moments',
     hints: ['missed', 'miss', 'moment'],
-    words: ['missed', 'miss', 'moment', 'first dance', 'first kiss', 'fleeting', 'too late', 'keep up', 'ready in time', 'never miss', 'split second', 'caught', 'grand entrance', 'bouquet'],
+    words: ['missed', 'miss', 'moment', 'first dance', 'first kiss', 'fleeting', 'too late', 'keep up', 'ready in time', 'never miss', 'split second', 'caught the', 'caught every', 'caught it', 'grand entrance', 'bouquet'],
     lines: [
       { kind: 'pain', needs: 'struggle', text: 'The moment will not wait while you fix your flash.', all: [['moment', 'first dance', 'first kiss', 'entrance', 'toast', 'bouquet'], ['miss*', 'too late', 'not ready', 'still adjusting', 'fixing', 'fumbl*', 'fiddl*']] },
     ],
@@ -198,7 +252,7 @@ export const CONCEPTS = [
     key: 'creative',
     label: 'Creative control',
     hints: ['creative', 'creativity', 'dramatic', 'boring', 'forgettable'],
-    words: ['creative', 'creativity', 'dramatic', 'mood', 'moody', 'spotlight', 'snoot', 'grid', 'control', 'shape', 'shaping', 'sculpt*', 'background', 'rim', 'effect', 'pattern', 'experiment*', 'spill'],
+    words: ['creative', 'creativity', 'dramatic', 'mood', 'moody', 'spotlight', 'snoot', 'grid', 'control', 'shape', 'shaping', 'sculpt*', 'background', 'rim light', 'rim lights', 'rim lighting', 'rim lit', 'effect', 'pattern', 'experiment*', 'spill', 'honeycomb', 'circle of light'],
     lines: [
       { kind: 'claim', needs: 'praise', text: 'Grid it, gel it. One snap each.', all: [['grid'], ['gel', 'gels'], ['snap*', 'stack*', 'swap*', 'pop*']] },
     ],

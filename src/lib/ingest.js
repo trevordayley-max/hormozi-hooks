@@ -57,9 +57,30 @@ const SIGNATURES = [
   { what: 'a program file', bytes: [0x7f, 0x45, 0x4c, 0x46] },
 ]
 
-/** Name the kind of binary file these bytes are, or '' when no known signature matches. */
+/** Bytes that plain text never holds: NUL and the other control codes, leaving out tab, line feed, form feed and carriage return. */
+function hasControlBytes(bytes, limit = 4096) {
+  const end = Math.min(bytes.length, limit)
+  for (let i = 0; i < end; i++) {
+    const b = bytes[i]
+    if (b < 0x09 || b === 0x0b || (b > 0x0d && b < 0x20) || b === 0x7f) return true
+  }
+  return false
+}
+
+/**
+ * Name the kind of binary file these bytes are, or '' when no known signature matches.
+ * A signature made of plain letters ("ID3", "OTTO", "GIF8", "RIFF") is also how an ordinary cell can
+ * start, so it only counts when the bytes after it are not text. A real font, sound or image file
+ * has control bytes within its first few hundred bytes. A PDF can be all text, so it is also known
+ * by the object markers every PDF carries.
+ */
 export function sniffBinary(bytes) {
-  for (const sig of SIGNATURES) if (startsWith(bytes, sig.bytes, sig.offset || 0)) return sig.what
+  for (const sig of SIGNATURES) {
+    if (!startsWith(bytes, sig.bytes, sig.offset || 0)) continue
+    const lettersOnly = sig.bytes.every((b) => b >= 0x20 && b < 0x7f)
+    if (!lettersOnly || hasControlBytes(bytes)) return sig.what
+    if (sig.what === 'a PDF' && (hasBytes(bytes, 'endobj', 2_000_000) || hasBytes(bytes, '%%EOF', 2_000_000))) return sig.what
+  }
   return ''
 }
 
@@ -89,19 +110,88 @@ function guessUtf16(bytes) {
   return ''
 }
 
-const ENCODING_LABELS = { 'utf-8': 'UTF-8', 'utf-16le': 'UTF-16 (little endian)', 'utf-16be': 'UTF-16 (big endian)', 'windows-1252': 'Windows 1252' }
+const ENCODING_LABELS = { 'utf-8': 'UTF-8', 'utf-16le': 'UTF-16 (little endian)', 'utf-16be': 'UTF-16 (big endian)', 'windows-1252': 'Windows 1252', macintosh: 'Mac Roman' }
 
 function decodeWith(encoding, bytes, fatal = false) {
   return new TextDecoder(encoding, { fatal }).decode(bytes)
 }
 
+function decodeWindows1252(bytes) {
+  try {
+    return decodeWith('windows-1252', bytes)
+  } catch {
+    // Runtimes without the legacy table: Latin 1 covers every letter that matters here.
+    let text = ''
+    for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192))
+    return text
+  }
+}
+
+// Mac Roman, bytes 0x80 to 0xFF. Kept here so the result does not depend on the runtime's tables.
+const MAC_ROMAN_HIGH = 'ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ÆØ∞±≤≥¥µ∂∑∏π∫ªºΩæø¿¡¬√ƒ≈∆«»… ÀÃÕŒœ–—“”‘’÷◊ÿŸ⁄€‹›ﬁﬂ‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔÒÚÛÙıˆ˜¯˘˙˚¸˝˛ˇ'
+
+function decodeMacRoman(bytes) {
+  let text = ''
+  for (let i = 0; i < bytes.length; i += 8192) {
+    const chunk = bytes.subarray(i, i + 8192)
+    const codes = new Array(chunk.length)
+    for (let k = 0; k < chunk.length; k++) codes[k] = chunk[k] < 0x80 ? chunk[k] : MAC_ROMAN_HIGH.charCodeAt(chunk[k] - 0x80)
+    text += String.fromCharCode(...codes)
+  }
+  return text
+}
+
+// What review text really holds beyond plain ASCII: curly quotes, dashes, a few symbols and the
+// accented letters of western European languages.
+const TYPOGRAPHIC = new Set('\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u2022\u2122\u00AE\u00A9\u00B0\u20AC\u00A3\u00AB\u00BB\u00A1\u00BF\u00BD\u00D7')
+const COMMON_LOWER = new Set('\u00E0\u00E1\u00E2\u00E4\u00E3\u00E5\u00E7\u00E8\u00E9\u00EA\u00EB\u00EC\u00ED\u00EE\u00EF\u00F1\u00F2\u00F3\u00F4\u00F6\u00F5\u00F9\u00FA\u00FB\u00FC\u0153\u00E6\u00F8\u00DF')
+const COMMON_UPPER = new Set('\u00C0\u00C1\u00C2\u00C4\u00C3\u00C5\u00C7\u00C8\u00C9\u00CA\u00CB\u00CC\u00CD\u00CE\u00CF\u00D1\u00D2\u00D3\u00D4\u00D6\u00D5\u00D9\u00DA\u00DB\u00DC\u0152\u00C6\u00D8\u00D0\u0160\u017D\u0178')
+const isLower = (ch) => ch !== undefined && ch.toLowerCase() === ch && ch.toUpperCase() !== ch
+const isLetter = (ch) => ch !== undefined && ch.toLowerCase() !== ch.toUpperCase()
+
 /**
- * Decode text bytes. Order: byte order marks, UTF-16 without a mark when the zero byte pattern makes
- * it plain, strict UTF-8, and Windows 1252 for everything that is not valid UTF-8 (the default CSV
- * from Excel on Windows). `assumed` is true when the encoding was a guess the user should know about.
+ * How much a decoded text reads like real writing, judged on its non ASCII characters only. Curly
+ * quotes and dashes where punctuation goes and accented letters inside words add to the score. A
+ * capital accented letter after a small one ("donÕt", "cafŽ"), a stray symbol or a control code
+ * takes away. `odd` counts the characters that took away.
+ */
+function plausibility(text) {
+  let score = 0
+  let odd = 0
+  let high = 0
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i)
+    if (code < 0x80) continue
+    high += 1
+    const ch = text[i]
+    const prev = text[i - 1]
+    const next = text[i + 1]
+    let points
+    if (code === 0xa0) points = 0
+    else if (TYPOGRAPHIC.has(ch)) {
+      // A dash or a double quote wedged between two small letters ("Se–ora") is no punctuation.
+      const wedged = isLower(prev) && isLower(next) && ch !== '\u2019' && ch !== '\u2018'
+      points = wedged ? 0 : 2
+    } else if (COMMON_LOWER.has(ch)) points = isLetter(prev) || isLetter(next) ? 1 : -1
+    else if (COMMON_UPPER.has(ch)) points = isLower(prev) ? -3 : isLetter(next) ? 0 : -1
+    else points = code < 0xa0 ? -4 : -2
+    if (points < 0) odd += 1
+    score += points
+  }
+  return { score, odd, high }
+}
+
+/**
+ * Decode text bytes. Order: byte order marks; UTF-16 without a mark when the zero byte pattern makes
+ * it plain; strict UTF-8; UTF-8 with a few bad bytes (those become U+FFFD and the rest of the file
+ * keeps its letters); then the two old single byte encodings a spreadsheet export can be in, Windows
+ * 1252 and Mac Roman, whichever reads more like real text.
+ * `assumed` is true when the encoding was a guess the user should know about. `certain` is false
+ * when the guess could be wrong: the caller must then keep every sentence that holds a non ASCII
+ * character out of quotation marks.
  */
 export function decodeBytes(bytes) {
-  const done = (encoding, text, assumed) => ({ text, encoding, label: ENCODING_LABELS[encoding], assumed, replacements: (text.match(/�/g) || []).length })
+  const done = (encoding, text, assumed, certain = true) => ({ text, encoding, label: ENCODING_LABELS[encoding], assumed, certain, replacements: (text.match(/\uFFFD/g) || []).length })
   if (startsWith(bytes, [0xef, 0xbb, 0xbf])) return done('utf-8', decodeWith('utf-8', bytes), false)
   if (startsWith(bytes, [0xff, 0xfe])) return done('utf-16le', decodeWith('utf-16le', bytes), false)
   if (startsWith(bytes, [0xfe, 0xff])) return done('utf-16be', decodeWith('utf-16be', bytes), false)
@@ -112,15 +202,35 @@ export function decodeBytes(bytes) {
   } catch {
     // Not valid UTF-8.
   }
-  let text
-  try {
-    text = decodeWith('windows-1252', bytes)
-  } catch {
-    // Runtimes without the legacy table: Latin 1 covers every letter that matters here.
-    text = ''
-    for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192))
+
+  // Judge on a stretch of the file that starts just before its first non ASCII byte, so a large
+  // file costs no more than a small one.
+  let first = 0
+  while (first < bytes.length && bytes[first] < 0x80) first += 1
+  const from = Math.max(0, first - 1000)
+  const sample = bytes.length - from > 400_000 ? bytes.subarray(from, from + 400_000) : bytes.subarray(from)
+
+  // Mostly UTF-8 with a damaged byte here and there? Count what decodes against what does not.
+  const loose = decodeWith('utf-8', sample)
+  let valid = 0
+  let broken = 0
+  for (let i = 0; i < loose.length; i++) {
+    const code = loose.charCodeAt(i)
+    if (code === 0xfffd) broken += 1
+    else if (code >= 0x80 && !(code >= 0xdc00 && code <= 0xdfff)) valid += 1
   }
-  return done('windows-1252', text, true)
+  if (valid >= 2 && valid >= broken * 2) return done('utf-8', decodeWith('utf-8', bytes), false)
+
+  const asWindows = plausibility(decodeWindows1252(sample))
+  const asMac = plausibility(decodeMacRoman(sample))
+  const macWins = asMac.score > asWindows.score
+  const best = macWins ? asMac : asWindows
+  const other = macWins ? asWindows : asMac
+  // A clear call: nothing odd in the winner, and the other reading is plainly worse.
+  let certain = best.odd === 0 && best.score - other.score >= Math.max(2, best.high * 0.25)
+  // A few valid UTF-8 sequences among the bad ones: it may be UTF-8 after all.
+  if (valid > 0) certain = false
+  return done(macWins ? 'macintosh' : 'windows-1252', macWins ? decodeMacRoman(bytes) : decodeWindows1252(bytes), true, certain)
 }
 
 /** Share of characters that never appear in a text export: control codes and undecodable bytes. */
@@ -143,8 +253,43 @@ function looksLikeJson(text) {
     JSON.parse(t)
     return true
   } catch {
-    return false
+    // Not one JSON document. One JSON object per line is still JSON.
   }
+  const lines = t.split(/\r?\n/).filter((line) => line.trim() !== '').slice(0, 5)
+  if (lines.length < 2) return false
+  return lines.every((line) => {
+    const l = line.trim()
+    if (!/^\{.*\}$/.test(l)) return false
+    try {
+      JSON.parse(l)
+      return true
+    } catch {
+      return false
+    }
+  })
+}
+
+/** Name the kind of markup document this text is (a web page, an SVG image, XML), or '' for anything else. */
+function sniffMarkup(text) {
+  const t = text.trim()
+  if (!t.startsWith('<')) return ''
+  const head = t.slice(0, 2000).toLowerCase()
+  const declared = /^<\?xml\b|^<!doctype\b/.test(head)
+  const root = /^<([a-z][\w:-]*)[\s>]/.exec(head)
+  // A cell can start with a tag. A document starts with one and ends by closing it.
+  const closesRoot = root && t.slice(-200).toLowerCase().trimEnd().endsWith(`</${root[1]}>`)
+  if (!declared && !closesRoot) return ''
+  if (/<svg[\s>]/.test(head)) return 'an SVG image'
+  if (/^<!doctype html|<html[\s>]/.test(head)) return 'a web page'
+  return 'an XML file'
+}
+
+/** Notes kept as Markdown: a heading line, or most lines opening with a list or heading mark. */
+function looksLikeMarkdown(text) {
+  const lines = text.split(/\r?\n/).filter((line) => line.trim() !== '').slice(0, 40)
+  if (lines.length === 0) return false
+  const marked = lines.filter((line) => /^\s*(?:#{1,6}\s|[-*+]\s|>\s|\d+[.)]\s|```)/.test(line)).length
+  return /^#{1,6}\s/.test(lines[0]) || (lines.length >= 3 && marked / lines.length >= 0.6)
 }
 
 const headerKey = (headers) => headers.map((h) => h.toLowerCase().replace(/\s+/g, ' ').trim()).slice().sort().join('\u0001')
@@ -212,6 +357,7 @@ async function tableFromWorkbook(data, { xlsxReader }) {
     sheetCount: sheets.length,
     delimiter: '',
     encoding: '',
+    uncertainText: false,
     unterminatedQuotes: 0,
     warnings: [],
   }
@@ -248,6 +394,8 @@ export async function tableFromFile({ name, bytes, xlsxReader, pause }) {
   const decoded = decodeBytes(data)
   if (junkShare(decoded.text) > 0.02) throw new IngestError(`This file is not text. ${NOT_A_SPREADSHEET}`)
   if (looksLikeJson(decoded.text)) throw new IngestError('This is a JSON file, not a spreadsheet. Export the reviews as CSV or XLSX and upload that.')
+  const markup = sniffMarkup(decoded.text)
+  if (markup) throw new IngestError(`This is ${markup}, not a spreadsheet. Export the reviews as CSV or XLSX and upload that.`)
 
   const parsed = decoded.text.length > 2_000_000 ? await parseCsvAsync(decoded.text, { pause }) : parseCsv(decoded.text)
   const table = rowsToTable(parsed.rows)
@@ -256,10 +404,20 @@ export async function tableFromFile({ name, bytes, xlsxReader, pause }) {
   }
   const warnings = []
   if (ext === 'xls') warnings.push('This file is named .xls but it holds plain text, so it was read as a CSV.')
-  if (decoded.assumed) warnings.push(`This file is not UTF-8, so it was read as ${decoded.label}. If names or quotation marks look wrong, save it as "CSV UTF-8" and upload it again.`)
+  if (table.headers.length === 1 && looksLikeMarkdown(decoded.text)) {
+    warnings.push('This looks like a notes file, not a spreadsheet export. It was read as one column, one line per review. Check the preview before you use the hooks.')
+  }
+  if (decoded.assumed && decoded.certain) {
+    warnings.push(`This file is not UTF-8, so it was read as ${decoded.label}. If names or quotation marks look wrong, save it as "CSV UTF-8" and upload it again.`)
+  }
+  if (decoded.assumed && !decoded.certain) {
+    warnings.push(
+      `This file is not UTF-8 and its encoding could not be told for sure. It was read as ${decoded.label}. Sentences with accented letters, curly quotation marks or other special characters are kept out of quotes, because they may be wrong. Save the file as "CSV UTF-8" and upload it again to use them.`,
+    )
+  }
   if (decoded.replacements > 0) {
     warnings.push(
-      `${decoded.replacements.toLocaleString('en-US')} ${decoded.replacements === 1 ? 'character' : 'characters'} in this file could not be read and show as �. Reviews that contain one are not used as quotes. Saving the file as "CSV UTF-8" usually fixes this.`,
+      `${decoded.replacements.toLocaleString('en-US')} ${decoded.replacements === 1 ? 'character' : 'characters'} in this file could not be read and ${decoded.replacements === 1 ? 'shows' : 'show'} as \uFFFD. Sentences that contain one are not used as quotes. Saving the file as "CSV UTF-8" usually fixes this.`,
     )
   }
   if (parsed.unterminatedQuotes > 0) {
@@ -276,6 +434,8 @@ export async function tableFromFile({ name, bytes, xlsxReader, pause }) {
     sheetCount: 1,
     delimiter: parsed.delimiter,
     encoding: decoded.encoding === 'utf-8' ? '' : decoded.label,
+    // Set when the encoding was a guess that could be wrong: non ASCII text is then not quoted.
+    uncertainText: decoded.assumed && !decoded.certain,
     unterminatedQuotes: parsed.unterminatedQuotes,
     warnings,
   }

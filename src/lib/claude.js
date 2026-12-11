@@ -579,8 +579,23 @@ export function verbatimSlice(source, span) {
 
 const SPEAKER = '(?:customers?|photographers?|buyers?|owners?|users?|shooters?|reviewers?|clients?|pros|people|folks|they|he|she|someone|somebody|everyone|everybody|(?:one|a|an|another|every|each|this|that|our|my)\\s+(?:\\w+\\s+)?(?:buyer|customer|photographer|owner|user|shooter|reviewer|client|pro|person|review))'
 const SPEECH = '(?:say|says|said|saying|call|calls|called|calling|tell|tells|told|report|reports|reported|write|writes|wrote|rave|raves|raved|swear|swears|swore|admit|admits|admitted|claim|claims|claimed|describe|describes|described|put it|puts it|mention|mentions|mentioned|note|notes|noted|quote|quotes|quoted)'
+const SPEAKER_NOUN = '(?:customers?|buyers?|owners?|users?|photographers?|shooters?|reviewers?|clients?|pros?)'
 const SPEECH_CLAIM = [
   new RegExp(`\\b${SPEAKER}\\s+(?:\\w+\\s+){0,2}?${SPEECH}\\b`, 'i'),
+  // The same thing the other way round: "..., says one bride's photographer."
+  new RegExp(`\\b(?:says?|said|wrote|writes|raves?|raved|swears?|swore|admits?|admitted|reports?|reported|told us|tells us)\\s+(?:[\\w']+\\s+){0,4}?${SPEAKER_NOUN}\\b`, 'i'),
+  new RegExp(`\\b(?:reviews?|testimonials?)\\s+(?:\\w+\\s+){0,2}?${SPEECH}\\b`, 'i'),
+  // "Her words:", "a customer's own words", "real words".
+  /\b(?:her|his|their|my|our|[\w]+'s)\s+(?:own\s+|exact\s+|actual\s+|real\s+)?words\b/i,
+  /\b(?:real|actual|exact|direct|own|unedited|honest)\s+words\b/i,
+  /\baccording to\b/i,
+  /\b(?:real|actual|verified|paying|happy|satisfied|longtime|five star|5 star)\s+(?:customers?|buyers?|owners?|users?|reviewers?)\b/i,
+  // Words that announce a quotation or a review.
+  /\b(?:testimonials?|verbatim|word for word|unprompted|overheard|direct quote|and i quote|quote unquote|quote of the|star reviews?|review of the (?:day|week|month|year))\b/i,
+  /\b(?:from|in|per|via)\s+(?:a|an|one|our|the|real|actual|recent)\s+(?:[\w-]+\s+){0,2}?reviews?\b/i,
+  /\b(?:customer|buyer|owner|user|client)\s+(?:reviews?|feedback|quotes?|verdicts?|stor(?:y|ies)|comments?)\b/i,
+  // A label and a colon in front of the line: "Verdict: ...", "Review: ...".
+  /(?:^|[.!?]\s+)[^.!?:]{0,50}\b(?:words|verdicts?|reviews?|feedback|quotes?|reactions?|confessions?|comments?)\s*:/i,
   /\bin (?:their|his|her|a customer's|one customer's|one buyer's|a buyer's|an owner's|one owner's) (?:own )?words\b/i,
   /\b(?:according to|as told by|quoting|straight from|word for word from)\s+(?:a |an |one |our |real )?(?:customers?|buyers?|owners?|photographers?|reviewers?|reviews?|users?|shooters?)\b/i,
   /\b(?:real|actual|verified)\s+(?:customer\s+|buyer\s+|owner\s+)?(?:quote|review|testimonial)s?\b/i,
@@ -602,8 +617,19 @@ export function claimsCustomerSpeech(text) {
  *   quoted    how many verbatim quotations the hook holds
  *   repaired  true when the text was changed
  */
+// Asterisks, underscores and tildes around a phrase are quotation marks by another name: a model
+// that was told not to invent quotes can still write *like this*. One stressed word is only stress,
+// so its marks are simply removed.
+const EMPHASIS_SPAN = /(?<![\p{L}\p{N}*_~])(\*{1,3}|_{1,3}|~{1,2})(?=\S)([^*_~]+?)(?<=\S)\1(?![\p{L}\p{N}*_~])/gu
+
+/** First person lines read as a customer talking, so they get the Needs proof badge. */
+export function speaksInFirstPerson(text) {
+  return /(?<![\p{L}\p{N}'’])(?:I|I['’](?:m|ve|d|ll)|[Mm]y|[Mm]ine|[Mm]yself|[Mm]e)(?![\p{L}\p{N}])/u.test(String(text ?? ''))
+}
+
 export function checkQuotations(text, sources) {
-  const original = String(text ?? '')
+  const given = String(text ?? '')
+  const original = given.replace(EMPHASIS_SPAN, (whole, mark, inner) => (/["“”„‟«»‹›「」＂]/.test(inner) || !/\s/.test(inner.trim()) ? inner : `"${inner}"`))
   const spans = quotationSpans(original)
   if (hasStrayQuoteMark(original, spans)) return { ok: false, text: original, quoted: 0, repaired: false }
   let out = original
@@ -636,7 +662,7 @@ export function checkQuotations(text, sources) {
     const rebuilt = `${open}${slice}${close}${tail}`
     if (rebuilt !== original.slice(span.start, span.end)) out = `${out.slice(0, span.start)}${rebuilt}${out.slice(span.end)}`
   }
-  return { ok: true, text: out, quoted, repaired: out !== original }
+  return { ok: true, text: out, quoted, repaired: out !== given }
 }
 
 /**
@@ -700,7 +726,7 @@ export function validateSharpened(payload, { quotes, taxonomy, reviews = [] }) {
       format: resolveId(item.format, taxonomy.formats || []),
       tone: resolveId(item.tone, taxonomy.tones || []),
       product: source.quote?.product || '',
-      needsProof: item.needsProof === true || checked.quoted > 0 || speech || /\d/.test(text),
+      needsProof: item.needsProof === true || checked.quoted > 0 || speech || /\d/.test(text) || speaksInFirstPerson(text),
       score: null,
       quote: source.text,
       theme: source.theme?.label || '',

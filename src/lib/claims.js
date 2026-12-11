@@ -18,13 +18,22 @@ export const NEVER_CLAIM_RULES = [
     id: 'fits-everything',
     label: 'fits every flash',
     patterns: [
-      /\bfits?\s+(?:on\s+|onto\s+|over\s+)?(?:every|any|all|each)\b/i,
+      // "Fits any budget" and "fits every bag" are not about flash compatibility.
+      /\bfits?\s+(?:on\s+|onto\s+|over\s+)?(?:every|any|all|each)\b(?!\s+(?:\w+\s+)?(?:budgets?|bags?|pockets?|pouch(?:es)?|cases?|schedules?|styles?|workflows?)\b)/i,
       /\bfits?\s+(?:on\s+)?(?:everything|anything)\b/i,
       /\b(?:works?|compatible|pairs?)\s+(?:with|on)\s+(?:every|any|all|each)\s+(?:\w+\s+){0,2}?(?:flash(?:es)?|speedlights?|speedlites?|strobes?|brands?|models?)\b/i,
       /\b(?:works?|compatible)\s+(?:with|on)\s+(?:everything|anything)\b/i,
       /\buniversal(?:ly)?\s+(?:fit|fitting|compatible|mount)\b/i,
       /\bone size fits all\b/i,
       /\b(?:every|any|all)\s+(?:flash(?:es)?|speedlights?|speedlites?)\s+(?:fits?|works?)\b/i,
+      // The same claim in other words: "whatever flash you own, it fits", "made for every flash".
+      /\b(?:whatever|whichever|no matter (?:what|which))\s+(?:\w+\s+){0,3}?(?:flash(?:es)?|speedlights?|speedlites?|strobes?|brand|model|light)\b[^.!?]{0,40}\bfits?\b/i,
+      /\bfits?\s+(?:on\s+|onto\s+|over\s+)?(?:whatever|whichever|no matter (?:what|which))\b/i,
+      /\b(?:made|built|designed|ready|sized|shaped)\s+for\s+(?:every|any|all|each)\s+(?:\w+\s+){0,2}?(?:flash(?:es)?|speedlights?|speedlites?|strobes?|brands?|models?)\b/i,
+      /\b(?:every|any|all|each)\s+(?:flash|speedlight|speedlite|strobe)\s+(?:you own|ever made|out there|on the market)\b/i,
+      /\bno\s+(?:flash|speedlight|speedlite|strobe)\s+(?:it|this|that)\s+(?:won't|wont|can't|cant|cannot|doesn't|doesnt|does not|will not)\s+fit\b/i,
+      /\bfor\s+(?:every|any|all|each)\s+(?:of\s+)?(?:your\s+|my\s+)?(?:flash(?:es)?|speedlights?|speedlites?|strobes?)\b(?!\s+(?:photographer|shooter|user|owner|lover)s?\b)/i,
+      /\b(?:works?|fits?|mounts?|snaps?)\s+(?:on|onto|with)\b[^.!?]{0,60}\b(?:everything|anything)\s+else\b/i,
     ],
   },
   {
@@ -35,6 +44,12 @@ export const NEVER_CLAIM_RULES = [
       new RegExp(`\\b${CANNOT}\\s+(?:ever\\s+)?(?:be\\s+)?(?:break|breaks|broken|destroy|destroyed|tear|tears|torn|crack|cracks|wear out|wears out)\\b`, 'i'),
       /\bimpossible to (?:break|destroy|damage|kill)\b/i,
       /\blasts?\s+forever\b/i,
+      /\b(?:outlives?|outlasts?|outlived|outlasted)\s+(?:you|your|every|any|the\s+(?:camera|flash|rest))\b/i,
+      /\bsurvives?\s+(?:anything|everything)\b/i,
+      /\b(?:drop|crush|stomp|step on|run over|run it over|drive over)\b[^!?]{0,40}\bstill\s+works?\b/i,
+      /\b(?:last|only)\s+(?:\w+\s+){1,3}?you(?:'ll| will)?\s+ever\s+(?:buy|need|own|purchase)\b/i,
+      /\bbuy\s+(?:it\s+)?once\b/i,
+      /\bfor the rest of your (?:career|life|days)\b/i,
     ],
   },
   {
@@ -42,9 +57,11 @@ export const NEVER_CLAIM_RULES = [
     label: 'lifetime warranty',
     patterns: [
       /\blife\s?time\s+(?:warranty|guarantee|replacement|coverage)\b/i,
-      /\b(?:warranty|guarantee|guaranteed|covered)\s+for\s+life\b/i,
+      /\b(?:warranty|guarantee|guaranteed|covered|backed|warrantied|protected|replaced)\s+for\s+(?:life|good|ever|forever)\b/i,
       /\b(?:lasts?|will last|built to last)\s+a\s+lifetime\b/i,
       /\bforever\s+(?:warranty|guarantee)\b/i,
+      /\b(?:guaranteed|warrantied|covered)\s+forever\b/i,
+      /\b(?:warranty|guarantee)\s+(?:that\s+)?never\s+(?:expires|ends|runs out)\b/i,
     ],
   },
   {
@@ -53,6 +70,7 @@ export const NEVER_CLAIM_RULES = [
     patterns: [
       new RegExp(`\\b${CANNOT}\\s+(?:ever\\s+|once\\s+)?(?:fall|falls|fell|fallen|come|comes|came|pop|pops|popped|slip|slips|slipped|slide|slides|get knocked|be knocked)\\s+off\\b`, 'i'),
       /\b(?:impossible to|no way to)\s+knock\s+(?:it\s+)?off\b/i,
+      /\bstays?\s+(?:on|put|attached)\s+(?:no matter what|through\s+(?:anything|everything))\b/i,
     ],
   },
   {
@@ -72,6 +90,8 @@ export const NEVER_CLAIM_RULES = [
       /\b(?:affordable|inexpensive|budget friendly|low cost|low priced|dirt cheap)\b/i,
       /\b(?:is|are|was|were|it's|its|so|really|pretty|very|surprisingly|super)\s+cheap\b/i,
       /\b(?:a|such a|total|absolute)\s+(?:bargain|steal)\b/i,
+      /\b(?:half|a fraction of|a third of|a quarter of)\s+the\s+(?:price|cost)\b/i,
+      /\b(?:costs?\s+less|cheaper)\s+than\b/i,
     ],
     unless: [new RegExp(`\\b${NOT}\\s+(?:exactly\\s+|that\\s+|very\\s+|really\\s+|so\\s+)?(?:affordable|inexpensive|cheap|budget friendly|a bargain|a steal)\\b`, 'i')],
   },
@@ -82,6 +102,9 @@ export const NEVER_CLAIM_RULES = [
       /\b(?:no|zero|without(?:\s+any)?|never\s+any|hardly\s+any|barely\s+any)\s+(?:real\s+|noticeable\s+)?(?:light|power)\s+loss\b/i,
       new RegExp(`\\b${CANNOT}\\s+(?:lose|loses|lost|eat|eats|cost|costs|rob|robs)\\s+(?:you\\s+|me\\s+)?(?:any|a single|one)\\s+(?:light|power|stops?|output)\\b`, 'i'),
       /\blos(?:e|es|ing)\s+(?:no|zero)\s+(?:light|power|stops?)\b/i,
+      /\b(?:no|zero|without(?:\s+any)?)\s+(?:light|power|stops?|output)\s+(?:lost|wasted|sacrificed|given up)\b/i,
+      /\bnot\s+(?:a|one)\s+(?:single\s+)?(?:stop|bit of light|bit of power)\s+(?:lost|wasted)\b/i,
+      /\b(?:no|zero|without(?:\s+any)?)\s+(?:light|power|output|exposure)\s+(?:penalty|cost|hit|drop|tax)\b/i,
     ],
   },
   {
@@ -96,7 +119,9 @@ export const NEVER_CLAIM_RULES = [
     id: 'cannot-be-lost',
     label: 'pieces cannot be lost',
     patterns: [
-      new RegExp(`\\b${CANNOT}\\s+(?:ever\\s+)?(?:be\\s+)?(?:lose|loses|lost|misplace|misplaced)\\b`, 'i'),
+      // The thing that cannot be lost has to be the gear. "Never lose the first dance" is not this claim.
+      new RegExp(`\\b${CANNOT}\\s+(?:ever\\s+)?(?:be|get)\\s+(?:lost|misplaced)\\b`, 'i'),
+      new RegExp(`\\b${CANNOT}\\s+(?:ever\\s+)?(?:lose|loses|lost|misplace|misplaced)\\s+(?:it|them|one|these|those|anything|(?:a|an|another|your|the|any|my)\\s+(?:single\\s+)?(?:\\w+\\s+)?(?:piece|part|gel|grid|grip|magnet|modifier|sphere|dome|snoot|bounce|attachment|accessor(?:y|ies))s?)\\b`, 'i'),
       /\bimpossible to (?:lose|misplace)\b/i,
     ],
   },
