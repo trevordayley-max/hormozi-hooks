@@ -2,6 +2,395 @@ Status: SIGNED OFF
 
 # QA report: MagMod Hook Lab
 
+Date: 2026-12-11
+Round: 3 (final verification of the fifteen findings left open after round two, a regression pass on what those fixes touched, a full check of the culled seed library, and grades for four candidate lines).
+
+Open after round three: 0 Blocker, 0 Major, 2 Minor, 5 Nit. Sign off needs zero open Blockers and Majors. That is the case, and nothing new at that level appeared.
+
+All 37 findings to date: 30 Verified, 7 Partly fixed, 0 Open. No new finding ids were needed this round. What I found new sits inside existing findings.
+
+History: round one was 0 Blocker, 3 Major, 19 Minor, 8 Nit, status CHANGES REQUIRED. Round two was signed off with 0 Blocker, 0 Major, 7 Minor, 8 Nit open.
+
+Still worth fixing, in order:
+
+1. QA-32: a CSV whose first two characters are `PK` (an order id such as `PK-1001`, or a header named `PKG`) is refused as a zip archive.
+2. QA-36: review hook grading still follows familiar wording. My second fresh file gave 6 hooks from 16 reviews, two of them under 7 by my reading, while stronger lines were left out.
+3. QA-15: "The cheapest way to get soft light." and "A cheap way to stop fearing flash." pass the never claim guard, although "affordable" is caught.
+4. One live request to the real Claude API. Nobody has seen that yet.
+
+This file has two parts. Part one is round three and is the current state. Part two is the round two report, kept as it was delivered so the history stays readable.
+
+# Part one: round three (current)
+
+## R3.1 Scope and method
+
+I did not build this app. Engineering reported fifteen findings fixed (QA-02 as partly fixed). I took none of that on trust. Each of the fifteen was retested with my original file or steps and with at least one new variation written for this round.
+
+- Clean baseline: `git archive HEAD` unpacked into my scratch folder (`r3/head`), never inside the repo. There: `npm ci` (ok), `npm test` (286 of 286 pass, library check 0 errors and 1 warning for 2 empty persona by angle cells out of 182), `npm run build` (ok), `npm run test:e2e` (68 of 68 pass), `npm audit` (0 vulnerabilities). Node 22.23.5.
+- One command start: a second clean copy with no `node_modules` (`r3/fresh`), then `npm start`. Serving after 3.05 seconds. The page loads, Generate works, the sample CSV and the sample XLSX each give 24 hooks, only the page's own origin was contacted, no console errors. `package-lock.json` and the sample files have the same md5 before and after.
+- The app under test was the production build of the clean copy, served with `vite preview`. Every server I started was stopped by pid and the ports were confirmed closed.
+- The working tree's `src/data/hooks.json` and both sample files have the same md5 as the clean copy, so my older scripts, which read those three files from the repo, tested the same data.
+- The Claude API was never called. Every AI test intercepted requests to `api.anthropic.com` and returned a response I wrote.
+- Chromium only. Viewports 1280 x 900, 375 and 320 wide.
+- Nothing inside `/home/user/hormozi-hooks` was written this round except this file. The only git command run was the `git archive` above.
+
+Evidence for this round is in `/tmp/claude-0/s/835222689546/scratchpad/qa/r3/`. Paths in part one are relative to that folder unless they start with `src/` or `README`. Scripts: `rf.cjs` (review file runner), `s3.py` (summary), `s3x.cjs` (Sharpen patterns and cancel), `a2.cjs` (AI flow), `lay3.cjs` (375 and 320 layout), `claims3.mjs` and `c4.mjs` (never claim guard), `seed3.py` (library checks), `cand.mjs` (candidate lines). New variation files are in `files/`, `pk/` and `nr/`. Source line numbers refer to HEAD.
+
+Some checks in my round one scripts still report "FAIL" for reasons that are faults in the scripts, not in the app: `C06` in `02`, `R12` and `R15` in `04`, `A71` (three times) and `H02` in `06`. They are the same seven lines as in the round two logs and each was read by hand again.
+
+## R3.2 Test matrix
+
+| Area | What was tried in round three | Result |
+| --- | --- | --- |
+| Baseline | `npm ci`, `npm test`, build, e2e, audit on a clean copy | Pass: 286 of 286, 68 of 68, 0 vulnerabilities |
+| One command start | Clean copy, no `node_modules`, `npm start` | Pass: 3.05 s to serving, lockfile untouched |
+| The fifteen open findings | Original steps and files, plus new variations (66 new or reused files, 12 new Sharpen patterns, 38 new never claim probes, 2 new long server messages) | 8 now Verified, 7 Partly fixed. Section R3.3 |
+| Ordinary uploads | 44 files through the picker: the two samples and 42 of the round one set (comma, semicolon, tab, pipe, quoted line breaks, no header, single column, emoji, duplicates, ragged rows, rating formats, multi sheet and offset workbooks, renamed files, three encodings) | Pass. Every hook and quote is word for word from its file. Workbook versions give the same hooks as their CSV versions. No console error, no stall over 0.2 s |
+| Sample files | CSV and XLSX by picker and by the load button | Pass. 24 hooks each, same list |
+| Generate, Library, Favorites, export | `01` and `02` rerun | Pass, 27 of 27 and 52 of 53 (the miss is the script fault `C06`) |
+| AI generate and cancel | `06` and `a2.cjs`: request shape, hostile answers, HTTP errors, wait row, Cancel by keyboard, late answer, cancel then generate, filters, dashes, repeats, key cleaning | Pass. 85 checks in `06` (4 script faults), 25 of 25 in `a2.cjs`. One request per attempt, no retries |
+| Sharpen | `07` rerun, plus 32 answer patterns and cancel in `s3x.cjs` | Pass, 22 of 22 and 4 of 4. One new pattern still gets through, see QA-14 |
+| Layout at 375 and 320 | `lay3.cjs`: filters open, stale note, wait row, two long server messages in Generate and one in Sharpen, storage banner, Favorites, Settings, eleven review files with every kind of note | Pass, 44 of 44. Page width equals screen width in every state |
+| Seed library | 367 hooks checked by code against my 402 grades | Pass. Section R3.5 |
+
+## R3.3 Findings
+
+The table lists every finding. Detail for the fifteen that were retested this round follows it. The other 22 were Verified in round two and their detail is in part two.
+
+| Id | Round one | Title | Round two | Round three | Left open |
+| --- | --- | --- | --- | --- | --- |
+| QA-01 | Major | Review sourced hooks miss the quality bar | Partly fixed | Verified | none |
+| QA-02 | Major | A long header question is read as a review and shown as a customer quote | Partly fixed | Verified, with one documented limit | none |
+| QA-03 | Major | Windows 1252 CSV files corrupt quotes with no warning | Verified | not retested | none |
+| QA-04 | Minor | Images and other non spreadsheet files are accepted as review data | Partly fixed | Partly fixed | Nit |
+| QA-05 | Minor | One unterminated quote swallows the rest of a CSV | Verified | regression checked | none |
+| QA-06 | Minor | Very long cells freeze the page | Verified | not retested | none |
+| QA-07 | Minor | Theme clustering noise | Open | Partly fixed | Nit |
+| QA-08 | Minor | Title rows above the header lose the header | Partly fixed | Verified | none |
+| QA-09 | Minor | Multi sheet workbooks: other sheets ignored silently | Verified | regression checked | none |
+| QA-10 | Minor | AI request cannot be cancelled | Verified | regression checked | none |
+| QA-11 | Minor | HTTP 400 sent twice, server's reason thrown away | Verified | regression checked | none |
+| QA-12 | Minor | Key with a stray character reported as an internet problem | Verified | regression checked | none |
+| QA-13 | Minor | AI hooks tagged outside the selected filters shown as matches | Verified | regression checked | none |
+| QA-14 | Minor | Sharpen: fabricated quotes pass; repairs not reported | Partly fixed | Partly fixed | Nit |
+| QA-15 | Minor | Never claim list enforced only by the prompt | Partly fixed | Partly fixed | Nit |
+| QA-16 | Minor | Favorites and key silently not saved when storage fails | Verified | not retested | none |
+| QA-17 | Minor | Two open tabs overwrite each other's favorites | Verified | not retested | none |
+| QA-18 | Minor | No error boundary | Verified | not retested | none |
+| QA-19 | Minor | Low contrast text on hook cards | Verified | not retested | none |
+| QA-20 | Minor | 75 tab stops before Generate; focus lost after removing a favorite | Verified | not retested | none |
+| QA-21 | Minor | Drop beside the dropzone replaces the app | Verified | not retested | none |
+| QA-22 | Minor | README statements that do not hold | Partly fixed | Partly fixed | Nit |
+| QA-23 to QA-30 | Nit | Eight small items | Verified | QA-24 and QA-30 regression checked | none |
+| QA-31 | new in round two | A long unbroken server message makes the page wider than the screen | Open, Minor | Verified | none |
+| QA-32 | new in round two | A real CSV is refused as a media file because of its first letters | Open, Minor | Partly fixed | Minor |
+| QA-33 | new in round two | Garbled text is quoted when the encoding guess is wrong | Open, Minor | Verified | none |
+| QA-34 | new in round two | Unterminated quote edge cases | Open, Nit | Verified | none |
+| QA-35 | new in round two | Keyboard focus drops to the page body after Cancel | Open, Nit | Verified | none |
+| QA-36 | new in round two | Few hooks from reviews that do not use the sample's vocabulary | Open, Minor | Partly fixed | Minor |
+| QA-37 | new in round two | Complaint mode puts "Sound familiar?" in front of praise | Open, Nit | Verified | none |
+
+### QA-01 Review sourced hooks miss the quality bar
+
+- Status: Verified.
+- Round two left one sample line at 6 ("Fits my two different speedlights, which saved me buying two sets."). It is gone. The sample still gives 24 hooks. I regraded all of them because the list changed: 8: 10, 7: 14, nothing under 7 (section R3.4).
+- Original small files: the one row file gives the same 2 hooks (7, 7) and the three row file the same 4 (7, 8, 7, 7).
+- New variation: my first fresh file now gives 20 hooks and none grades under 7. Every quote in every file was found word for word in the raw file by code.
+- Evidence: `rf-f01.json`, `rf-reg.json`.
+
+### QA-02 A long header question is read as a review
+
+- Status: Verified, with one limit that the app and the README both state.
+- Original files: `v02l` and `v02m` (the statement prompt "We would love to hear how the kit saved your first dance coverage last season" in a two column and a one column file) now keep the prompt as the column name: 6 reviews, "Stars" found as the rating column, the prompt is not a hook. `v02e` and `v02a` keep their headers. `v02h` and `v02i` (no header, short or question first row) keep the first row as a review.
+- New variations: a rating column plus a new statement prompt (`v02n`), a single column with a statement prompt (`v02o`), and a name column plus "Your thoughts on..." (`v02p`) are all read correctly, 16 reviews each. Two files with no header at all (`v02r`, `v02s`) keep all 16 reviews.
+- The limit: a prompt written in the first person in a one column file (`v02q`, first line `I used to dread dark receptions until I snapped a MagSphere on my flash for the first dance`) cannot be told from a review. The app counts it ("17 reviews used" for 16) and says: "That first row could also be a column title, so it is counted in the themes but never shown as a quote." It was not quoted. README line 97 says the same. The harm in the original finding, the brand's own question shown as a customer's words, can no longer happen. I do not count the off by one as open.
+- Evidence: `rf-a.json`.
+
+### QA-04 Non spreadsheet files accepted as review data
+
+- Status: Partly fixed. What remains is a Nit.
+- Original files: the SVG, the HTML page, the XML file and the NDJSON file are now refused, each with its own message ("This is an SVG image, not a spreadsheet. Export the reviews as CSV or XLSX and upload that."). The Markdown notes file loads with a warning ("This looks like a notes file, not a spreadsheet export...").
+- What remains, from new variations. The fix names formats one by one, so the next text format still gets through:
+  1. Steps: upload `files/v04t-calendar.ics` (a calendar file whose event titles are review sentences). Expected: refused, or loaded with a warning. Actual: "26 rows, 1 column. 16 reviews used, 10 repeats skipped", the column is named `BEGIN:VCALENDAR`, no warning, and one hook with the "Customer words" badge reads `"SUMMARY:My church has green carpet and it used to climb up everybody"`. That is file syntax and a line the calendar format cut in half, inside quotation marks.
+  2. A YAML file (`v04r`), an RTF letter (`v04s`, preview shows `\par` codes) and a JavaScript file holding reviews (`v04u`) load with no warning and give 0 hooks.
+  3. A six line JavaScript source file with no review text at all (`nr/v04v-code.js`) loads as "5 rows, 1 column. 5 reviews used." with no warning and 0 hooks. README line 124 says such a file loads "with a warning".
+- Why only a Nit: it needs the wrong kind of file, the preview shows what was read, and three of the four give no hooks. A YAML settings file and an address list are refused correctly ("No column in this file looks like review text.").
+- Evidence: `rf-a.json`, `rf-nr.json`. A general test would be cheaper than more format names: warn when most lines begin with the same `WORD:` or code punctuation.
+
+### QA-07 Theme clustering noise
+
+- Status: Partly fixed. What remains is a Nit.
+- Original file `q01-fresh.csv`: 2 of 14 themes are flagged "Mostly complaints" (it was 8 of 15), and each of the two holds two real complaints from two reviews. "This weighs less than my lunch." and "This year the lobby portraits paid for the whole kit in one weekend." are hooks now. "Arrived with a tear near the rim." sits under Durability. The rule is now `t.complaintReviews.size >= 2 && t.complaints * 2 > t.sentences.length` (`src/lib/reviews.js` line 1025).
+- New variation `files/q36b-fresh2.csv` (16 reviews, average 4.3): 1 of 10 themes flagged, Portability, with three real grumbles. That is fair.
+- What remains: sentences still land under a theme because of one keyword. In the new file "First paid job was a ribbon cutting..." sits under Price and value and "A rod sleeve ripped" under Setup and teardown. It mislabels a theme tag and costs no hook.
+- Evidence: `rf-f01.json`, `rf-a.json`, `themes.mjs` output.
+
+### QA-08 Title rows above the header
+
+- Status: Verified.
+- Original files: the CSV with two title lines (`v08d`) now reads "24 rows, 4 columns", finds Comment, Stars and Item, and lists what it set aside: "2 title rows above the table were set aside: MagMod review export / Generated 2025-06-01 by the reviews app". No hook quotes CSV debris. The workbook with two cell title rows (`v08b`) reads the same way. The file with no header and sparse first rows (`v08f`) keeps all 24 reviews.
+- New variations, all read correctly with the title rows listed: a semicolon file whose title lines contain commas (`v08g`), a title line directly above the header with no blank line (`v08h`), a tab separated file (`v08i`), a workbook with three cell title rows (`v08j`), and a workbook title row with no blank row under it (`v08k`).
+- Evidence: `rf-a.json`.
+
+### QA-14 Sharpen with Claude
+
+- Status: Partly fixed. What remains is a Nit.
+- Original patterns: `Her words: *...*`, `According to one wedding shooter, ...` and `Real customer, real words: ...` are now dropped. The notice counts them: "14 said what customers say without quoting their exact words".
+- New variations: I sent eleven more ways to claim customer speech without quotation marks. Ten are dropped ("In her words, ...", "... put it best: ...", "As one reviewer put it, ...", "Straight from a review: ...", "Testimonial: ...", "She said ...", underscores as italics, curly single quotes, "... Verified buyer.", "... told us ..."). A plain rewrite with no speech claim ("Black ceiling. Soft light anyway. Keep shooting.") is kept, which is right.
+- What remains: `Five stars from a wedding shooter: finally a softbox that keeps up.` is shown as a "Written line" with no Needs proof badge. It claims a rating and a speaker that are not in the review under it.
+- Evidence: `s3x.log`, `shots/sharpen-variations.png`. As before, this needs a model answer that ignores its instructions, which I could only simulate. README line 85 tells the user to read the review under a sharpened hook, which is the right advice.
+
+### QA-15 The never claim guard
+
+- Status: Partly fixed. What remains is a Nit.
+- Original items: all 18 rewordings from round two are now caught, and the two harmless lines that were wrongly dropped ("Never lose the first dance to a slow modifier again." and "Fits any budget? No. Worth it? Yes.") now pass. 0 of 367 seed hooks trip the guard.
+- New variations: 16 new claims, 9 caught. These 7 pass: "If it flashes, it fits.", "You could drive a truck over this dome.", "The cheapest way to get soft light.", "All of the softness, none of the lost power.", "Outshines the Lightsphere every single time.", "Sticks to your flash no matter what.", "Warranty that lasts as long as you shoot."
+- The one I would fix: "cheap" in front of a noun. "The cheapest way to get soft light.", "A cheap way to stop fearing flash." and "Soft light on the cheap." all pass, while "The affordable way to stop fearing flash." is dropped. This is the listed word itself, not a rewording. `src/lib/claims.js` lines 90 to 94 only catch "cheap" after a verb or an intensifier, I assume so that "cheap diffusers" stays usable.
+- New harmless lines: 11 of 12 pass. "Unbreakable habit: I snap the sphere on first." is dropped, which nobody will miss.
+- Why only a Nit: the guard is the second net behind the prompt, and the seed library is clean.
+- Evidence: `claims3.log`, `a2.log` (never claims group).
+
+### QA-22 README statements that do not hold
+
+- Status: Partly fixed. What remains is a Nit.
+- Fixed: line 97 on title lines in CSV files now holds (QA-08). Line 95 on damaged sentences now holds in every file I tried (QA-33). Line 126 now says "about one second" and "closer to two seconds".
+- Still not true, both on line 124:
+  1. "a CSV whose first cell happens to be one of those is read". Not when the first two characters are `PK` (QA-32).
+  2. "A file whose text does not read like reviews still loads, with a warning." Not for a small source code file (QA-04, item 3).
+- Everything else I reread matched: the Sharpen rules on line 85, the header rules on line 97, the 24 sample hooks on line 107.
+
+### QA-31 A long unbroken server message
+
+- Status: Verified.
+- Original message (the long dotted path) at 375 and 320: the page is exactly as wide as the screen and the notice wraps. `.notice` now has `overflow-wrap: anywhere` (`src/styles.css` line 373).
+- New variation: a 400 whose message is a long encoded URL, a 128 character request id and a Windows path with 140 unbroken letters. It wraps inside the notice in Generate and in the Sharpen notice at both widths. The message is still cut to 240 characters.
+- Evidence: `lay3.log`, `shots/lay-320-generate-long-url-and-path-message.png`, `shots/lay-320-sharpen-long-server-message.png`.
+
+### QA-32 A real CSV is refused because of its first letters
+
+- Status: Partly fixed. What remains is Minor.
+- Original files: the CSV files that begin with `ID3` and `OTTO` (`v04j`, `v04k`) are read now, 9 hooks each.
+- New variations that pass: files whose first cell begins with `GIF8`, `RIFF`, `%PDF`, `BZh9`, `Rar!`, `wOFF`, `8BPS`, `MZ`, `BM`, `II*`, and a header named `ID3` are all read. Real files of those types (an MP3 with an ID3 tag, a GIF, a PDF and an OpenType font, the last two named `.csv`) are still refused by name.
+- What remains. Steps: save these two lines as `PKdash.csv` and upload (`pk/v32-PKdash.csv`).
+
+```
+PK-1001,5,"Sets up quicker than my coffee order. The best thing I can say: guests stopped squinting."
+PK-1002,4,"This weighs less than my lunch."
+```
+
+  Expected: 2 reviews. Actual: "This is a zip archive or another kind of document, not an Excel workbook. Upload a CSV or XLSX export of your reviews." The same happens when the first header is `PKG` (`pk/v32-PKG-header.csv`) and with `PK1000` as the first cell. A file with `PK1000` in the second row is read. The user cannot get past it without editing the file, and the message points the wrong way.
+- Cause: `looksLikeXlsx`, `src/lib/xlsx.js` line 19, tests only the two bytes `P` and `K`. The zip signature is four bytes (`PK` followed by bytes 3 and 4), and testing all four would fix it. `sniffBinary` in `src/lib/ingest.js` already does this properly for the other types.
+- Why Minor and not less: `PK` is a common prefix (primary key columns, package ids, a country code) and two letters are easier to hit than `ID3`.
+- Evidence: `rf-b.json`, `rf-pk.json`.
+
+### QA-33 Garbled text quoted after a wrong encoding guess
+
+- Status: Verified.
+- Original files: the Mac Roman file (`v03h`) is now "read as Mac Roman", with a warning, and the curly quotes and "Café" come out right. The UTF 8 file with one bad byte (`v03i`) stays UTF 8, says "1 character in this file could not be read", and keeps that sentence out of quotes.
+- New variations: a second Mac Roman file (`v33a`) is read correctly, apostrophes included. A UTF 8 file with three bad bytes (`v33b`) is called uncertain, and every sentence with a special character is kept out of quotes, with a warning that says so. Windows 1252 (`v33c`) and Latin 1 (`v33d`) are read correctly. A file that was encoded twice, so that it is valid UTF 8 full of `â€™` sequences (`v33e`), has those sentences marked damaged and none is quoted. No hook in any of the six files shows a garbled character.
+- Evidence: `rf-b.json`. Code: `decodeBytes`, `src/lib/ingest.js` line 193.
+
+### QA-34 Unterminated quote edge cases
+
+- Status: Verified.
+- Original files: `v05b` now says "A quotation mark was opened and never closed, so that cell was ended at the end of the line." The quoted cell with 70 line breaks (`v05d`) is one cell again: "2 rows, 3 columns. 2 reviews used", with the note that a very long cell was cut at 6,000 characters.
+- New variations: the open quote on the last row with Unix line ends (`v34a`), an open quote followed by 80 good rows (`v34c`, 81 rows read), a proper cell with 200 line breaks (`v34b`) and one with exactly 61 (`v34d`) all read correctly.
+- Evidence: `rf-b.json`.
+
+### QA-35 Focus after Cancel
+
+- Status: Verified.
+- Original steps: after Cancel by keyboard in Generate, `document.activeElement` is the Generate button.
+- New variation: Cancel by mouse in Sharpen returns focus to the Sharpen button, and the hooks on screen stay (30 before, 30 after).
+- Evidence: `a2.log` (C2b), `s3x.log`.
+
+### QA-36 Few hooks from unfamiliar reviews
+
+- Status: Partly fixed. What remains is Minor.
+- Original file `q01-fresh.csv`: 20 hooks now, up from 3. I graded every one: 8: 11, 7: 9, nothing under 7 (section R3.4). The lines I listed in round two as wrongly left out are now shown. The bar did not drop on this file.
+- New variation. Steps: upload `files/q36b-fresh2.csv`, 16 reviews I wrote for this round with different subjects again (a church, a shelter, a mayor, nurses, a band; columns Order, Stars, Item, Comment; average 4.3).
+- Expected: a list in proportion to the first fresh file, with nothing under 7.
+- Actual: 6 hooks, and two of them are under 7 by my reading:
+  - `"Last weekend I asked them to turn them down."` I grade it 5. "them" appears twice with nothing to refer to. It is the second half of a pair with the hook before it ("Before this I begged venues to leave the house lights up."), and the two only work together. The app grades it 8.2.
+  - `"Team photo for forty nurses in a break room with vending machine glow."` I grade it 6. A scene with no payoff. The app grades it 7.9.
+- Left out of the same file, with the app's own grade: "Bare flash made every black cat a pair of floating eyes." 6.0, "I got the mayor without a single hot spot on the hood." 5.4, "Sales in March beat my whole winter." 5.8, "The band made it their poster." 1.8. Three more have no span the code will lift ("nobody looks like a hostage in these pictures", "One light, no raccoon shadows, done in six minutes.", "My listings went from grey blobs to something people zoom into."). "Boudoir clients are nervous enough without me building a tent of gear." grades 8.5 and is still not shown.
+- Why it matters: on a real export the list can be short and the order of merit can be wrong in both directions. Nothing shown is false, every quote is word for word, and the page says how many lines it left out, which is why this is Minor. A cheap improvement: do not show a sentence on its own when it opens with a time phrase and leans on pronouns from the sentence before; show the pair as one hook or neither.
+- Evidence: `rf-f01.json`, `rf-a.json`, `grade.mjs` output. Code: `quoteQuality` and `standaloneSpan`, `src/lib/reviews.js`.
+
+### QA-37 "Sound familiar?" in front of praise
+
+- Status: Verified.
+- Original steps: with "Use low star complaints as pains" ticked, the MagBox line appears as a plain quote with no "Sound familiar?" in front. The two lines that do carry it on the sample are real struggles ("I used to dread receptions with black ceilings.", "I wasted so much money on cheap diffusers before this.").
+- New variations: both fresh files in complaint mode. Every "Sound familiar?" sits in front of a struggle or a complaint ("My daughter's quinceanera was in a dim banquet hall and I panicked.", "It slipped off my older flash twice during a baptism."). None sits in front of praise.
+- Evidence: `rf-c37.json`, `rf-c37b.json`.
+
+## R3.4 Review hook quality grades
+
+Scale and rules are unchanged: 1 to 10 for scroll stopping power, default settings, no key. A written line loses two points when the review under it does not support it. None did. Bar from the brief: nothing under 7 shown by default.
+
+All review hooks graded this round: 56 across five files. 8: 25. 7: 29. 6: 1. 5: 1. 54 of 56 at 7 or higher. Every quoted span is an exact slice of its file.
+
+### Sample CSV (24 hooks, list changed since round two, all regraded)
+
+Distribution: 8: 10. 7: 14. Nothing under 7. Mean 7.4.
+
+| No | Kind | Hook | Grade | Note |
+| --- | --- | --- | --- | --- |
+| 1 | customer words | Sound familiar? "I used to dread receptions with black ceilings." | 7 | |
+| 2 | customer words | "I caught the ring exchange with a tight pool of light and nobody noticed me change anything." | 7 | New this round |
+| 3 | customer words | "The MagBounce gives me window style light at 4pm in December" | 8 | |
+| 4 | written line | Grid it, gel it. One snap each. | 7 | Backed by a review about a blue gel and a grid |
+| 5 | customer words | "I looked like I knew what I was doing, which is half the job." | 8 | |
+| 6 | customer words | "I used to turn down indoor sessions all winter." | 7 | |
+| 7 | customer words | "I have not touched velcro or gaffer tape since I bought this." | 8 | |
+| 8 | written line | What if your whole lighting kit fit in one pocket? | 7 | Backed: "side pocket" |
+| 9 | customer words | "Before, I had flat on camera flash or nothing." | 7 | |
+| 10 | customer words | "The magnets hold the diffuser on in wind that used to destroy my umbrellas." | 7 | |
+| 11 | customer words | Sound familiar? "I wasted so much money on cheap diffusers before this." | 7 | |
+| 12 | written line | Flash, minus the fear. | 7 | Backed: "scared of flash" |
+| 13 | customer words | "My old softbox took ten minutes and a lot of swearing." | 8 | |
+| 14 | customer words | "My old plastic dome cracked in a month." | 7 | |
+| 15 | customer words | "The first dance started early and I had maybe five seconds." | 8 | |
+| 16 | customer words | "If a setup takes more than five seconds I skip it." | 8 | |
+| 17 | customer words | "It is like carrying a small window in my bag." | 8 | |
+| 18 | customer words | "The MagBox opens like an umbrella and I am shooting before the toddler loses interest." | 8 | New this round |
+| 19 | customer words | "This kit made it simple enough that I finally tried, and my indoor sessions look ten times better." | 7 | |
+| 20 | customer words | "I switched flash brands last year and was sure I would have to rebuy everything." | 7 | |
+| 21 | customer words | "Flat even light made my portraits look like yearbook photos." | 7 | |
+| 22 | customer words | "My second shooter saw my photos from the reception and asked what I was using." | 7 | New this round |
+| 23 | customer words | "My old modifiers would have needed their own suitcase." | 8 | |
+| 24 | customer words | "My umbrella once blew into a lake." | 8 | |
+
+The sample XLSX gives the same 24 hooks in the same order.
+
+### One row file (2 hooks) and three row file (4 hooks)
+
+Unchanged from round two: 7 and 7 for the one row file; 7, 8, 7, 7 for the three row file.
+
+### First fresh file, `q01-fresh.csv` (24 reviews, 20 hooks; it was 3 hooks in round two)
+
+Distribution: 8: 11. 7: 9. Nothing under 7.
+
+| Hook | Grade |
+| --- | --- |
+| "Last Friday we kept going forty minutes past sunset." | 7 |
+| "Nobody notices the flash anymore, they just notice they look good." | 8 |
+| "One softbox on a stick and everybody looked like they had slept eight hours." | 8 |
+| "The best thing I can say: guests stopped squinting." | 8 |
+| Sound familiar? "My daughter's quinceanera was in a dim banquet hall and I panicked." | 8 |
+| "The owner printed that frame four feet wide for the wall." | 7 |
+| "The HR lady asked if I retouched them on the spot." | 7 |
+| "Sets up quicker than my coffee order." | 8 |
+| "Watched one video in the car, popped the dome on, and the pictures made my sister cry." | 8 |
+| "I gridded a flash through the kitchen window so the island glowed and the lawn stayed blue." | 7 |
+| "My second shooter borrowed it at a barn wedding and I did not get it back until dessert." | 8 |
+| "Product shots for my candle shop used to mean a tent, two lamps and a bedsheet." | 8 |
+| "This year the lobby portraits paid for the whole kit in one weekend." | 7 |
+| "This weighs less than my lunch." | 8 |
+| Sound familiar? "I dreaded dance recital season: black curtains, no flash allowed near the stage, lobby portraits under a chandelier." | 7 |
+| "Bare flash gave me demon eyes and a shiny nose, the dome gives me fur you want to touch." | 8 |
+| "I slid one amber filter in before the first class walked in and never white balanced again." | 7 |
+| "Senior portraits behind the bleachers at dusk used to end when the sun did." | 8 |
+| "The steam lit up and the background fell to black." | 7 |
+| "Put the snoot on for a guitarist in a basement bar and drew a circle of light on his hands." | 7 |
+
+### Second fresh file, `q36b-fresh2.csv` (16 reviews, 6 hooks; new this round)
+
+| Hook | Grade | Note |
+| --- | --- | --- |
+| "My church has green carpet and it used to climb up everybody's chin." | 8 | |
+| "Before this I begged venues to leave the house lights up." | 8 | |
+| "Last weekend I asked them to turn them down." | 5 | Does not stand alone. See QA-36 |
+| "Lights a small office like a skylight." | 7 | |
+| "Every grandchild got a keeper and nobody blinked." | 8 | |
+| "Team photo for forty nurses in a break room with vending machine glow." | 6 | Scene with no payoff. See QA-36 |
+
+## R3.5 Seed library
+
+### My full grading pass (done between rounds two and three)
+
+I graded all 402 hooks that were in the library after round two, not a sample. The grades are in `/tmp/claude-0/s/835222689546/scratchpad/qa/seed-grades.json`.
+
+- Distribution: 9: 25. 8: 205. 7: 158. 6: 14. Mean 7.60. The stored mean was 7.71. My grade was higher than the stored score on 43 hooks, lower on 83 and the same on 276.
+- Under 7 (14): h0034, h0037, h0100, h0114, h0206, h0265, h0323, h0334, h0345, h0349, h0354, h0357, h0360, h0365.
+- Compliance cautions (4): h0045 made a never claim (pieces cannot be lost). h0018, h0348 and h0370 imply a fit.
+- Shared idea pairs (22 lines flagged, each with the line it overlaps): h0143, h0049, h0370, h0346, h0101, h0151, h0286, h0278, h0387, h0377, h0321, h0308, h0062, h0193, h0154, h0091, h0035, h0026, h0106, h0305, h0327, h0216.
+- No stat, testimonial or price hook was missing `needsProof`. No banned words.
+
+### What was removed, checked by code on HEAD
+
+`src/data/hooks.json` now holds 367 hooks. 35 were removed. I compared ids against my grades file (`seed3.py` and the check after it):
+
+| Claim from engineering | Checked | Result |
+| --- | --- | --- |
+| The 14 lines I scored under 7 are removed | ids compared | True. None of the 14 is present |
+| h0045 is removed | id looked up | True |
+| One line of each shared idea pair is removed | ids compared | True. 19 of the 22 lines I flagged are gone. For the h0327 pair its partner h0107 was removed instead, which is just as good |
+| Two exceptions kept: h0049 and h0346 | ids and coverage cells | True. h0049 is the only hook in the event by social proof cell and h0346 the only one in pro switching gear by speed on set. I scored them 8 and 7 |
+| h0018 and h0348 carry `needsProof` | field read | True for both |
+| Every stored score is the lowest any critic gave, mine included | scores compared | True as far as I can check: no stored score is above my grade on any of the 367. 41 are below mine |
+| Nothing else changed | ids compared | True. All 367 ids are in my grades file, there are no new lines, and 14 + 1 + 20 = 35 |
+
+No hook I scored under 7 remains. By my grades the 367 are 9: 25, 8: 196, 7: 146.
+
+### Code checks rerun on the 367
+
+| Check | Result |
+| --- | --- |
+| 300 or more hooks, ids unique | 367, all unique |
+| Every score 7 or higher | Yes. Stored scores are 7: 181, 8: 167, 9: 19, mean 7.56, all whole numbers |
+| No em or en dashes | None. No character in U+2010 to U+2015 or U+2212, no double hyphen |
+| Every Stat hook carries `needsProof` | 21 of 21 |
+| Every Testimonial hook carries `needsProof` | 24 of 24 |
+| Price figures | No hook states a price figure without `needsProof`. Five mention cost or pay with no figure and no claim, as in round two |
+| Numbers and quoted speech without `needsProof` | 11 and 15 hooks. Read again: all are scene setting or a client speaking in a made up scene, not statistics or testimonials |
+| No near duplicates | No exact duplicate. No pair at or above 0.6 word overlap or 0.4 three word overlap |
+| Length | 6 to 16 words |
+| Never claim guard | 0 of 367 trip it |
+| Project's own validator | 0 errors, 1 warning (2 of 182 persona by angle cells empty: portrait by ecosystem, and pro switching gear by fear of flash, which the build team leaves empty on purpose) |
+
+Library size and the empty cells are not counted as defects.
+
+### Four candidate lines for the empty portrait by ecosystem cell
+
+Graded on the same scale and checked for compliance (never claim list, the guard in `src/lib/claims.js`, dash characters, whether a number or quote calls for `needsProof`, tags against the taxonomy, overlap with the 367). The grades are in `/tmp/claude-0/s/835222689546/scratchpad/qa/portrait-ecosystem-grades.json`. I did not add any line to the library.
+
+| No | Line | Grade | Compliance | Note |
+| --- | --- | --- | --- | --- |
+| 1 | Why does every modifier you own need its own adapter? | 7 | Pass | Clear, but nothing in it says portrait, and the library already asks two adapter questions (h0353, h0210) |
+| 2 | Headshot at noon, family at four. Same kit. Nothing repacked. | 8 | Pass | The only one that is plainly a portrait shooter's day. My pick for the cell |
+| 3 | Your grid, your gel and your softbox have never met. Awkward. | 7 | Pass | Fresh picture, takes a beat to decode, the one word tag leans cute |
+| 4 | Four modifiers, four mounts, four brands. That's a collection, not a kit. | 8 | Pass | Strongest turn of the four. Reads as any shooter rather than a portrait shooter |
+
+None needs `needsProof`: the numbers are scene setting, not claims. None is close to an existing line (best word overlap 0.21). All four clear the bar of 7.
+
+## R3.6 What could not be tested
+
+Unchanged from round two, and still the largest gap:
+
+- The live Claude API. No key was available and none could be requested. Not verified: that `claude-sonnet-5-5` with this request shape is accepted by the real service; real CORS preflight; real error bodies; whether real answers arrive inside the 46 to 75 second limits; and the quality of real AI hooks and real sharpened review hooks. QA-14 and QA-15 were tested only against answers I wrote.
+- Browsers other than Chromium. No Firefox, Safari or real phone. Phone widths were emulated.
+- Real screen readers, real operating system zoom and a real drag from a file manager.
+- Node versions other than 22.23.5, and Windows or macOS.
+- Files made by real Excel or by real review platforms. Every file was written by script, and both fresh review files were written by me, so they share my habits.
+- Not rerun this round because the fixes did not touch them and they were Verified in round two: storage full and blocked, two tab sync, the error screen, the contrast audit, the tab order audit, drag and drop, the very large file timings.
+
+## R3.7 Verdict
+
+Engineering reported fifteen findings fixed. Eight are fully verified against my original files and new variations: QA-01, QA-02, QA-08, QA-31, QA-33, QA-34, QA-35 and QA-37. Seven are better than they were and have a smaller remainder: QA-32 and QA-36 at Minor, QA-04, QA-07, QA-14, QA-15 and QA-22 at Nit. In every one of the seven the exact cases from round two are fixed, and what remains came from a new variation, which is what the variations are for.
+
+The fixes brought no regression that I could find. Ordinary CSV and XLSX uploads, the sample files, Generate, Library, AI generate and cancel, Sharpen and the layout at 375 and 320 all behave as in round two or better.
+
+The seed library cull matches what was reported, line for line: 367 hooks, none that I scored under 7, the never claim line gone, one line of each shared idea pair gone apart from the two stated exceptions, and no stored score above my own grade. Review hooks: 54 of 56 graded at 7 or higher this round, against 32 of 33 in round two on a much smaller yield, and the sample no longer shows anything under 7.
+
+There are zero open Blockers and zero open Majors, so this build is signed off. Open: 2 Minor (QA-32, QA-36) and 5 Nit (QA-04, QA-07, QA-14, QA-15, QA-22). Before real ad copy is drawn from real exports I would fix the `PK` check, which is a one line change, look again at how a sentence is judged to stand alone, add "cheap" before a noun to the guard, and run one live request of 50 hooks with a real key.
+
+# Part two: round two report (history)
+
+The text below is the round two report as delivered on 2026-12-10. It is kept unchanged apart from this heading and the two status lines, which now say "Round two status". Where it says a finding is Open or Partly fixed, section R3.3 above has the current state. Paths in part two are relative to `/tmp/claude-0/s/835222689546/scratchpad/qa/`.
+
+Round two status: SIGNED OFF
+
 Date: 2026-12-10
 Round: 2 (retest of all 30 round one findings on HEAD, plus a regression pass and a seed library check).
 
@@ -571,4 +960,4 @@ Of the other 27 findings, 21 are fully verified and none of the leftovers is wor
 
 There are zero open Blockers and zero open Majors, so this build is signed off. It is signed off with 7 Minors and 8 Nits on the list, and with one thing nobody has yet seen: the app talking to the real Claude API. Before real ad copy is drawn from uploaded reviews, I would fix QA-08, QA-31, QA-07, QA-32, QA-33 and QA-02, in that order, and run one live request of 50 hooks to check the 75 second limit.
 
-Status: SIGNED OFF.
+Round two status: SIGNED OFF.
