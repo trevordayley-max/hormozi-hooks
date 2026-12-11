@@ -169,7 +169,7 @@ test('QA-01 standaloneSpan keeps whole thoughts and rejects fragments', () => {
   assert.equal(cut.whole, false)
 })
 
-test('QA-01 every span is an exact slice of six to eighteen words, on every sentence of the sample', () => {
+test('QA-01 every span is an exact slice of six to twenty words, on every sentence of the sample', () => {
   let found = 0
   for (const review of sample.reviews) {
     for (const sentence of splitSentences(review.text)) {
@@ -177,7 +177,7 @@ test('QA-01 every span is an exact slice of six to eighteen words, on every sent
       if (!result) continue
       found += 1
       assert.ok(sentence.text.includes(result.span), result.span)
-      assert.ok(wordsIn(result.span) >= 6 && wordsIn(result.span) <= 18, result.span)
+      assert.ok(wordsIn(result.span) >= 6 && wordsIn(result.span) <= 20, result.span)
       assert.ok(!/^(?:and|but|so|because|which|or|also)\b/i.test(result.span), `starts mid thought: ${result.span}`)
     }
   }

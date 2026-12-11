@@ -23,6 +23,13 @@ import {
   NUMBER_WORD_PATTERN,
   UNIT_PATTERN,
   DANGLING_ENDS,
+  NOT_NEGATIVE_PHRASES,
+  OWN_FEAR_PATTERN,
+  PEOPLE_WORDS,
+  REACTION_PATTERN,
+  PAYOFF_PATTERN,
+  EVERYDAY_COMPARISON_PATTERN,
+  PICTURE_PATTERN,
 } from './reviewLexicon.js'
 import { assertsNeverClaim } from './claims.js'
 
@@ -244,12 +251,52 @@ function capText(text) {
   return space > MAX_REVIEW_CHARS * 0.6 ? head.slice(0, space) : head
 }
 
+const NON_ASCII = /[^\x00-\x7F]/
+// What text looks like after it was decoded with the wrong encoding. UTF-8 read as Windows 1252
+// ("donâ€™t", "cafÃ©"), Mac Roman read as Windows 1252 ("donÕt", "Òbest light I have seenÓ", "cafŽ"),
+// Windows 1252 read as Mac Roman ("donít", "ìbest light I have seenî"), and characters no decoder
+// could read at all.
+const GARBLED_PATTERN = new RegExp(
+  [
+    '\uFFFD',
+    '[\u0080-\u009F]',
+    'â€',
+    'â‚¬',
+    'Ã[\u00A0-\u00BF‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ€]',
+    'Â[\u00A0-\u00BF]',
+    'ï¿½',
+    '\\p{Ll}[À-ÞŠŽŸŒ](?!\\p{Lu})',
+    '(?:^|[\\s(])[ÒÔ]\\p{Ll}',
+    '(?<=\\s)[ÐÑ](?=\\s)',
+    '(?:^|[\\s(])ì\\p{Ll}',
+    '\\p{Ll}î(?!\\p{L})',
+    '\\b(?:don|can|won|isn|wasn|didn|doesn|couldn|wouldn|shouldn|haven|hasn|aren|weren)ít\\b',
+    '\\b(?:it|that|there|he|she|what|let|here)ís\\b',
+    '\\bIí(?:m|d|ve|ll)\\b',
+  ].join('|'),
+  'u',
+)
+
+/**
+ * True when text shows the marks of a wrong decoding, or holds a character that could not be read.
+ * Such text is not what the customer typed, so it is never put in quotation marks.
+ */
+export function looksGarbled(text) {
+  const s = String(text ?? '')
+  return NON_ASCII.test(s) && GARBLED_PATTERN.test(s)
+}
+
 /**
  * Build review records from table rows using a column mapping. Blank and repeated texts are skipped.
  * `mapping.extraText` lists more text columns that belong to the same review (a Pros and a Cons box);
  * each part keeps its own line, and the part from `mapping.consColumn` is marked as the complaint side.
  * Returns counts for everything that was set aside: blank rows, repeats, cells cut for length and
  * reviews with characters that could not be decoded.
+ *
+ * Two kinds of review are kept for the themes but marked so their words are never quoted:
+ * `damaged` when the text is garbled, or holds non ASCII characters in a file whose encoding was an
+ * uncertain guess (`table.uncertainText`); `doubtful` for the first row of a file with no header
+ * when that row could be a column title (`table.headerDoubt === 'data'`).
  */
 export function extractReviews(table, mapping) {
   const reviews = []
@@ -258,7 +305,9 @@ export function extractReviews(table, mapping) {
   let repeated = 0
   let truncated = 0
   let damaged = 0
-  if (!table || mapping.text < 0) return { reviews, empty, repeated, truncated, damaged }
+  let doubtful = 0
+  if (!table || mapping.text < 0) return { reviews, empty, repeated, truncated, damaged, doubtful }
+  const doubtfulRow = table.hadHeader === false && table.headerDoubt === 'data' ? 0 : -1
   const textColumns = [mapping.text, ...(mapping.extraText || []).filter((i) => i >= 0 && i !== mapping.text)].sort((a, b) => a - b)
   const consColumn = textColumns.length > 1 && textColumns.includes(mapping.consColumn) ? mapping.consColumn : -1
 
@@ -311,13 +360,18 @@ export function extractReviews(table, mapping) {
       product: mapping.product >= 0 ? String(row[mapping.product] ?? '').trim() : '',
     }
     if (consFrom >= 0 && consFrom < text.length) review.consFrom = consFrom
-    if (text.includes('\uFFFD')) {
+    if (NON_ASCII.test(text) && (table.uncertainText || looksGarbled(text))) {
       review.damaged = true
+      if (table.uncertainText) review.uncertain = true
       damaged += 1
+    }
+    if (rowIndex === doubtfulRow) {
+      review.doubtful = true
+      doubtful += 1
     }
     reviews.push(review)
   })
-  return { reviews, empty, repeated, truncated, damaged }
+  return { reviews, empty, repeated, truncated, damaged, doubtful }
 }
 
 /* ────────────────────────────── sentence level mining ────────────────────────────── */
@@ -417,11 +471,42 @@ const CONCRETE_LEXICON = compileLexicon([{ key: 'concrete', words: CONCRETE_WORD
 const CHANGE_LEXICON = compileLexicon([{ key: 'change', words: CHANGE_PHRASES }])
 const PRODUCT_PATTERN = new RegExp(`\\b(${PRODUCT_NAMES.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})s?\\b`, 'i')
 
+const NOT_NEGATIVE_BY_FIRST_TOKEN = (() => {
+  const map = new Map()
+  for (const phrase of NOT_NEGATIVE_PHRASES) {
+    const tokens = normalizeText(phrase).split(' ')
+    if (!map.has(tokens[0])) map.set(tokens[0], [])
+    map.get(tokens[0]).push(tokens)
+  }
+  return map
+})()
+
+/** Positions of the tokens that sit inside a phrase like "loses interest": not a pain, whatever the words. */
+function maskedPositions(info) {
+  let masked = null
+  const tokens = info.rawTokens
+  for (let i = 0; i < tokens.length; i++) {
+    const options = NOT_NEGATIVE_BY_FIRST_TOKEN.get(tokens[i])
+    if (!options) continue
+    for (const phrase of options) {
+      let ok = i + phrase.length <= tokens.length
+      for (let k = 1; ok && k < phrase.length; k++) if (tokens[i + k] !== phrase[k]) ok = false
+      if (!ok) continue
+      if (!masked) masked = new Set()
+      for (let k = 0; k < phrase.length; k++) masked.add(i + k)
+    }
+  }
+  return masked
+}
+
 /** Positive and negative word counts with simple negation handling ("no more fumbling" counts as a win). */
 function sentiment(info) {
   let pos = 0
   let neg = 0
   let painMention = false
+  const masked = maskedPositions(info)
+  // Phrases are looked up in the sentence with the masked words blanked out.
+  const norm = masked ? ` ${info.rawTokens.map((t, i) => (masked.has(i) ? '_' : t)).join(' ')} ` : info.norm
   const negatedAt = (i) => {
     for (let k = Math.max(0, i - 4); k < i; k++) if (NEGATIONS.has(info.rawTokens[k])) return true
     return false
@@ -431,6 +516,7 @@ function sentiment(info) {
     const found = SENTIMENT_LEXICON.tokens.get(info.tokens[i]) || []
     const prefixHits = SENTIMENT_LEXICON.prefixes.filter((p) => info.rawTokens[i].startsWith(p.prefix))
     for (const f of [...found, ...prefixHits]) {
+      if (masked && masked.has(i) && f.key === 'neg') continue
       if (seen.has(f.entry)) continue
       seen.add(f.entry)
       const negated = negatedAt(i)
@@ -440,7 +526,7 @@ function sentiment(info) {
     }
   }
   for (const p of SENTIMENT_LEXICON.phrases) {
-    if (!info.norm.includes(p.phrase) || seen.has(p.entry)) continue
+    if (!(p.key === 'neg' ? norm : info.norm).includes(p.phrase) || seen.has(p.entry)) continue
     seen.add(p.entry)
     if (p.key === 'pos') pos += 1
     else {
@@ -551,6 +637,7 @@ export function buildThemeDefinitions(taxonomy) {
     id: `concept:${concept.key}`,
     label: concept.label,
     words: concept.words,
+    not: concept.not || [],
     lines: concept.lines || [],
     needsProof: Boolean(concept.needsProof),
     angle: bestLink(taxonomy.angles, concept),
@@ -696,6 +783,9 @@ const NOT_A_TOPIC = (() => {
   return set
 })()
 
+// "I was afraid I would rip it": a worry about the product, not a story about the old way.
+const FEAR_OF_PRODUCT = new RegExp(`\\b(?:it|them|this one|these)\\b|${PRODUCT_PATTERN.source}`, 'i')
+
 /** A grumble about the product as it is now, whatever the star rating. Old way stories do not count. */
 function isGripe(sentence) {
   return sentence.complaint || (sentence.pain && sentence.polarity === 'negative' && !sentence.oldWay)
@@ -708,10 +798,13 @@ function isGripe(sentence) {
 export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
   const definitions = buildThemeDefinitions(taxonomy)
   const themeLexicon = compileLexicon(definitions.map((d) => ({ key: d.id, words: d.words })))
+  // Phrases that use a theme's word in another sense ("fast shipping" is not speed on set).
+  const exclusions = definitions.filter((d) => d.not && d.not.length > 0)
+  const exclusionLexicon = exclusions.length ? compileLexicon(exclusions.map((d) => ({ key: d.id, words: d.not }))) : null
   const personaLexicon = buildPersonaMatcher(taxonomy)
   const themeOrder = new Map(definitions.map((d, i) => [d.id, i]))
 
-  const themeData = new Map(definitions.map((d) => [d.id, { def: d, sentences: [], reviewIds: new Set(), positive: 0, negative: 0, complaints: 0, primary: 0 }]))
+  const themeData = new Map(definitions.map((d) => [d.id, { def: d, sentences: [], reviewIds: new Set(), positive: 0, negative: 0, complaints: 0, complaintReviews: new Set(), primary: 0 }]))
   const unassigned = []
   const allSentences = []
   let candidatePool = []
@@ -748,14 +841,19 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
       const polarity = fromCons ? 'negative' : scored.polarity
       if (polarity === 'positive') pos += 1
       if (polarity === 'negative') neg += 1
-      const damaged = piece.text.includes('�')
-      if (damaged) damagedSentences += 1
+      // Not what the customer typed: unreadable or garbled characters, or any non ASCII character
+      // when the file's encoding was an uncertain guess.
+      const garbled = looksGarbled(piece.text) || Boolean(review.uncertain && NON_ASCII.test(piece.text))
+      if (garbled) damagedSentences += 1
+      // Also never quoted: the first row of a file with no header, when it could be a column title.
+      const damaged = garbled || Boolean(review.doubtful)
 
       if (!damaged) {
         for (const phrase of findEmotionPhrases(scored.info)) phraseCounts.set(phrase, (phraseCounts.get(phrase) || 0) + 1)
       }
 
       const hits = matchLexicon(themeLexicon, scored.info)
+      if (exclusionLexicon && hits.size > 0) for (const id of matchLexicon(exclusionLexicon, scored.info).keys()) hits.delete(id)
       // How strongly the sentence belongs to each theme: its distinct theme words, phrases counting double.
       const ranked = [...hits.entries()].map(([id, set]) => [id, hitWeight(set)]).sort((a, b) => b[1] - a[1] || themeOrder.get(a[0]) - themeOrder.get(b[0]))
       const themeIds = ranked.map(([id]) => id)
@@ -764,7 +862,12 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
       const hurts = fromCons || scored.pain || polarity === 'negative'
       const happyReview = review.rating == null || review.rating >= 4
       // Pain told in the past tense inside a happy review is the old way of working: hook material.
-      const oldWay = !fromCons && polarity === 'negative' && happyReview && (scored.features.change || OLD_WAY_PATTERN.test(piece.text))
+      // So is the reviewer's own fear: "I panicked" in a five star review is how things were before.
+      const oldWay =
+        !fromCons &&
+        polarity === 'negative' &&
+        happyReview &&
+        (scored.features.change || OLD_WAY_PATTERN.test(piece.text) || (review.rating != null && OWN_FEAR_PATTERN.test(piece.text) && !FEAR_OF_PRODUCT.test(piece.text)))
       const sentence = {
         text: piece.text,
         score: scored.score,
@@ -788,7 +891,7 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
       }
       contextNamesThing = PRODUCT_PATTERN.test(piece.text) || matchLexicon(THING_LEXICON, scored.info).has('thing')
       allSentences.push(sentence)
-      if (!damaged && sentence.words >= 5 && sentence.words <= 40 && sentence.score >= 4) {
+      if (!damaged && sentence.words >= 5 && sentence.words <= 40 && sentence.score >= 3) {
         candidatePool.push(sentence)
         if (candidatePool.length > 6000) candidatePool = candidatePool.sort((a, b) => b.score - a.score).slice(0, 3000)
       }
@@ -801,7 +904,10 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
         data.reviewIds.add(review.id)
         if (sentence.polarity === 'positive') data.positive += 1
         if (sentence.polarity === 'negative') data.negative += 1
-        if (isGripe(sentence)) data.complaints += 1
+        if (isGripe(sentence)) {
+          data.complaints += 1
+          data.complaintReviews.add(review.id)
+        }
         if (id === sentence.primaryTheme) data.primary += 1
       }
     }
@@ -877,7 +983,8 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
       if (parts.some((p) => usedWords.has(p))) continue
       parts.forEach((p) => usedWords.add(p))
       const sentences = unassigned.filter(({ sentence }) => bySentence.get(sentence).has(term)).map((u) => u.sentence)
-      const complaints = sentences.filter(isGripe).length
+      const gripes = sentences.filter(isGripe)
+      const complaints = gripes.length
       themes.push({
         def: { id: `other:${term}`, label: `Also mentioned: ${term}`, term, lines: [], needsProof: false, angle: '', painPoint: '', catchAll: true },
         sentences,
@@ -885,6 +992,7 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
         positive: sentences.filter((s) => s.polarity === 'positive').length,
         negative: sentences.filter((s) => s.polarity === 'negative').length,
         complaints,
+        complaintReviews: new Set(gripes.map((s) => s.reviewId)),
         primary: sentences.length,
       })
     }
@@ -912,7 +1020,9 @@ export function createMiner(taxonomy, { quotesPerTheme = 6 } = {}) {
         const themeId = t.def.catchAll ? '' : t.def.id
         const own = (s) => s.primaryTheme === t.def.id
         // Mostly grumbles about the product itself: worth reading, not worth turning into hooks.
-        const complaintLed = t.complaints > 0 && t.complaints >= t.sentences.length / 2
+        // "Mostly" means more than half of what is said, from at least two reviews. One grumble out
+        // of two sentences says nothing about a theme.
+        const complaintLed = t.complaintReviews.size >= 2 && t.complaints * 2 > t.sentences.length
         return {
           id: t.def.id,
           label: t.def.label,
@@ -1057,6 +1167,11 @@ function namesThing(text) {
   return PRODUCT_PATTERN.test(text) || matchLexicon(THING_LEXICON, describeSentence(text)).has('thing')
 }
 
+/** The longest quote that is still a hook. Past this a sentence is cut at a clause or left out. */
+const MAX_SPAN_WORDS = 20
+// A code or a number, a delimiter with no space after it, a short cell, another delimiter.
+const ROW_DEBRIS = /^\S*\d\S*[,;|\t]\S[^,;|\t]{0,25}[,;|\t]\S|^[^\s,;|]{1,25}[,;|\t]\d{1,2}(?:\.\d)?[,;|\t]\S/
+
 /** Why a span cannot stand on its own in an ad, or '' when it can. `implied` is set when "it" leans on the product. */
 function standaloneProblem(span, { contextNamesThing = false } = {}) {
   const words = wordCount(span)
@@ -1084,13 +1199,16 @@ function standaloneProblem(span, { contextNamesThing = false } = {}) {
  * Returns null when no part of the sentence stands on its own: it is cut mid thought, opens or ends
  * on a pronoun with nothing to point at, or is simply too long.
  */
-export function standaloneSpan(sentenceText, { maxWords = 18, contextNamesThing = false } = {}) {
+export function standaloneSpan(sentenceText, { maxWords = MAX_SPAN_WORDS, contextNamesThing = false } = {}) {
   const text = String(sentenceText ?? '').trim()
   if (!text || /["“”�]/.test(text) || hasDash(text) || /https?:\/\/|www\.|@\w+\.\w+/.test(text)) return null
   const letters = text.replace(/[^\p{L}]/gu, '')
   if (letters.length >= 8 && letters === letters.toUpperCase()) return null
   // A line that ends on a colon or a comma only introduces what comes next.
   if (/[:,]$/.test(text)) return null
+  // Cells of a spreadsheet row run together ("A1017,4,MagGrid,My second shooter...") or markup: the
+  // file was not split the way it was meant to be, and this is not a sentence anyone wrote.
+  if (ROW_DEBRIS.test(text) || /<\/?[a-z][^>]*>|[{}]|\\[nrt"]/i.test(text)) return null
 
   const whole = trimSpan(text)
   if (wordCount(whole) <= maxWords) {
@@ -1129,24 +1247,35 @@ export function standaloneSpan(sentenceText, { maxWords = 18, contextNamesThing 
 }
 
 /** Kept for callers that only need the words: the standalone span, or '' when there is none. */
-export function bestSpan(sentenceText, maxWords = 18) {
+export function bestSpan(sentenceText, maxWords = MAX_SPAN_WORDS) {
   const found = standaloneSpan(sentenceText, { maxWords, contextNamesThing: true })
   return found ? found.span : ''
 }
 
 const VIVID_PATTERN = /\b(?:like (?:a|an|carrying|having|shooting|using|my|the)|feels? like|look(?:s|ed)? like|as if|as though|style light|kind of light)\b/i
 // A small story: something happened, once, at a moment the reader can picture.
-const STORY_PATTERN = /\b(?:once|one time|the other day|last (?:week|weekend|month|year|season|saturday|night)|mid (?:shoot|ceremony|reception|session)|halfway through|in the middle of)\b/i
-const SHORT_TIME_PATTERN = /\b(?:a|an|one)\s+(?:second|minute|hour|month|season|year)\b/i
+const STORY_PATTERN = /\b(?:once|one time|the other day|last (?:week|weekend|month|year|season|saturday|friday|sunday|night)|mid (?:shoot|ceremony|reception|session)|halfway through|in the middle of)\b/i
+const SHORT_TIME_PATTERN = /\b(?:a|an|one)\s+(?:second|minute|hour|night|day|weekend|week|month|season|year)\b/i
+// A number that carries a fact: the unit follows the number, with at most one word between them.
+const NUMBER_FACT_PATTERN = new RegExp(`(?:${NUMBER_WORD_PATTERN.source})\\s+(?:[\\p{L}]+\\s+)?(?:${UNIT_PATTERN.source})`, 'iu')
+const CLOCK_TIME_PATTERN = /\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b/i
 const INTRODUCTION_PATTERN = /^(?:i shoot|i photograph|i teach|i am an?|i'm an?|i’m an?|i work|i run|i do|as an?)\b/i
 const DENIAL_WORDS = new Set(['nothing', 'nobody', 'none', 'nowhere', 'neither'])
-const STRONG_FEELING = /\b(?:finally|confident|calm|relief|relieved|saved|obsessed|thrilled|proud|fearless|trust|stopped worrying|no stress|stress free|never going back|blown away)\b/i
-const CONTRAST_PATTERN = /\b(?:used to|no longer|no more|not anymore|anymore|any more|since i|ever since|instead of|before this|before i|until i|would have|have not|haven't|haven’t|never again|now i|now my|now the|switched|replaced|for years)\b/i
+// "Saved my first dance coverage" is a feeling. "Saved me buying two sets" is arithmetic.
+const STRONG_FEELING = /\b(?:finally|confident|calm|relief|relieved|saved (?:my|the|our|a|me from)|obsessed|thrilled|proud|fearless|trust|stopped worrying|no stress|stress free|never going back|blown away)\b/i
+const CONTRAST_PATTERN = /\b(?:used to|no longer|no more|not anymore|anymore|any more|since i|ever since|instead of|before this|before i|until i|would have|have not|haven't|haven’t|never again|never (?:\w+ ){1,4}again|now i|now my|now the|now it|switched|replaced|for years)\b/i
+// Somewhere the reader can stand: "behind the bleachers", "in a conference room".
+const PLACE_PATTERN = /\b(?:in|at|behind|under|inside|outside|through|across|near|into|onto|past) (?:a|an|the|my|our|his|her|their) (?:\p{L}+ ){0,2}\p{L}{3,}/iu
+// "Fits my two speedlights": a spec sheet talking, with nobody in the sentence.
+const FEATURE_OPENER = /^(?:fits|works|comes|holds|does|makes|gives|takes|folds|packs|stays|snaps|attaches|goes|keeps|lets|adds|feels|looks|seems|sets)\b/i
+const PEOPLE_LEXICON = compileLexicon([{ key: 'people', words: PEOPLE_WORDS }])
 
 /**
  * Grade a quote from 1 to 10 as hook material, from signals that can be computed: a readable length,
- * a scene or a number, feeling, a turn from the old way, a comparison. Stock praise and flat
- * statements with no tension score low. Returns the score and the signals behind it.
+ * a scene, a number, feeling, a turn from the old way, a comparison a reader can picture, what
+ * someone else did or said, a result that paid off. None of these depend on the words of any one
+ * trade. Stock praise, spec sheet statements and flat lines with no tension score low. Returns the
+ * score and the signals behind it.
  */
 export function quoteQuality(span, { whole = true, implied = false } = {}) {
   const info = describeSentence(span)
@@ -1156,24 +1285,29 @@ export function quoteQuality(span, { whole = true, implied = false } = {}) {
 
   if (words >= 6 && words <= 14) score += 1
   else if (words >= 15 && words <= 18) score += 0.3
-  else if (words > 18) score -= 1.5
+  else if (words >= 19 && words <= 20) score -= 0.3
+  else if (words > 20) score -= 1.5
   signals.words = words
 
-  const scene = matchLexicon(CONCRETE_LEXICON, info).get('concrete')
-  const things = matchLexicon(THING_LEXICON, info).get('thing')
-  signals.concrete = (scene ? scene.size : 0) + (things ? things.size : 0)
-  score += Math.min(signals.concrete, 2) * 0.6
-  // Nothing to picture: no place, no moment, no piece of gear.
-  if (signals.concrete === 0) score -= 0.8
+  signals.vivid = VIVID_PATTERN.test(span) || EVERYDAY_COMPARISON_PATTERN.test(span) || PICTURE_PATTERN.test(span)
+  if (signals.vivid) score += 1
 
-  signals.number = (NUMBER_WORD_PATTERN.test(span) && UNIT_PATTERN.test(span)) || SHORT_TIME_PATTERN.test(span)
+  // Things to picture: places and moments, gear, other people. A word that sits in two lists counts once.
+  const pictured = new Set()
+  for (const lexicon of [CONCRETE_LEXICON, THING_LEXICON, PEOPLE_LEXICON]) for (const set of matchLexicon(lexicon, info).values()) for (const entry of set) pictured.add(entry)
+  signals.people = matchLexicon(PEOPLE_LEXICON, info).has('people')
+  signals.concrete = pictured.size
+  // No word from the lists, but the sentence still stands somewhere.
+  if (signals.concrete === 0 && PLACE_PATTERN.test(span)) signals.concrete = 1
+  score += Math.min(signals.concrete, 2) * 0.6
+  // Nothing to picture: no place, no moment, no piece of gear, nobody else.
+  if (signals.concrete === 0 && !signals.vivid) score -= 0.8
+
+  signals.number = NUMBER_FACT_PATTERN.test(span) || CLOCK_TIME_PATTERN.test(span) || SHORT_TIME_PATTERN.test(span)
   if (signals.number) score += 0.6
 
   signals.story = STORY_PATTERN.test(span)
   if (signals.story) score += 0.9
-
-  signals.vivid = VIVID_PATTERN.test(span)
-  if (signals.vivid) score += 1
 
   signals.contrast = CONTRAST_PATTERN.test(span) || matchLexicon(CHANGE_LEXICON, info).has('change')
   if (signals.contrast) score += 0.9
@@ -1182,22 +1316,36 @@ export function quoteQuality(span, { whole = true, implied = false } = {}) {
   signals.feeling = neg > 0 || STRONG_FEELING.test(span)
   if (signals.feeling) score += 0.6
 
+  // What somebody else did or said because of the pictures, and work that paid off.
+  signals.reaction = REACTION_PATTERN.test(span)
+  if (signals.reaction) score += 1
+  signals.payoff = PAYOFF_PATTERN.test(span)
+  if (signals.payoff) score += 0.8
+
   // A testimonial is a person talking. A line with nobody in it reads as a caption, not a customer,
-  // unless it paints a picture.
+  // unless it paints a picture or sets a full scene.
+  const named = PRODUCT_PATTERN.test(span)
   signals.firstPerson = info.rawTokens.some((t) => FIRST_PERSON.has(t))
   if (signals.firstPerson) score += 0.4
-  else if (!signals.vivid && !PRODUCT_PATTERN.test(span)) score -= 2.2
-  if (PRODUCT_PATTERN.test(span)) score += 0.2
+  else if (!signals.vivid && !named && !signals.people) score -= signals.concrete >= 3 && (signals.contrast || signals.story || signals.payoff) ? 1 : 2.2
+  if (named) score += 0.2
 
   const negation = info.rawTokens.some((t) => NEGATIONS.has(t) || DENIAL_WORDS.has(t))
-  signals.tension = signals.vivid || signals.contrast || signals.feeling || signals.number || signals.story || negation
+  const turn = signals.vivid || signals.contrast || signals.feeling || signals.number || signals.story || signals.reaction || signals.payoff
+  signals.tension = turn || negation
   if (!signals.tension) score -= 1.5
   // "No assistant" on its own is a fact, not a turn.
-  else if (negation && !(signals.vivid || signals.contrast || signals.feeling || signals.number || signals.story)) score -= 0.5
+  else if (!turn) score -= 0.5
 
   // Saying who you are is not a hook.
   signals.introduction = INTRODUCTION_PATTERN.test(span)
   if (signals.introduction) score -= 1
+
+  // Neither is a line off a spec sheet, or a list of nouns with nobody doing anything.
+  signals.feature = FEATURE_OPENER.test(span) && !signals.vivid
+  if (signals.feature) score -= 0.8
+  signals.fragment = (span.match(/,/g) || []).length >= 2 && !signals.firstPerson && !signals.reaction && !signals.vivid
+  if (signals.fragment) score -= 1.5
 
   signals.cliche = CLICHE_PATTERN.test(span)
   if (signals.cliche) score -= 2.5
@@ -1252,7 +1400,9 @@ export function buildReviewHooks(mined, taxonomy, { max = 24, perReview = 2, per
   const skippedThemes = includeComplaints ? 0 : themes.filter((t) => t.complaintLed).length
 
   const isPraise = (s) => !s.complaint && (s.polarity === 'positive' || (s.polarity === 'neutral' && !s.pain))
-  const isStruggle = (s) => s.oldWay || (includeComplaints && s.pain && s.polarity === 'negative')
+  // With complaints switched on, a struggle is a real complaint: a pain from an unhappy review or a
+  // Cons box. A sentence from a happy review that merely holds a negative word is not one.
+  const isStruggle = (s) => s.oldWay || (includeComplaints && s.complaint)
   const libraryDeduper = createDeduper()
   for (const hook of against) libraryDeduper.add(typeof hook === 'string' ? hook : hook.text)
 

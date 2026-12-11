@@ -75,8 +75,8 @@ export const PEOPLE_WORDS = [
   'guests', 'guest', 'bride', 'groom', 'client', 'couple', 'sister', 'brother', 'mom', 'mother', 'dad', 'father', 'husband',
   'wife', 'daughter', 'son', 'kid', 'kids', 'child', 'children', 'baby', 'toddler', 'grandma', 'grandmother', 'grandpa',
   'parents', 'boss', 'owner', 'manager', 'planner', 'coordinator', 'lady', 'guy', 'second shooter', 'assistant', 'realtor',
-  'agent', 'teacher', 'coach', 'students', 'student', 'team', 'friend', 'friends', 'neighbor', 'everybody', 'everyone',
-  'nobody', 'no one', 'people', 'crowd', 'audience', 'model', 'chef', 'dj', 'officiant', 'guitarist', 'band', 'dancer',
+  'teacher', 'coach', 'students', 'student', 'team', 'friend', 'friends', 'neighbor', 'everybody', 'everyone',
+  'nobody', 'no one', 'people', 'crowd', 'audience', 'chef', 'dj', 'officiant', 'guitarist', 'dancer',
   'dancers', 'players', 'dog', 'cat', 'puppy', 'terrier', 'horse',
 ]
 
@@ -86,14 +86,15 @@ export const REACTION_PATTERN =
 
 /** A result the reviewer can count: the work paid off. */
 export const PAYOFF_PATTERN =
-  /\b(?:paid for (?:itself|themselves|the|my|our)|booked (?:me|us|three|two|four|five|another|again|solid|out)|rebooked|hired me|went pending|listed the house|sold (?:the|out|in)|got the job|kept going|kept shooting|never (?:\w+ ){1,4}again)\b/i
+  /\b(?:paid for (?:itself|themselves|the|my|our)|booked (?:me|us|three|two|four|five|another|again|solid|out)|rebooked|hired me|went pending|listed the house|sold (?:the|out|in)|got the job|kept going|kept shooting)\b/i
 
 /** A comparison with something from everyday life: "quicker than my coffee order". */
-export const EVERYDAY_COMPARISON_PATTERN = /\b(?:\w{3,}er|less|more|fewer) than (?:my|a|an|the|our|any)\b(?! old\b| other\b| previous\b| last\b| competition\b| rest\b)/i
+export const EVERYDAY_COMPARISON_PATTERN =
+  /(?<!\bfor )\b(?:\w{3,}er|less|more|fewer) than (?:my|a|an|the|our|any)\b(?! (?:old|other|previous|last|competition|rest|second|minute|hour|day|week|month|year|blink|moment|few|couple|dozen|hundred|thousand)\b)/i
 
 /** What the light did, in words a reader can see. */
 export const PICTURE_PATTERN =
-  /\b(?:glow(?:ed|s|ing)?|lit up|fell to black|went black|circle of light|pool of light|shiny (?:nose|forehead|foreheads|skin|faces?)|demon eyes|red eyes|raccoon eyes|silhouettes?|catchlights?|sparkl\w+|stayed blue|you want to touch|looked like they had|squinting)\b/i
+  /\b(?:glow(?:ed|s|ing)?|lit up|fell to black|went black|circle of light|pool of light|shiny (?:nose|forehead|foreheads|skin|faces?)|demon eyes|red eyes|raccoon eyes|silhouettes?|catchlights?|sparkl\w+|stayed blue|you want to touch|looked like they had|you could touch)\b/i
 
 /** Gear a photographer can picture. Naming one makes a quote concrete and gives pronouns something to point at. */
 export const THING_WORDS = [
@@ -108,7 +109,7 @@ export const CLICHE_PATTERN =
 
 /** Number words that carry a fact when a unit follows them. */
 export const NUMBER_WORD_PATTERN = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand|half|dozen|twice|\d+(?:[.,]\d+)?)\b/i
-export const UNIT_PATTERN = /\b(?:\d+\s?(?:am|pm)|seconds?|minutes?|hours?|days?|nights?|weekends?|weeks?|months?|years?|seasons?|weddings?|shoots?|sessions?|gigs?|jobs?|times|stops?|feet|foot|bucks|dollars|kids|guests|people|frames|headshots|portraits)\b/i
+export const UNIT_PATTERN = /\b(?:\d+\s?(?:am|pm)|seconds?|minutes?|hours?|days?|nights?|weekends?|weeks?|months?|years?|seasons?|weddings?|shoots?|sessions?|gigs?|jobs?|times|stops?|feet|foot|bucks|dollars|kids|guests|people|frames|headshots)\b/i
 
 /** Words a quote cannot end on: the thought is still open. */
 export const DANGLING_ENDS = new Set(

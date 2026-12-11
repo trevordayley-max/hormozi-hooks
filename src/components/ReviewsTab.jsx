@@ -325,6 +325,12 @@ export default function ReviewsTab() {
               {table.hadHeader === false && (
                 <p className="panel-text" data-testid="review-no-header-note">
                   This file has no header row, so the columns are numbered and the first row is read as a review.
+                  {table.headerDoubt === 'data' && ' That first row could also be a column title, so it is counted in the themes but never shown as a quote.'}
+                </p>
+              )}
+              {table.hadHeader === true && table.headerDoubt === 'header' && (
+                <p className="panel-text" data-testid="review-header-doubt-note">
+                  The first row was read as column names, but it could be a review. If it is, add a header row above it and upload the file again.
                 </p>
               )}
               {file.sample && (
@@ -395,7 +401,7 @@ export default function ReviewsTab() {
           )}
           {extracted && extracted.damaged > 0 && (
             <p className="notice notice-info" data-testid="review-damaged-note">
-              {plural(extracted.damaged, 'review')} {extracted.damaged === 1 ? 'holds' : 'hold'} characters that could not be read. The damaged sentences are counted in the themes but never shown as quotes.
+              {plural(extracted.damaged, 'review')} {extracted.damaged === 1 ? 'holds' : 'hold'} characters that could not be read, or that may have been read wrong. Those sentences are counted in the themes but never shown as quotes.
             </p>
           )}
 
