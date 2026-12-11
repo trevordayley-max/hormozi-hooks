@@ -1,0 +1,5231 @@
+[
+  {
+    "id": "h0001",
+    "text": "POV: ninety seconds to grand entrance. Sphere off, grid on, eyes up.",
+    "personas": [
+      "wedding",
+      "run-and-gun"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "missed-moment",
+    "format": "pov",
+    "tone": "urgent",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0002",
+    "text": "Velcro heckles the best man. Magnets just click.",
+    "personas": [
+      "wedding",
+      "run-and-gun"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "fiddly-attachments",
+    "format": "us-vs-them",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0003",
+    "text": "Six lighting setups per wedding. The timeline budgets for none.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0004",
+    "text": "The planner found me at 9:40. \"Sparklers moved up. Four minutes.\"",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "setup-time",
+    "painPoint": "clock-pressure",
+    "format": "story-opener",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0005",
+    "text": "Sit on it at dinner. It still shoots the first dance.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0006",
+    "text": "\"I've worn out two flashes since the Kickstarter. Same grid, same sphere.\"",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "testimonial",
+    "tone": "expert",
+    "product": "MagGrid",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0007",
+    "text": "Black ceiling, dark wood walls. What exactly are you bouncing off?",
+    "personas": [
+      "wedding",
+      "event"
+    ],
+    "angle": "consistency",
+    "painPoint": "nowhere-to-bounce",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0008",
+    "text": "Friday night, googling the color of tomorrow's ceiling.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0009",
+    "text": "POV: ceremony's upstairs, no elevator. Your lighting kit is one pouch.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0010",
+    "text": "A gear cart lights the corner it's parked in. Receptions happen elsewhere.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0011",
+    "text": "He dipped her. You were elbow deep in the bag hunting gels.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "missed-moment",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0012",
+    "text": "Some photographers nail the backlit veil every Saturday. Their secret: laziness.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "missed-moment",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0013",
+    "text": "This ring shot was lit at table nine between salad and speeches.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "MagSnoot",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0014",
+    "text": "Noon. Couple up on the ridge. My flash down here with me.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "no-reach",
+    "format": "story-opener",
+    "tone": "expert",
+    "product": "MagBeam",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0015",
+    "text": "POV: the DJ picked purple, the venue picked orange, you picked CTO.",
+    "personas": [
+      "wedding",
+      "event"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "pov",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0016",
+    "text": "Gel sheets curl and vanish under table six. Magnetic gels stack.",
+    "personas": [
+      "wedding",
+      "event"
+    ],
+    "angle": "gels-color",
+    "painPoint": "lost-pieces",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0017",
+    "text": "Flash dies mid toast. One joke later, its grid's on the backup.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0018",
+    "text": "How many 'universal' modifiers actually fit your round head flash?",
+    "personas": [
+      "wedding",
+      "pro-switcher"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "fit-doubt",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0019",
+    "text": "The expensive modifier is the one that cracks in June.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0020",
+    "text": "Five pieces. About $200. Getting ready, ceremony, toasts, dance floor, exit.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "stat",
+    "tone": "expert",
+    "product": "Professional Kit",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0021",
+    "text": "2013: founded by a wedding photographer. It shows around hour ten.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fiddly-attachments",
+    "format": "stat",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0022",
+    "text": "\"Reception moved outside at 4. Old me would've cried in the car.\"",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "social-proof",
+    "painPoint": "nowhere-to-bounce",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0023",
+    "text": "POV: the band's late, the planner's spiraling, and your light's already up.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0024",
+    "text": "Nobody has ever said \"wow, look at that evenly bounced flash.\"",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "identity-status",
+    "painPoint": "flat-boring-light",
+    "format": "contrarian",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0025",
+    "text": "What if your flash kept the candlelight instead of killing it?",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "flash-kills-mood",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0027",
+    "text": "They spent a year picking that venue. Your flash made it a black hole.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "before-after",
+    "painPoint": "flash-kills-mood",
+    "format": "pain-callout",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0028",
+    "text": "Same tent, same flash. Only frame two made the gallery.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "curiosity-gap",
+    "tone": "urgent",
+    "product": "MagBounce",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0085",
+    "text": "Tents don't have ceilings. Your flash didn't get the memo.",
+    "personas": [
+      "wedding",
+      "event"
+    ],
+    "angle": "consistency",
+    "painPoint": "nowhere-to-bounce",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "MagBounce",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0086",
+    "text": "The DJ won't pause the first dance while you build a softbox.",
+    "personas": [
+      "wedding"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "MagBox",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0087",
+    "text": "The bride's father cried for four seconds. Was your light ready?",
+    "personas": [
+      "wedding",
+      "run-and-gun"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "missed-moment",
+    "format": "question",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0088",
+    "text": "Grid plus CTO on the dance floor. Done before the bass drops.",
+    "personas": [
+      "wedding",
+      "run-and-gun"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0097",
+    "text": "The toddler gives you five minutes. How many go to swapping modifiers?",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "question",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0098",
+    "text": "Soft for mom. Gritty for the letter jacket. Zero trips back to the car.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "no-assistant",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0099",
+    "text": "Rod four of eight. Dad checks his watch. The toddler finds mud.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "MagBox",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0102",
+    "text": "Snapped rod. Headshot client in ten. Gaffer tape, do your thing.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0103",
+    "text": "Sun behind a cloud. Sun gone. Same light on her face.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "consistency",
+    "painPoint": "light-runs-out",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0104",
+    "text": "They booked your portfolio. Can you promise it under today's grey sky?",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0105",
+    "text": "My assistant, a sandbag, watched my umbrella sail into the lake.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "portability",
+    "painPoint": "no-assistant",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0108",
+    "text": "Golden hour is a business plan with one opening a day.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "light-runs-out",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0109",
+    "text": "POV: you shoot the same park as everyone. Nobody can tell.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0110",
+    "text": "One speedlight loses to noon sun. Here's the setup that doesn't.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "no-reach",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0111",
+    "text": "Lamp on one cheek, window on the other. Whose white balance wins?",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "question",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0112",
+    "text": "Paint any wall in their school colors. One gel. Zero detentions.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "gels-color",
+    "painPoint": "flat-boring-light",
+    "format": "bold-claim",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0115",
+    "text": "The umbrella costs less. The person holding it in the wind doesn't.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "contrarian",
+    "tone": "empathetic",
+    "product": "MagBox",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0116",
+    "text": "Thirty minute mini. Eight minutes of softbox. Times six families.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "slow-setup",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0117",
+    "text": "MagMod asked for $100,000. 2,292 backers sent $902,043. For a softbox.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "social-proof",
+    "painPoint": "price-doubt",
+    "format": "stat",
+    "tone": "expert",
+    "product": "MagBox",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0118",
+    "text": "\"My old softbox took minutes and swear words. This takes seconds.\"",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "social-proof",
+    "painPoint": "slow-setup",
+    "format": "testimonial",
+    "tone": "witty",
+    "product": "MagBox",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0119",
+    "text": "POV: the CFO sits down between meetings. Four minutes later: \"That's it?\"",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0120",
+    "text": "Her cousin can take the picture. You're paid for the catchlight.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "identity-status",
+    "painPoint": "flat-boring-light",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0121",
+    "text": "My brand said natural light. Then she asked for indoors, after dark.",
+    "personas": [
+      "portrait",
+      "beginner"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0122",
+    "text": "Flash looks fake? Bad flash does. Nobody calls a window fake.",
+    "personas": [
+      "portrait",
+      "beginner"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "harsh-flash",
+    "format": "contrarian",
+    "tone": "witty",
+    "product": "MagBox",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0123",
+    "text": "Does your flash age her ten years or take them off?",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0124",
+    "text": "Sunset was twenty minutes ago. Guess which frame came last.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "before-after",
+    "painPoint": "light-runs-out",
+    "format": "curiosity-gap",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0181",
+    "text": "A softbox in wind is a kite you paid extra for.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "portability",
+    "painPoint": "no-assistant",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0182",
+    "text": "Open shade is safe. Safe is why her eyes look dead.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0183",
+    "text": "Twelve headshots before lunch. Number twelve has to match number one.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0184",
+    "text": "The family's long gone. Why are you still folding a softbox?",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "question",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0413",
+    "text": "Headshot at noon, family at four. Same kit. Nothing repacked.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0414",
+    "text": "Four modifiers, four mounts, four brands. That's a collection, not a kit.",
+    "personas": [
+      "portrait"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "modifier-graveyard",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0125",
+    "text": "She's finally settled. Two minutes, maybe. Now the light's wrong.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0126",
+    "text": "Beanbag to family portrait, tiny bedroom. Change the light, not the furniture.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "watched-while-fumbling",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0127",
+    "text": "POV: tired parents watching you unpack. Light's up before the onesie's off.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "setup-time",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "empathetic",
+    "product": "MagBox",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0128",
+    "text": "Rods and a speedring on the nursery floor. Or one magnetic snap.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "MagBox",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0129",
+    "text": "What shape is your softbox after riding under the beanbag?",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "question",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0130",
+    "text": "\"Griped about the price for a week. That was 300 babies ago.\"",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "durability",
+    "painPoint": "price-doubt",
+    "format": "testimonial",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0131",
+    "text": "Dark by four. She's eight days old. The window doesn't care.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "consistency",
+    "painPoint": "light-runs-out",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0132",
+    "text": "North facing basement apartment. The gallery looks like a sunroom. Here's why.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0133",
+    "text": "Studio light needs no studio. Just room beside the prop bag.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0134",
+    "text": "Third floor walkup. Beanbag, heater, props, light stand. One of me.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "portability",
+    "painPoint": "no-assistant",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0135",
+    "text": "Babies don't wait for spring. How many inquiries did winter cost you?",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "turning-down-work",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0136",
+    "text": "June: two sessions a day. December: one. Same window, half the income.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "light-runs-out",
+    "format": "stat",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0137",
+    "text": "Big window light at forty five degrees. You pick the wall.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "MagBox",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0138",
+    "text": "POV: the nursery bulb says hospital. You brought your own window.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flash-kills-mood",
+    "format": "pov",
+    "tone": "empathetic",
+    "product": "MagBox",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0139",
+    "text": "Bedside lamp, cool window, beige walls. Newborn skin wears all three.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "pain-callout",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0140",
+    "text": "Why is the baby a tiny orange in half your gallery?",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "question",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0141",
+    "text": "Stand wouldn't fit. Flash on the bookshelf. The wall became the softbox.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "consistency",
+    "painPoint": "no-assistant",
+    "format": "story-opener",
+    "tone": "expert",
+    "product": "MagBounce",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0142",
+    "text": "Studio or living room? My newborn galleries stopped giving it away.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0144",
+    "text": "Window light is free. The studio with the big window isn't.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "contrarian",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0145",
+    "text": "\"I needed it to look like window light. The parents asked which window.\"",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fear-of-flash",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0147",
+    "text": "Sleep deprived parents notice one thing in your first five minutes.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0148",
+    "text": "Natural light photographer is a lovely title. January doesn't read titles.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "identity-status",
+    "painPoint": "fear-of-flash",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0149",
+    "text": "Natural light only. Honest question: is that the style, or the fear?",
+    "personas": [
+      "newborn",
+      "beginner"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0150",
+    "text": "Mom tensed up when the flash came out. Honestly, so did you.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "flash-kills-mood",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0152",
+    "text": "POV: last winter, ISO 6400 and prayer. This winter, one light.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0185",
+    "text": "The nursery is nine feet wide. Where does the softbox go?",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "question",
+    "tone": "witty",
+    "product": "MagBounce",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0186",
+    "text": "The parents hired a calm person. Then you wrestled a softbox.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0187",
+    "text": "\"I used to reschedule every cloudy day. I haven't sent that text all winter.\"",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "consistency",
+    "painPoint": "light-runs-out",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0188",
+    "text": "The parents apologized for their dark apartment. I said it didn't matter.",
+    "personas": [
+      "newborn"
+    ],
+    "angle": "identity-status",
+    "painPoint": "light-runs-out",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0029",
+    "text": "Keynote ended early. The CEO was walking at me. I was still gridded.",
+    "personas": [
+      "event"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "story-opener",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0030",
+    "text": "Cocktail hour, podium, dance floor. Three looks. The bag never opens.",
+    "personas": [
+      "event"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "fiddly-attachments",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0031",
+    "text": "Doors in five. The planner is hovering. How's that Velcro going?",
+    "personas": [
+      "event"
+    ],
+    "angle": "setup-time",
+    "painPoint": "watched-while-fumbling",
+    "format": "question",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0032",
+    "text": "POV: ten minutes between breakouts. You spend them walking, not rigging.",
+    "personas": [
+      "event"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "pov",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0033",
+    "text": "Nothing says gala like a cracked dome at the coat check.",
+    "personas": [
+      "event"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0036",
+    "text": "Ceilings change every room. The bounce on your flash doesn't.",
+    "personas": [
+      "event",
+      "wedding",
+      "run-and-gun"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "MagBounce",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0038",
+    "text": "Security banned bags. My lighting kit walked in anyway.",
+    "personas": [
+      "event"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0039",
+    "text": "She hugged her team on stage for two seconds. I was fixing a strap.",
+    "personas": [
+      "event"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "missed-moment",
+    "format": "story-opener",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0040",
+    "text": "Forty handshakes on the shot list. How many can your flash miss?",
+    "personas": [
+      "event"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "missed-moment",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0041",
+    "text": "Light the speaker from the back row. Spare the projector screen.",
+    "personas": [
+      "event"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-spill",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0042",
+    "text": "POV: your flash made a sold out club look like closing time.",
+    "personas": [
+      "event"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flash-kills-mood",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0043",
+    "text": "Purple uplights, magenta faces, and an edit nobody's paying you for.",
+    "personas": [
+      "event",
+      "wedding"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0044",
+    "text": "First frame at every gala: a white napkin. It decides the night.",
+    "personas": [
+      "event"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0046",
+    "text": "\"MagGrip lives on my flash. Velcro lives in the trash.\"",
+    "personas": [
+      "event"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "fiddly-attachments",
+    "format": "testimonial",
+    "tone": "witty",
+    "product": "MagGrip",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0047",
+    "text": "Bounce cards are free. The thirty foot ceiling gigs pay better.",
+    "personas": [
+      "event"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "MagBounce",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0048",
+    "text": "30 day satisfaction guarantee. Four galas. At least one black ceiling.",
+    "personas": [
+      "event"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "stat",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0049",
+    "text": "\"First gala where I didn't retouch a single executive forehead.\"",
+    "personas": [
+      "event"
+    ],
+    "angle": "social-proof",
+    "painPoint": "harsh-flash",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0051",
+    "text": "My diffuser hit the marble during the moment of silence.",
+    "personas": [
+      "event"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0052",
+    "text": "Raccoon eyes on every executive. Does that gallery say pro, or phone?",
+    "personas": [
+      "event"
+    ],
+    "angle": "identity-status",
+    "painPoint": "harsh-flash",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0053",
+    "text": "Clients who say \"no flash\" mean flash that looks like flash.",
+    "personas": [
+      "event",
+      "wedding"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "flash-kills-mood",
+    "format": "contrarian",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0054",
+    "text": "POV: you shoot available light. The house lights just went out.",
+    "personas": [
+      "event"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "pov",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0055",
+    "text": "Left: her shadow photobombs the title sponsor. Right: gone. Nobody moved.",
+    "personas": [
+      "event"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0056",
+    "text": "Tungsten ballroom. Gel the flash, deliver by midnight. Skip it, by three.",
+    "personas": [
+      "event"
+    ],
+    "angle": "before-after",
+    "painPoint": "color-mismatch",
+    "format": "us-vs-them",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0089",
+    "text": "The CEO has a forehead. Your flash shouldn't announce it.",
+    "personas": [
+      "event"
+    ],
+    "angle": "identity-status",
+    "painPoint": "harsh-flash",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0090",
+    "text": "Glossy vinyl step and repeat. Direct flash will find it.",
+    "personas": [
+      "event"
+    ],
+    "angle": "consistency",
+    "painPoint": "harsh-flash",
+    "format": "pain-callout",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0092",
+    "text": "A big scoop on your flash looks silly. The photos don't.",
+    "personas": [
+      "event",
+      "wedding"
+    ],
+    "angle": "identity-status",
+    "painPoint": "harsh-flash",
+    "format": "contrarian",
+    "tone": "witty",
+    "product": "MagBounce",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0194",
+    "text": "With Velcro, changing rim lights is a timeout. With magnets, a substitution.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "fiddly-attachments",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0195",
+    "text": "Gym opens at 2:30. Practice at 3. How long's your setup?",
+    "personas": [
+      "sports"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0196",
+    "text": "The athletic director unlocked the gym twenty minutes late. On picture day.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0197",
+    "text": "Kicked by cleats. Flattened by a lineman. Still snaps back on.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0198",
+    "text": "POV: the day's best serve just hit your rim light.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "pov",
+    "tone": "witty",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0199",
+    "text": "Frame 40 is green. Frame 41 isn't. Welcome to cycling gym lights.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "consistency",
+    "painPoint": "color-mismatch",
+    "format": "pain-callout",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0200",
+    "text": "He missed picture day. Three weeks later, his retake matches the banner.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0201",
+    "text": "The three light media day set that arrives on one shoulder.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0202",
+    "text": "Big strobes for gym portraits? Yours are idling at 1/32 power.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0203",
+    "text": "200 athletes, two hours: 36 seconds each. Spend none on Velcro.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "clock-pressure",
+    "format": "stat",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0204",
+    "text": "Senior night. Which mom gets the \"I was fixing my flash\" email?",
+    "personas": [
+      "sports"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "missed-moment",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0205",
+    "text": "POV: the quarterback sees your camera screen and calls the line over.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0207",
+    "text": "Team colors on the rim lights, one snap. Boosters reorder that poster.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "gels-color",
+    "painPoint": "flat-boring-light",
+    "format": "bold-claim",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0208",
+    "text": "The gel for green gym lights isn't the one you'd guess.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0210",
+    "text": "How many adapters does it take to light one linebacker?",
+    "personas": [
+      "sports"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "question",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0211",
+    "text": "Overpriced? Divide by 200 athletes a day, forty picture days a year.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0212",
+    "text": "\"Setup and teardown got shorter. I booked one more school a week.\"",
+    "personas": [
+      "sports"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "slow-setup",
+    "format": "testimonial",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0213",
+    "text": "\"Couldn't get past the fence at the skatepark. My flash could.\"",
+    "personas": [
+      "sports"
+    ],
+    "angle": "social-proof",
+    "painPoint": "no-reach",
+    "format": "testimonial",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0214",
+    "text": "85 teenagers in shoulder pads are reviewing your setup. Out loud.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "social-proof",
+    "painPoint": "slow-setup",
+    "format": "stat",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 9
+  },
+  {
+    "id": "h0215",
+    "text": "One banner gets reposted by every athlete. One stays in the envelope.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "identity-status",
+    "painPoint": "flat-boring-light",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0217",
+    "text": "POV: you own a nice camera, so you're the team photographer.",
+    "personas": [
+      "sports",
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "pov",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0218",
+    "text": "Gym 'available light' is bad flash that never turns off.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "light-spill",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0219",
+    "text": "Last year's banner looked like driver's license photos in matching jerseys.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0220",
+    "text": "Behind your athlete: bleachers and an exit sign, or pure black?",
+    "personas": [
+      "sports"
+    ],
+    "angle": "before-after",
+    "painPoint": "light-spill",
+    "format": "question",
+    "tone": "urgent",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0277",
+    "text": "Yearbook light is why nobody shares the yearbook.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "identity-status",
+    "painPoint": "flat-boring-light",
+    "format": "bold-claim",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0279",
+    "text": "Coach gave you the locker room hallway. That's your studio now.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0280",
+    "text": "Flare in every media day frame. You're shooting into your rim lights.",
+    "personas": [
+      "sports"
+    ],
+    "angle": "before-after",
+    "painPoint": "light-spill",
+    "format": "pain-callout",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0221",
+    "text": "POV: \"Can we go moodier?\" You're done before the question mark.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "witty",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0222",
+    "text": "Forty products, courier at five. How many looks does each get?",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "question",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0223",
+    "text": "It's midnight, you're cutting cinefoil, and the shoot hasn't technically started.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "setup-time",
+    "painPoint": "fiddly-attachments",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0225",
+    "text": "A metal grid remembers every fall off the table. Silicone forgets.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "MagGrid",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0226",
+    "text": "Called it overpriced. It's the one thing I've never replaced.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "durability",
+    "painPoint": "price-doubt",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0227",
+    "text": "The email: \"Can you match the March shoot for the new flavor?\"",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "story-opener",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0228",
+    "text": "Same white background. Grey in one frame, blown out the next. Why?",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "consistency",
+    "painPoint": "light-spill",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0229",
+    "text": "POV: plates between lunch and dinner service. Whole kit under one chair.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0230",
+    "text": "A lipstick does not need a four foot octabox.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "portability",
+    "painPoint": "light-spill",
+    "format": "contrarian",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0231",
+    "text": "The hero scoop holds ninety seconds. My lighting tweak took two minutes.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "slow-setup",
+    "format": "story-opener",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 9
+  },
+  {
+    "id": "h0232",
+    "text": "40 lighting changes, three minutes each. Two billable hours taping gels.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "clock-pressure",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0233",
+    "text": "A hard little kiss of light on the label. Nothing else.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "MagSnoot",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0234",
+    "text": "Whiskey bottle, black background, white spare bedroom. Where did the walls go?",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-spill",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0235",
+    "text": "The gel slid off mid shot. The client pretended not to notice.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "gels-color",
+    "painPoint": "fiddly-attachments",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0236",
+    "text": "Brand color background: an hour of masking, or one gelled flash.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "Pro Gels",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0238",
+    "text": "Grids, snoot, gels, one drawer. The mystery adapters can go.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "lost-pieces",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0239",
+    "text": "You can't invoice the hour spent building a snoot. Who paid?",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0240",
+    "text": "\"My max was twelve products a day. Did twenty on Tuesday.\"",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "slow-setup",
+    "format": "testimonial",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0241",
+    "text": "6 magnetic gels per set. One flash just became six backgrounds.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "gels-color",
+    "painPoint": "flat-boring-light",
+    "format": "stat",
+    "tone": "bold",
+    "product": "Pro Gels",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0242",
+    "text": "\"My gaffer tape retired from lighting. It holds the tablecloth now.\"",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fiddly-attachments",
+    "format": "testimonial",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0243",
+    "text": "The art director was coming. My flags were cereal boxes.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 9
+  },
+  {
+    "id": "h0244",
+    "text": "Five minutes left. \"One more option?\" Refuse, or rebuild while they watch.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0245",
+    "text": "Your studio is a window. What ships during a grey week?",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0246",
+    "text": "POV: six product shots left and you're racing a cloud.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "light-runs-out",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0247",
+    "text": "The client thought I swapped backdrops. I never touched it.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "before-after",
+    "painPoint": "light-spill",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0248",
+    "text": "Flat light: a listing. Snoot and a gel: an ad.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "before-after",
+    "painPoint": "flat-boring-light",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "MagSnoot",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0281",
+    "text": "Foam core, binder clips and hope. Or one grid that snaps on.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "setup-time",
+    "painPoint": "fiddly-attachments",
+    "format": "us-vs-them",
+    "tone": "witty",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0282",
+    "text": "POV: the client pulls out a Pantone chip. You don't flinch.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "gels-color",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0283",
+    "text": "Your black background is charcoal. That's spill.",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "consistency",
+    "painPoint": "light-spill",
+    "format": "pain-callout",
+    "tone": "expert",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0284",
+    "text": "Glossy label, round bottle, one flash. Where does the hot spot land?",
+    "personas": [
+      "commercial"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-spill",
+    "format": "question",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0249",
+    "text": "Pop, pop, done. Swap modifiers walking to the next room.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0250",
+    "text": "The agent texts: \"sellers back in 20.\" Four rooms still unshot.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "story-opener",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0251",
+    "text": "Modifiers slow flambient? Not when the grip never leaves the flash.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "MagGrip",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0252",
+    "text": "Every house has one room that fights back. How many minutes by Friday?",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "setup-time",
+    "painPoint": "clock-pressure",
+    "format": "question",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0253",
+    "text": "POV: your flash lives in the footwell and hits tile weekly.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0254",
+    "text": "Hot car, all summer. Plastic cracks. Silicone springs back.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "MagSphere",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0255",
+    "text": "Home theater. Black ceiling, black walls. The agent wants \"light and airy.\"",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "consistency",
+    "painPoint": "nowhere-to-bounce",
+    "format": "pain-callout",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0256",
+    "text": "Morning: white condo. Afternoon: cedar cabin. Same clean flash frame. How?",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0257",
+    "text": "If it doesn't ride on the flash, it doesn't enter the house.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0258",
+    "text": "Flash in one hand, remote in the other, standing in a closet.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "portability",
+    "painPoint": "no-assistant",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0259",
+    "text": "Twenty minutes behind by house three. There goes your twilight exterior.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "clock-pressure",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0260",
+    "text": "40 minutes each way to reshoot one den the agent called dingy.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "inconsistent-results",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0261",
+    "text": "Glossy cabinets, stainless fridge, zero flash streak. One small piece did it.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-spill",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0262",
+    "text": "POV: deep blue sky, minutes left, lighting the facade pop by pop.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-runs-out",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0263",
+    "text": "Terracotta walls. Now the ceiling's terracotta, the trim's terracotta, and so is your evening.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0264",
+    "text": "Tungsten cans, daylight windows. How long is that fix per image?",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "question",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0266",
+    "text": "\"Figured it wouldn't fit. I shoot houses, not brides. Wrong twice.\"",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "fit-doubt",
+    "format": "testimonial",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0267",
+    "text": "Bounce handles most rooms free. Agents pay for all of them.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0268",
+    "text": "About $110, once. The room where bounce fails comes back every week.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "stat",
+    "tone": "expert",
+    "product": "Starter Kit",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0269",
+    "text": "\"I used to dread log homes. Now they're just another stop.\"",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "social-proof",
+    "painPoint": "nowhere-to-bounce",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0270",
+    "text": "Wedding shooters light the worst rooms on earth. Is a paneled den harder?",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "social-proof",
+    "painPoint": "nowhere-to-bounce",
+    "format": "question",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0271",
+    "text": "One photographer's ceilings are white. The other's lean yellow. Agents notice.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "identity-status",
+    "painPoint": "inconsistent-results",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0272",
+    "text": "POV: the homeowner is following you room to room.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0273",
+    "text": "Tried flash once. White blob in every window. Back to brackets.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0274",
+    "text": "One thing in every bedroom snitches on bad flash. Look up.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "harsh-flash",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0275",
+    "text": "Sellers picked sage. Brackets shot khaki. One flash frame got it back.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "before-after",
+    "painPoint": "color-mismatch",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0276",
+    "text": "Vaulted ceiling, dark beams. Does the agent get the cave or the clean frame?",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "before-after",
+    "painPoint": "nowhere-to-bounce",
+    "format": "question",
+    "tone": "urgent",
+    "product": "MagBounce",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0285",
+    "text": "Six houses before lunch. No two ceilings alike.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0287",
+    "text": "POV: the listing says \"rustic charm.\" You already know the ceiling.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "consistency",
+    "painPoint": "nowhere-to-bounce",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0288",
+    "text": "Bathroom mirror, glass shower. Guess where your flash signed its name.",
+    "personas": [
+      "real-estate"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-spill",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0289",
+    "text": "POV: candles lit. One verse to fix the light.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "missed-moment",
+    "format": "pov",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0290",
+    "text": "The dog tilted his head. Still strapping on a diffuser?",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "fiddly-attachments",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0291",
+    "text": "Christmas morning setup time: zero. The grip lives on the flash.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "bold-claim",
+    "tone": "witty",
+    "product": "MagGrip",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0292",
+    "text": "Good flash doesn't need stands or triggers. One sphere, tilted up.",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "MagSphere",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0293",
+    "text": "My toddler used it as a hat, then a frisbee.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "MagSphere",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0294",
+    "text": "52 weekends crushed in a diaper bag. That's what the price buys.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "durability",
+    "painPoint": "price-doubt",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0295",
+    "text": "One flash photo worked. You have no idea why.",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0296",
+    "text": "Why was every good photo of your kids taken before 4 pm?",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "consistency",
+    "painPoint": "light-runs-out",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0297",
+    "text": "What fixed my recital photos lives in the minivan cup holder.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0298",
+    "text": "Rigid dome: half the bag. Silicone: folds flat beside the lens.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "MagSphere",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0299",
+    "text": "Grandma's first time holding the baby. Then you saw the photo.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "missed-moment",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0300",
+    "text": "First steps get one take. Bare flash washed yours out.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "harsh-flash",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0301",
+    "text": "Your dog, lit like a movie poster. One flash, one grid.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0302",
+    "text": "POV: your teenager holds the flash, sighing. Best photo all year.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "harsh-flash",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0303",
+    "text": "Why everyone's orange by the lamp and blue by the window.",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0304",
+    "text": "Halloween, dark hallway, one red gel. Ever lit anything for fun?",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "gels-color",
+    "painPoint": "flat-boring-light",
+    "format": "question",
+    "tone": "bold",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0306",
+    "text": "My wife emptied the drawer. \"Do these go together?\" Not one.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "modifier-graveyard",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0307",
+    "text": "A hundred bucks for rubber? Fair. A diffuser cap is $15.",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "Starter Kit",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0309",
+    "text": "\"Five diffusers live in my junk drawer. This one never has.\"",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "social-proof",
+    "painPoint": "modifier-graveyard",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0311",
+    "text": "Real camera. Real lens. Why do indoor shots look like phone snapshots?",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "identity-status",
+    "painPoint": "harsh-flash",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0312",
+    "text": "Next holiday, someone asks who you hired.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "identity-status",
+    "painPoint": "flat-boring-light",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0313",
+    "text": "Bare flash gets groans. Soft flash gets 'send me that one.'",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "us-vs-them",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0314",
+    "text": "POV: you check the screen. Dinner looks like a crime scene.",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "harsh-flash",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0315",
+    "text": "\"Same couch, same camera, same flash. Last year's card embarrasses me now.\"",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "testimonial",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0316",
+    "text": "Party's Saturday. That black outline behind every kid? Optional.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "curiosity-gap",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0401",
+    "text": "The kitchen at 9 pm is the hardest venue you'll shoot.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "identity-status",
+    "painPoint": "harsh-flash",
+    "format": "bold-claim",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0402",
+    "text": "Nobody frames the cake photo lit like a mugshot.",
+    "personas": [
+      "hobbyist"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "harsh-flash",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0403",
+    "text": "You bought the flash for her first Christmas. It's her fourth.",
+    "personas": [
+      "hobbyist",
+      "beginner"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0317",
+    "text": "Do you apologize to clients whenever the flash comes out?",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "fear-of-flash",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0318",
+    "text": "First paid indoor session. Client waiting. Flash manual open on my phone.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "watched-while-fumbling",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 9
+  },
+  {
+    "id": "h0319",
+    "text": "Ratios, guide numbers. You wanted a photo, not a math class.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0320",
+    "text": "Grip on. Sphere on. Tilt up. Shoot. Lesson one, done.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "setup-time",
+    "painPoint": "fear-of-flash",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "MagSphere",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0322",
+    "text": "POV: you bubble wrapped the only gear you own that bounces.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0324",
+    "text": "Session ran late. Sun didn't wait. No plan B.",
+    "personas": [
+      "beginner",
+      "portrait"
+    ],
+    "angle": "consistency",
+    "painPoint": "light-runs-out",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0325",
+    "text": "Your reflector rides shotgun. And flash is the bulky option?",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "question",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0326",
+    "text": "You picture stands and carts. Day one fits a jacket pocket.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "portability",
+    "painPoint": "fear-of-flash",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "Starter Kit",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0327",
+    "text": "Sunset: 4:32. Clients clock out: 5:00. Weekday sessions until March: zero.",
+    "personas": [
+      "beginner",
+      "portrait"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "turning-down-work",
+    "format": "stat",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0328",
+    "text": "I typed the reply three times. I sent \"I'm not available.\"",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "turning-down-work",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0329",
+    "text": "One flash lit this. Not on camera. Not in front of her.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0330",
+    "text": "You've seen great flash photos. You assumed they were natural light.",
+    "personas": [
+      "beginner",
+      "newborn"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flash-kills-mood",
+    "format": "contrarian",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0331",
+    "text": "Flash looks fake because it's bluer than your lamps. One orange gel.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0332",
+    "text": "POV: first indoor flash photo. Ghost face, pumpkin room.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "gels-color",
+    "painPoint": "flash-kills-mood",
+    "format": "pov",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0333",
+    "text": "Hundreds of diffusers. Zero instructions. How were you supposed to choose?",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "modifier-graveyard",
+    "format": "question",
+    "tone": "expert",
+    "product": "Starter Kit",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0335",
+    "text": "The kit costs money. So does every indoor session you turn down.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "Starter Kit",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0336",
+    "text": "The $12 cap changed nothing, so you blamed yourself. Wrong suspect.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "modifier-graveyard",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0337",
+    "text": "\"Tried flash once. Awful. A year later, my second try got framed.\"",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fear-of-flash",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0338",
+    "text": "Zero of the flash photographers you follow nailed their first frame. Zero.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fear-of-flash",
+    "format": "stat",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0339",
+    "text": "Flash isn't the advanced class. It's how you stop needing lucky light.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "identity-status",
+    "painPoint": "fear-of-flash",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0340",
+    "text": "Dusk. Everyone pulled out flashes. I pretended to check my settings.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "identity-status",
+    "painPoint": "fear-of-flash",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 9
+  },
+  {
+    "id": "h0341",
+    "text": "Is one deer in headlights photo why your flash stays home?",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0342",
+    "text": "Most awful first flash photos share one cause. Not a setting.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "harsh-flash",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0343",
+    "text": "POV: two flash photos of your sister. She posts one. Deletes one.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0344",
+    "text": "Last winter: done by four. This winter: evening sessions booked.",
+    "personas": [
+      "beginner",
+      "portrait",
+      "newborn"
+    ],
+    "angle": "before-after",
+    "painPoint": "light-runs-out",
+    "format": "us-vs-them",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0404",
+    "text": "Referring out indoor sessions feels generous. Whoever gets them calls it rent.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "turning-down-work",
+    "format": "contrarian",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0405",
+    "text": "You don't need to understand flash to take one good photo.",
+    "personas": [
+      "beginner",
+      "hobbyist"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "bold-claim",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0406",
+    "text": "POV: a client asks if you shoot indoors. You just say yes.",
+    "personas": [
+      "beginner"
+    ],
+    "angle": "identity-status",
+    "painPoint": "turning-down-work",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0346",
+    "text": "Three lights, two brands. Can one grid move between them?",
+    "personas": [
+      "pro-switcher",
+      "wedding"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "mismatched-mounts",
+    "format": "question",
+    "tone": "urgent",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0347",
+    "text": "POV: forty relatives lined up. You're learning a new softbox mount.",
+    "personas": [
+      "pro-switcher",
+      "wedding"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0348",
+    "text": "Switch flash brands on Thursday. Saturday's wedding never finds out.",
+    "personas": [
+      "pro-switcher",
+      "wedding"
+    ],
+    "angle": "setup-time",
+    "painPoint": "mismatched-mounts",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0350",
+    "text": "The old magnets did fall out. The current ones are embedded.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0351",
+    "text": "New flash, new modifiers. Suddenly your light looks like someone else's.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0352",
+    "text": "Two shooters. Two flash brands. One matching gallery. Here's the boring secret.",
+    "personas": [
+      "pro-switcher",
+      "wedding"
+    ],
+    "angle": "consistency",
+    "painPoint": "mismatched-mounts",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0353",
+    "text": "How much of your bag is just adapters for other adapters?",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "portability",
+    "painPoint": "mismatched-mounts",
+    "format": "question",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0355",
+    "text": "Night before the wedding. New round head flash. Modifier won't fit.",
+    "personas": [
+      "pro-switcher",
+      "wedding"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "fit-doubt",
+    "format": "story-opener",
+    "tone": "urgent",
+    "product": "MagGrip",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0356",
+    "text": "Right grid, right bag, wrong mount. It fit the flash you sold.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "mismatched-mounts",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0358",
+    "text": "The kit bundled with my flash made every shot but this one.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-spill",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0359",
+    "text": "Never cut another gel to fit a flash you'll eventually sell.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "gels-color",
+    "painPoint": "lost-pieces",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0361",
+    "text": "You can peel the flash brand labels off your modifier pouches now.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0362",
+    "text": "Every flash brand you've shot left a layer in the bin.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "modifier-graveyard",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0363",
+    "text": "Free with the flash is unbeatable. Until you sell the flash.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0364",
+    "text": "What have you spent on modifiers for flashes you've sold?",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "modifier-graveyard",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0366",
+    "text": "Since 2013, pros have griped about MagMod's price. Then packed it anyway.",
+    "personas": [
+      "pro-switcher",
+      "wedding"
+    ],
+    "angle": "social-proof",
+    "painPoint": "price-doubt",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0367",
+    "text": "Three shooters. Three flash brands. One grid tossed across the ballroom.",
+    "personas": [
+      "pro-switcher",
+      "wedding"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0368",
+    "text": "Profoto Clic: beautiful, Profoto only. MagMod: magnets for the flash you own.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "identity-status",
+    "painPoint": "mismatched-mounts",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0369",
+    "text": "Will it fit a round head this time? Here's the list.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "fit-doubt",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "MagGrip",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0371",
+    "text": "\"My assistant asked 'which light is this for' all night. Not anymore.\"",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "before-after",
+    "painPoint": "mismatched-mounts",
+    "format": "testimonial",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0372",
+    "text": "POV: writing \"make an offer\" on modifiers for a discontinued flash.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "before-after",
+    "painPoint": "modifier-graveyard",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0407",
+    "text": "You don't marry a flash brand. Stop buying modifiers that do.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0408",
+    "text": "Sold the flashes. Kept the modifiers.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "before-after",
+    "painPoint": "mismatched-mounts",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0409",
+    "text": "Same brand, newer flash. You still rebought every modifier.",
+    "personas": [
+      "pro-switcher"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "mismatched-mounts",
+    "format": "pain-callout",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0153",
+    "text": "POV: the helicopter's waiting. The couple wants one more look.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "pov",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0155",
+    "text": "From backpack pocket to first frame before the couple stops panting.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "bold-claim",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0156",
+    "text": "Why I fly with a light stand that comes apart on purpose.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "setup-time",
+    "painPoint": "bulky-kit",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "MagStand",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0157",
+    "text": "Baggage claim, Lisbon. My plastic dome arrived in three pieces. Wedding tomorrow.",
+    "personas": [
+      "travel",
+      "wedding"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "MagSphere",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0158",
+    "text": "Pack it under the hiking boots. It's made to be crushed.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0159",
+    "text": "The ceiling's a 400 year old fresco. What color's your bounce?",
+    "personas": [
+      "travel",
+      "wedding"
+    ],
+    "angle": "consistency",
+    "painPoint": "nowhere-to-bounce",
+    "format": "question",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0160",
+    "text": "\"Mexican cenote, Scottish castle. Skin tones match. I checked twice.\"",
+    "personas": [
+      "travel"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0161",
+    "text": "Carry on: 7 kilos. Cameras and lenses take 6. Lighting gets 1.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0162",
+    "text": "Softbox didn't fit the carry on. The shot stayed home too.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "pain-callout",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0163",
+    "text": "I hiked three miles with a softbox once. Next trip, silhouettes.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "bulky-kit",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0164",
+    "text": "Packing zero flash is lighter. There are no reshoots on another continent.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "bulky-kit",
+    "format": "contrarian",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0165",
+    "text": "That starry night portrait came from a pouch the size of a paperback.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0166",
+    "text": "POV: tiny couple, giant ridge, dusk. The rim light you actually carried.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "no-reach",
+    "format": "pov",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0167",
+    "text": "Every country has ugly bulbs. Six gels fit beside your passport.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "bold-claim",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0168",
+    "text": "Some shooters wait for sunset. Some pack a CTO and bring one.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "gels-color",
+    "painPoint": "light-runs-out",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0169",
+    "text": "You packed two shirts. Why three mounting systems?",
+    "personas": [
+      "travel",
+      "pro-switcher"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "mismatched-mounts",
+    "format": "question",
+    "tone": "witty",
+    "product": "MagGrip",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0170",
+    "text": "New gear lands Thursday. You fly Friday. Please, please fit the flash.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "fit-doubt",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "MagGrip",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0171",
+    "text": "I have receipts for the same photo umbrella in three currencies.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "fragile-gear",
+    "format": "story-opener",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0172",
+    "text": "\"It'll break anyway, buy cheap.\" Where's the camera store on that glacier?",
+    "personas": [
+      "travel"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0173",
+    "text": "\"My lighting kit rides in a side pocket. Snacks get more room.\"",
+    "personas": [
+      "travel"
+    ],
+    "angle": "social-proof",
+    "painPoint": "bulky-kit",
+    "format": "testimonial",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0174",
+    "text": "Say four baggage throws a flight. Twenty flights. Pack for eighty.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fragile-gear",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0175",
+    "text": "POV: forty guests watch your softbox slowly lie down in the sand.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0176",
+    "text": "One photographer is at baggage claim. One is shooting the welcome dinner.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "identity-status",
+    "painPoint": "bulky-kit",
+    "format": "us-vs-them",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0177",
+    "text": "The couple wanted campfire portraits. Did you talk them into sunrise?",
+    "personas": [
+      "travel"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "turning-down-work",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0179",
+    "text": "Palapa reception after sunset. Ghost faces, black ocean, no string lights.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0180",
+    "text": "Before: my lighting needed its own tuk tuk. After: my lap.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "before-after",
+    "painPoint": "bulky-kit",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0189",
+    "text": "Hand luggage only. Full lighting kit. Pick both.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0190",
+    "text": "They flew nine hours for this cliff. You brought a light, right?",
+    "personas": [
+      "travel"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "bulky-kit",
+    "format": "question",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0191",
+    "text": "The ferry crew threw my bag. Nothing cracked. First time ever.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0192",
+    "text": "POV: security squishes your modifier, shrugs, and waves you through.",
+    "personas": [
+      "travel"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "pov",
+    "tone": "witty",
+    "product": "MagSphere",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0057",
+    "text": "Change your whole lighting look before the bouquet lands.",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0058",
+    "text": "POV: both hands full and grandma just hit the dance floor.",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "missed-moment",
+    "format": "pov",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0059",
+    "text": "Bare flash is faster. By one snap.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "contrarian",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0060",
+    "text": "Strap: stop, camera down, both hands, wrap, check. Magnet: click.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "setup-time",
+    "painPoint": "fiddly-attachments",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0061",
+    "text": "A groomsman did the worm across my modifier. It's fine. He's not.",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "story-opener",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 9
+  },
+  {
+    "id": "h0063",
+    "text": "Patio, barn, tent. Not one white ceiling. Two pieces covered all three.",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "consistency",
+    "painPoint": "nowhere-to-bounce",
+    "format": "curiosity-gap",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0064",
+    "text": "\"I stopped caring what the next room looks like. That's the review.\"",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0065",
+    "text": "The bag's by the DJ booth. Whatever's in it doesn't exist tonight.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "pain-callout",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0066",
+    "text": "40 percent lighter than the first MagSphere. Your arm notices by hour eight.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "stat",
+    "tone": "expert",
+    "product": "MagSphere",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0067",
+    "text": "Last Saturday, how many moments ended with your modifier half on?",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "missed-moment",
+    "format": "question",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0068",
+    "text": "POV: gimbal rolling, bar erupts, three seconds to fix your flash.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "clock-pressure",
+    "format": "pov",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0069",
+    "text": "Three looks, one flash, one song. Not even the long version.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0070",
+    "text": "Best man at the mic. Grid held high. Only he lights up.",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-spill",
+    "format": "story-opener",
+    "tone": "expert",
+    "product": "MagGrid",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0071",
+    "text": "Correct the color faster than you used to find the gel.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "gels-color",
+    "painPoint": "lost-pieces",
+    "format": "bold-claim",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0072",
+    "text": "Daylight patio to tungsten ballroom in ten steps. Orange skin, blue flash.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "gels-color",
+    "painPoint": "color-mismatch",
+    "format": "pain-callout",
+    "tone": "urgent",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0073",
+    "text": "POV: you find a Velcro strap in your bag and feel nothing.",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "fiddly-attachments",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0075",
+    "text": "What's a modifier worth if it never leaves the bag?",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "question",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0076",
+    "text": "Straps: cheaper, skipped half the night. Magnets: pricier, used every frame.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "slow-setup",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0077",
+    "text": "\"Sprinted backwards down the exit line. Looked down. Grid still on.\"",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fiddly-attachments",
+    "format": "testimonial",
+    "tone": "bold",
+    "product": "MagGrid",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0078",
+    "text": "The lead nailed it while you geared up. What's on her flash?",
+    "personas": [
+      "run-and-gun",
+      "wedding"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fiddly-attachments",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0079",
+    "text": "Snap. Shoot. Move. Nobody ever sees you fight your gear.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0080",
+    "text": "\"I don't do flash, I'm a storyteller.\" Then I delivered a dance floor nobody could see.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "identity-status",
+    "painPoint": "flat-boring-light",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0081",
+    "text": "You fired one flash. The table stopped laughing and started posing.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "flash-kills-mood",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 9
+  },
+  {
+    "id": "h0082",
+    "text": "Documentary shooters use available light. The flash in your hand is available.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "contrarian",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0083",
+    "text": "Bare flash: ghost faces. One snap later: the room glows. Same song.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "us-vs-them",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0084",
+    "text": "Rooftop, dusk. Skyline or her face, never both. Then frame two.",
+    "personas": [
+      "run-and-gun",
+      "event"
+    ],
+    "angle": "before-after",
+    "painPoint": "nowhere-to-bounce",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0093",
+    "text": "Set the camera down and it's a project, not a modifier.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "setup-time",
+    "painPoint": "fiddly-attachments",
+    "format": "contrarian",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0094",
+    "text": "Five second rule: if setup takes longer, the shot gets skipped.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "slow-setup",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0095",
+    "text": "No assistant. No light stand. A left arm and a magnet.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "portability",
+    "painPoint": "no-assistant",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0096",
+    "text": "POV: you changed modifiers mid sprint and nobody noticed, including you.",
+    "personas": [
+      "run-and-gun"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "missed-moment",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0373",
+    "text": "POV: you've said \"one sec\" three times. Thirty students check their phones.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0374",
+    "text": "Five looks, five minutes, one flash. Bare, sphere, grid, snoot, gel.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "clock-pressure",
+    "format": "bold-claim",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0375",
+    "text": "Twelve students. Twelve softboxes. Half the morning gone before anyone shoots.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "MagBox",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0376",
+    "text": "Doors opened at nine. By 9:08 a student had her first frame.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "setup-time",
+    "painPoint": "slow-setup",
+    "format": "story-opener",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0378",
+    "text": "\"Students drop, stretch and overstuff my loaner kits. Same kits, third season.\"",
+    "personas": [
+      "educator"
+    ],
+    "angle": "durability",
+    "painPoint": "fragile-gear",
+    "format": "testimonial",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0379",
+    "text": "What works in class should work in their living room Monday.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "consistency",
+    "painPoint": "inconsistent-results",
+    "format": "bold-claim",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0380",
+    "text": "Fifteen students. Six flash brands. Your demo modifier fits one. Yours.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "consistency",
+    "painPoint": "mismatched-mounts",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "MagGrip",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0381",
+    "text": "A day of lighting demos, one carry on. Here's what's inside.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0382",
+    "text": "A van of softboxes impresses students. A pocket kit gets used.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "portability",
+    "painPoint": "bulky-kit",
+    "format": "us-vs-them",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0383",
+    "text": "How many students leave inspired and never touch the flash again?",
+    "personas": [
+      "educator"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "fear-of-flash",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0384",
+    "text": "An hour of theory first? You lost them at minute ten.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "missed-shots",
+    "painPoint": "slow-setup",
+    "format": "contrarian",
+    "tone": "urgent",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0385",
+    "text": "I added the grid. Background went black. Twenty students said one word.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "flat-boring-light",
+    "format": "story-opener",
+    "tone": "bold",
+    "product": "MagGrid",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0386",
+    "text": "Students steal the same piece of my demo kit every workshop.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "creative-looks",
+    "painPoint": "light-spill",
+    "format": "curiosity-gap",
+    "tone": "witty",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0388",
+    "text": "Which wakes a Saturday class: white balance theory or a magenta gel?",
+    "personas": [
+      "educator"
+    ],
+    "angle": "gels-color",
+    "painPoint": "flat-boring-light",
+    "format": "question",
+    "tone": "witty",
+    "product": "Pro Gels",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0390",
+    "text": "Your gear list is how your students start their junk drawers.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "ecosystem",
+    "painPoint": "modifier-graveyard",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0391",
+    "text": "That knot in your stomach, telling a beginner the kit runs about $110.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "pain-callout",
+    "tone": "empathetic",
+    "product": "Starter Kit",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0392",
+    "text": "$5,000: what students guess my demo kit cost. Try about $200.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "value-vs-cost",
+    "painPoint": "price-doubt",
+    "format": "stat",
+    "tone": "expert",
+    "product": "Professional Kit",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0393",
+    "text": "\"Showed up scared of my own speedlight. I shoot receptions now.\"",
+    "personas": [
+      "educator",
+      "beginner"
+    ],
+    "angle": "social-proof",
+    "painPoint": "fear-of-flash",
+    "format": "testimonial",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": true,
+    "score": 7
+  },
+  {
+    "id": "h0394",
+    "text": "Sponsors write gear lists. Students trust what's on your flash Saturday night.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "social-proof",
+    "painPoint": "inconsistent-results",
+    "format": "us-vs-them",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0395",
+    "text": "Flash isn't hard. Bad flash is easy.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "identity-status",
+    "painPoint": "fear-of-flash",
+    "format": "contrarian",
+    "tone": "bold",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0396",
+    "text": "POV: the whole flash tutorial, no cuts. Modifier changes included.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "identity-status",
+    "painPoint": "watched-while-fumbling",
+    "format": "pov",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0397",
+    "text": "She handed me her flash. \"You do it. I'll break something.\"",
+    "personas": [
+      "educator"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "story-opener",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0398",
+    "text": "Who here tried flash once, hated it and quit? Count the hands.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "harsh-flash",
+    "format": "question",
+    "tone": "empathetic",
+    "product": "",
+    "needsProof": false,
+    "score": 8
+  },
+  {
+    "id": "h0399",
+    "text": "Left: bare flash. Right: ten seconds later. A first timer shot both.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "curiosity-gap",
+    "tone": "urgent",
+    "product": "MagSphere",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0400",
+    "text": "24 students. 24 unpostable bare flash portraits. One change. 24 profile pictures.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "before-after",
+    "painPoint": "harsh-flash",
+    "format": "stat",
+    "tone": "expert",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0410",
+    "text": "The best flash lesson is ten seconds long. No slides.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "before-after",
+    "painPoint": "slow-setup",
+    "format": "curiosity-gap",
+    "tone": "bold",
+    "product": "",
+    "needsProof": true,
+    "score": 8
+  },
+  {
+    "id": "h0411",
+    "text": "Nobody fears flash during the grid demo. They fear the menu.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "fear-of-flash",
+    "painPoint": "fear-of-flash",
+    "format": "contrarian",
+    "tone": "expert",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  },
+  {
+    "id": "h0412",
+    "text": "Students forgive a boring slide. They won't forgive watching you fight Velcro.",
+    "personas": [
+      "educator"
+    ],
+    "angle": "speed-on-set",
+    "painPoint": "watched-while-fumbling",
+    "format": "pain-callout",
+    "tone": "witty",
+    "product": "",
+    "needsProof": false,
+    "score": 7
+  }
+]
