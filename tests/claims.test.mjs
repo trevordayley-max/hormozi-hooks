@@ -21,6 +21,8 @@ test('never claim guard: catches each claim on the research list', () => {
     ['It won’t wake the baby.', ['newborn-safety']],
     ['So cheap for what you get.', ['cheap']],
     ['The most affordable way into flash.', ['cheap']],
+    ['The cheapest way to get soft light.', ['cheap']],
+    ['A cheap way to fix harsh flash.', ['cheap']],
     ['Soft light with no light loss.', ['no-light-loss']],
     ['It does not cost you a single stop.', ['no-light-loss']],
     ['Softer light than the Gary Fong Lightsphere.', ['beats-competitor']],

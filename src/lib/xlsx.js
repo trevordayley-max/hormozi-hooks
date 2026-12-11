@@ -14,9 +14,15 @@ export function normalizeSheetRows(rows) {
   )
 }
 
-/** XLSX files are zip archives, which always start with the bytes "PK". */
+/**
+ * XLSX files are zip archives. A zip starts with the letters "PK" followed by one of three
+ * two byte record markers. Checking all four bytes matters: a plain CSV whose first header is
+ * "PK" (a primary key column) also starts with those two letters.
+ */
 export function looksLikeXlsx(bytes) {
-  return Boolean(bytes && bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b)
+  if (!bytes || bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) return false
+  const marker = (bytes[2] << 8) | bytes[3]
+  return marker === 0x0304 || marker === 0x0506 || marker === 0x0708
 }
 
 /**

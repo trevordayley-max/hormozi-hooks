@@ -44,13 +44,13 @@ Some checks in my round one scripts still report "FAIL" for reasons that are fau
 | --- | --- | --- |
 | Baseline | `npm ci`, `npm test`, build, e2e, audit on a clean copy | Pass: 286 of 286, 68 of 68, 0 vulnerabilities |
 | One command start | Clean copy, no `node_modules`, `npm start` | Pass: 3.05 s to serving, lockfile untouched |
-| The fifteen open findings | Original steps and files, plus new variations (66 new or reused files, 12 new Sharpen patterns, 38 new never claim probes, 2 new long server messages) | 8 now Verified, 7 Partly fixed. Section R3.3 |
-| Ordinary uploads | 44 files through the picker: the two samples and 42 of the round one set (comma, semicolon, tab, pipe, quoted line breaks, no header, single column, emoji, duplicates, ragged rows, rating formats, multi sheet and offset workbooks, renamed files, three encodings) | Pass. Every hook and quote is word for word from its file. Workbook versions give the same hooks as their CSV versions. No console error, no stall over 0.2 s |
+| The fifteen open findings | Original steps and files, plus new variations (75 file runs across the original repro files and new ones, 12 new Sharpen patterns, 38 new never claim probes, one new long server message shown in two places) | 8 now Verified, 7 Partly fixed. Section R3.3 |
+| Ordinary uploads | 44 files through the picker: the two samples and 42 of the round one set (comma, semicolon, tab, pipe, quoted line breaks, no header, single column, emoji, duplicates, ragged rows, rating formats, multi sheet and offset workbooks, renamed files, three encodings) | Pass. In every CSV, each hook and quote was found word for word in the file by code. Workbooks that have a CSV twin give the same hooks as the twin. No console error, longest stall 66 ms |
 | Sample files | CSV and XLSX by picker and by the load button | Pass. 24 hooks each, same list |
 | Generate, Library, Favorites, export | `01` and `02` rerun | Pass, 27 of 27 and 52 of 53 (the miss is the script fault `C06`) |
-| AI generate and cancel | `06` and `a2.cjs`: request shape, hostile answers, HTTP errors, wait row, Cancel by keyboard, late answer, cancel then generate, filters, dashes, repeats, key cleaning | Pass. 85 checks in `06` (4 script faults), 25 of 25 in `a2.cjs`. One request per attempt, no retries |
+| AI generate and cancel | `06` and `a2.cjs`: request shape, hostile answers, HTTP errors, wait row, Cancel by keyboard, late answer, cancel then generate, filters, dashes, repeats, key cleaning | Pass. 85 of 89 in `06` (the 4 misses are the script faults named above), 25 of 25 in `a2.cjs`. One request per attempt, no retries |
 | Sharpen | `07` rerun, plus 32 answer patterns and cancel in `s3x.cjs` | Pass, 22 of 22 and 4 of 4. One new pattern still gets through, see QA-14 |
-| Layout at 375 and 320 | `lay3.cjs`: filters open, stale note, wait row, two long server messages in Generate and one in Sharpen, storage banner, Favorites, Settings, eleven review files with every kind of note | Pass, 44 of 44. Page width equals screen width in every state |
+| Layout at 375 and 320 | `lay3.cjs`: filters open, stale note, wait row, the old and a new long server message in Generate and the new one in Sharpen, storage banner, Favorites, Settings, eleven review files with every kind of note | Pass, 44 of 44. Page width equals screen width in every state |
 | Seed library | 367 hooks checked by code against my 402 grades | Pass. Section R3.5 |
 
 ## R3.3 Findings
@@ -61,7 +61,7 @@ The table lists every finding. Detail for the fifteen that were retested this ro
 | --- | --- | --- | --- | --- | --- |
 | QA-01 | Major | Review sourced hooks miss the quality bar | Partly fixed | Verified | none |
 | QA-02 | Major | A long header question is read as a review and shown as a customer quote | Partly fixed | Verified, with one documented limit | none |
-| QA-03 | Major | Windows 1252 CSV files corrupt quotes with no warning | Verified | not retested | none |
+| QA-03 | Major | Windows 1252 CSV files corrupt quotes with no warning | Verified | regression checked | none |
 | QA-04 | Minor | Images and other non spreadsheet files are accepted as review data | Partly fixed | Partly fixed | Nit |
 | QA-05 | Minor | One unterminated quote swallows the rest of a CSV | Verified | regression checked | none |
 | QA-06 | Minor | Very long cells freeze the page | Verified | not retested | none |
@@ -163,7 +163,7 @@ The table lists every finding. Detail for the fifteen that were retested this ro
 
 - Status: Verified.
 - Original message (the long dotted path) at 375 and 320: the page is exactly as wide as the screen and the notice wraps. `.notice` now has `overflow-wrap: anywhere` (`src/styles.css` line 373).
-- New variation: a 400 whose message is a long encoded URL, a 128 character request id and a Windows path with 140 unbroken letters. It wraps inside the notice in Generate and in the Sharpen notice at both widths. The message is still cut to 240 characters.
+- New variation: a 400 whose message opens with one unbroken encoded URL of more than 400 characters. The app shows the first 240 characters of it, and that unbroken run wraps inside the notice in Generate and in the Sharpen notice at both widths.
 - Evidence: `lay3.log`, `shots/lay-320-generate-long-url-and-path-message.png`, `shots/lay-320-sharpen-long-server-message.png`.
 
 ### QA-32 A real CSV is refused because of its first letters
@@ -326,7 +326,7 @@ I graded all 402 hooks that were in the library after round two, not a sample. T
 | The 14 lines I scored under 7 are removed | ids compared | True. None of the 14 is present |
 | h0045 is removed | id looked up | True |
 | One line of each shared idea pair is removed | ids compared | True. 19 of the 22 lines I flagged are gone. For the h0327 pair its partner h0107 was removed instead, which is just as good |
-| Two exceptions kept: h0049 and h0346 | ids and coverage cells | True. h0049 is the only hook in the event by social proof cell and h0346 the only one in pro switching gear by speed on set. I scored them 8 and 7 |
+| Two exceptions kept: h0049 and h0346 | ids and coverage cells | True. h0049 is the only hook in the Event by Social Proof cell and h0346 the only one in Pro Switching Gear by Speed on Set. I scored them 8 and 7 |
 | h0018 and h0348 carry `needsProof` | field read | True for both |
 | Every stored score is the lowest any critic gave, mine included | scores compared | True as far as I can check: no stored score is above my grade on any of the 367. 41 are below mine |
 | Nothing else changed | ids compared | True. All 367 ids are in my grades file, there are no new lines, and 14 + 1 + 20 = 35 |
@@ -342,7 +342,7 @@ No hook I scored under 7 remains. By my grades the 367 are 9: 25, 8: 196, 7: 146
 | No em or en dashes | None. No character in U+2010 to U+2015 or U+2212, no double hyphen |
 | Every Stat hook carries `needsProof` | 21 of 21 |
 | Every Testimonial hook carries `needsProof` | 24 of 24 |
-| Price figures | No hook states a price figure without `needsProof`. Five mention cost or pay with no figure and no claim, as in round two |
+| Price figures | 7 hooks state a price figure (`$`, "bucks", "dollars"); all 7 carry `needsProof`. Five more mention cost or pay with no figure and no claim, as in round two |
 | Numbers and quoted speech without `needsProof` | 11 and 15 hooks. Read again: all are scene setting or a client speaking in a made up scene, not statistics or testimonials |
 | No near duplicates | No exact duplicate. No pair at or above 0.6 word overlap or 0.4 three word overlap |
 | Length | 6 to 16 words |

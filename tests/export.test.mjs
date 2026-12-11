@@ -176,6 +176,9 @@ test('looksLikeXlsx checks the zip signature', () => {
   assert.equal(looksLikeXlsx(readBytes('public/samples/sample-reviews.xlsx')), true)
   assert.equal(looksLikeXlsx(readBytes('public/samples/sample-reviews.csv')), false)
   assert.equal(looksLikeXlsx(new Uint8Array([])), false)
+  // A CSV whose first column is named "PK" starts with the same two letters as a zip.
+  assert.equal(looksLikeXlsx(new TextEncoder().encode('PK,rating,review\n1,5,Soft light every time.\n')), false)
+  assert.equal(looksLikeXlsx(new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0x14, 0x00])), true)
 })
 
 test('readXlsxSheets reports a readable error for a corrupt workbook', async () => {

@@ -92,6 +92,7 @@ export const NEVER_CLAIM_RULES = [
       /\b(?:a|such a|total|absolute)\s+(?:bargain|steal)\b/i,
       /\b(?:half|a fraction of|a third of|a quarter of)\s+the\s+(?:price|cost)\b/i,
       /\b(?:costs?\s+less|cheaper)\s+than\b/i,
+      /\b(?:the\s+cheapest|a\s+cheap(?:er)?)\s+(?:way|option|route|fix|answer|solution|alternative)\b/i,
     ],
     unless: [new RegExp(`\\b${NOT}\\s+(?:exactly\\s+|that\\s+|very\\s+|really\\s+|so\\s+)?(?:affordable|inexpensive|cheap|budget friendly|a bargain|a steal)\\b`, 'i')],
   },
